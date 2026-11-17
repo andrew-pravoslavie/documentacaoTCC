@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+</head>
+<body>
+
+  <!-- Barra superior das páginas legais; `ativa` é 'termos' ou 'privacidade' -->
+  <header class="legal-nav" th:fragment="nav(ativa)">
+    <a th:href="@{/}" class="brand">
+      <span class="icon-box">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </span>
+      SecureDesk
+    </a>
+    <nav class="links" aria-label="Documentos legais">
+      <a th:href="@{/termos}" th:classappend="${ativa == 'termos'} ? 'active' : ''">Termos de Uso</a>
+      <a th:href="@{/privacidade}" th:classappend="${ativa == 'privacidade'} ? 'active' : ''">Política de Privacidade</a>
+      <a th:href="@{/login}" class="optional">Entrar</a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Ativar modo escuro" title="Ativar modo escuro">
+        <svg class="icon-moon" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="icon-sun" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Aviso de minuta, comum aos dois documentos -->
+  <div class="legal-note" role="note" th:fragment="minuta">
+    <strong>Minuta em elaboração.</strong> O SecureDesk é um protótipo acadêmico (Trabalho de Graduação — FATEC Zona Leste).
+    Este texto descreve como a aplicação funciona hoje e ainda não passou por revisão jurídica; ele será atualizado antes de
+    qualquer oferta comercial do serviço.
+  </div>
+
+  <!-- Canal de contato: e-mail configurado em securedesk.legal.contato-email, ou aviso de que será divulgado -->
+  <span th:fragment="contato">
+    <a th:if="${legalContatoEmail != null}" th:href="'mailto:' + ${legalContatoEmail}" th:text="${legalContatoEmail}">contato@exemplo.com.br</a>
+    <span th:if="${legalContatoEmail == null}">o canal de contato que a equipe do projeto divulgará nesta página (enquanto isso, fale com o administrador da sua empresa na plataforma)</span>
+  </span>
+
+  <footer class="legal-footer" th:fragment="footer">
+    <p>SecureDesk · Protótipo TCC · FATEC Zona Leste · Análise e Desenvolvimento de Sistemas · 2026–2027</p>
+    <p><a th:href="@{/}">Página inicial</a> · <a th:href="@{/termos}">Termos de Uso</a> · <a th:href="@{/privacidade}">Política de Privacidade</a></p>
+  </footer>
+
+</body>
+</html>

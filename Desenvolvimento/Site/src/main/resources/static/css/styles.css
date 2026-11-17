@@ -274,6 +274,45 @@ h5 { font-size: 14px; font-weight: 600; }
   color: var(--text-muted);
 }
 
+.sidebar-user .user-info { min-width: 0; }
+.sidebar-user .user-info .user-email {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-session {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 0 8px;
+}
+.sidebar-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.sidebar-logout:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: var(--danger-light);
+}
+.sidebar-switch { font-size: 11.5px; font-weight: 600; }
+
 /* Main Content Area */
 .main-content {
   flex: 1;
@@ -514,13 +553,13 @@ h5 { font-size: 14px; font-weight: 600; }
 
 .btn-primary {
   background: var(--primary-500);
-  color: white;
+  color: #FFFFFF !important;
   border-color: var(--primary-500);
 }
 .btn-primary:hover {
   background: var(--primary-600);
   border-color: var(--primary-600);
-  color: white;
+  color: #FFFFFF !important;
   box-shadow: 0 4px 12px rgba(37,99,235,0.3);
   transform: translateY(-1px);
 }
@@ -538,18 +577,33 @@ h5 { font-size: 14px; font-weight: 600; }
 
 .btn-success {
   background: var(--success);
-  color: white;
+  color: #FFFFFF !important;
 }
 .btn-success:hover {
   background: #047857;
+  color: #FFFFFF !important;
   box-shadow: 0 4px 12px rgba(5,150,105,0.3);
 }
 
 .btn-danger {
   background: var(--danger);
-  color: white;
+  color: #FFFFFF !important;
 }
-.btn-danger:hover { background: #B91C1C; }
+.btn-danger:hover { background: #B91C1C; color: #FFFFFF !important; }
+
+.btn-warning {
+  background: var(--warning);
+  color: #FFFFFF !important;
+}
+.btn-warning:hover { background: #B45309; color: #FFFFFF !important; }
+
+.btn:disabled, .btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none !important;
+  box-shadow: none !important;
+}
 
 .btn-ghost {
   background: transparent;
@@ -1045,3 +1099,94 @@ tbody tr:hover {
   .stats-grid { grid-template-columns: 1fr; }
   .grid-3 { grid-template-columns: 1fr; }
 }
+
+/* ═══════════════════════════════════════════════
+   TEMA ESCURO — ativado por <html data-theme="dark"> (static/js/theme.js)
+   Redefine os tokens; os componentes herdam as cores pelas variáveis.
+   ═══════════════════════════════════════════════ */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --primary: #BFDBFE;
+  --primary-600: #93C5FD;
+  --primary-500: #3B82F6;
+  --primary-400: #60A5FA;
+  --primary-100: #1E3A8A;
+  --primary-50: #172554;
+
+  --accent: #22D3EE;
+  --accent-light: #67E8F9;
+  --accent-50: #083344;
+
+  --success: #34D399;
+  --success-light: #064E3B;
+  --warning: #FBBF24;
+  --warning-light: #451A03;
+  --danger: #F87171;
+  --danger-light: #450A0A;
+  --info: #60A5FA;
+  --info-light: #172554;
+
+  --bg: #0B1220;
+  --surface: #111827;
+  --surface-hover: #1F2937;
+  --surface-alt: #0F172A;
+
+  --text: #E5E7EB;
+  --text-secondary: #B6C2D1;
+  --text-muted: #8391A7;
+  --text-inverse: #0B1220;
+
+  --border: #263244;
+  --border-light: #1B2536;
+
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.5), 0 2px 4px -2px rgba(0,0,0,0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.55), 0 4px 6px -4px rgba(0,0,0,0.4);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.6), 0 8px 10px -6px rgba(0,0,0,0.45);
+}
+
+/* Botões sólidos mantêm o tom da marca (os tokens --success/--warning/--danger clareiam no escuro). */
+[data-theme="dark"] .btn-primary { background: #2563EB; border-color: #2563EB; }
+[data-theme="dark"] .btn-primary:hover { background: #1D4ED8; border-color: #1D4ED8; }
+[data-theme="dark"] .btn-success { background: #059669; }
+[data-theme="dark"] .btn-warning { background: #B45309; }
+[data-theme="dark"] .btn-danger { background: #DC2626; }
+
+/* Alertas: os fundos vêm dos tokens escuros, então o texto precisa clarear. */
+[data-theme="dark"] .alert-info { color: #BFDBFE; border-color: #1E3A8A; }
+[data-theme="dark"] .alert-success { color: #A7F3D0; border-color: #065F46; }
+[data-theme="dark"] .alert-warning { color: #FDE68A; border-color: #78350F; }
+[data-theme="dark"] .alert-danger { color: #FECACA; border-color: #7F1D1D; }
+[data-theme="dark"] .alert-banner.alert-success { background: #064E3B; border-color: #047857; color: #A7F3D0; }
+[data-theme="dark"] .alert-banner.alert-error { background: #450A0A; border-color: #B91C1C; color: #FECACA; }
+
+/* Elementos que usam --primary como FUNDO de marca (no escuro o token vira um azul claro de texto). */
+[data-theme="dark"] .sidebar-brand .brand-icon { background: linear-gradient(135deg, #1E3A5F, #0891B2); }
+[data-theme="dark"] .nav-badge { background: #DC2626; }
+[data-theme="dark"] [data-tooltip]::after { background: #334155; }
+
+/* Gráficos SVG com cores fixas nos atributos (anel de score e grade do radar). */
+[data-theme="dark"] svg text[fill="#1E293B"] { fill: var(--text); }
+[data-theme="dark"] svg [stroke="#E2E8F0"] { stroke: var(--border); }
+
+/* ── Botão de alternância de tema ── */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px; height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+.theme-toggle:hover { background: var(--surface-hover); color: var(--primary-500); border-color: var(--primary-400); }
+.theme-toggle:focus-visible { outline: 2px solid var(--primary-500); outline-offset: 2px; }
+.theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }

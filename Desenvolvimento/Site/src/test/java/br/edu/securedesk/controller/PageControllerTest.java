@@ -1,5 +1,6 @@
 package br.edu.securedesk.controller;
 
+import br.edu.securedesk.core.infrastructure.DataInitializer;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +24,9 @@ class PageControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private DataInitializer dataInitializer;
 
     @Test
     @DisplayName("GET / deve retornar HTTP 200 e renderizar landing page (core/index)")
@@ -48,9 +52,13 @@ class PageControllerTest {
     }
 
     @Test
-    @DisplayName("POST /login deve redirecionar para /dashboard (HTTP 302)")
+    @DisplayName("POST /login com as credenciais do administrador padrão deve autenticar e redirecionar para /dashboard (HTTP 302)")
     void testPostLogin() throws Exception {
-        mockMvc.perform(post("/login"))
+        dataInitializer.garantirUsuariosPadrao();
+
+        mockMvc.perform(post("/login")
+                        .param("email", DataInitializer.EMAIL_ADMIN)
+                        .param("password", DataInitializer.SENHA_DEMO))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/dashboard"));
     }

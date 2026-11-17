@@ -126,28 +126,5 @@ public class UsuarioController {
         model.addAttribute("usuarios", usuarios);
         model.addAttribute("perfisUsuario", PerfilUsuario.values());
         model.addAttribute("usuarioEmEdicaoId", usuarioEmEdicaoId);
-
-        // Atributos da PME monitorada para compatibilidade com PageControllerTest e layout
-        model.addAttribute("empresaNome", "InnovaTech Soluções Ltda.");
-        model.addAttribute("empresaCnpj", "12.345.678/0001-90");
-        model.addAttribute("empresaSetor", "Tecnologia da Informação");
-        model.addAttribute("empresaPorte", "Pequena Empresa");
-        model.addAttribute("empresaFuncionarios", 12);
-        if (!model.containsAttribute("totalAtivos")) {
-            model.addAttribute("totalAtivos", 0);
-            model.addAttribute("limiteAtivos", 100);
-            model.addAttribute("ativosTexto", "0/100");
-            model.addAttribute("trava100Ativos", "0 de 100 ativos gerenciados (100 disponíveis na cota da PME)");
-        }
-
-        // Usuário logado
-        model.addAttribute("usuarioNome", "Gabriel Andrew");
-        model.addAttribute("usuarioEmail", "admin@innovatech.com.br");
-        model.addAttribute("usuarioPerfil", "Administrador");
-        model.addAttribute("usuarioAvatar", "GA");
-
-        // Indicadores e badges
-        model.addAttribute("totalGaps", 5);
-        model.addAttribute("gapsCriticos", 2);
     }
 }

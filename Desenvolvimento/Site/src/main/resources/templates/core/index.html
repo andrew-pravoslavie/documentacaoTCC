@@ -2,6 +2,7 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
+  <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SecureDesk — Segurança Digital para Pequenos Parques Tecnológicos</title>
   <meta name="description" content="Plataforma de governança progressiva de segurança da informação para PMEs com pequenos parques tecnológicos. Baseado no NIST CSF 2.0 e C2M2/MIL.">
@@ -162,6 +163,7 @@
       box-shadow: 0 4px 16px rgba(30,58,95,0.25);
     }
     .hero-btn-primary:hover {
+      color: #FFFFFF;
       transform: translateY(-2px);
       box-shadow: 0 8px 28px rgba(30,58,95,0.35);
     }
@@ -464,6 +466,7 @@
       transition: all 0.25s;
     }
     .cta-btn:hover {
+      color: #1E3A5F;
       transform: translateY(-2px);
       box-shadow: 0 8px 28px rgba(0,0,0,0.2);
     }
@@ -480,6 +483,61 @@
       color: #94A3B8;
     }
     .landing-footer a { color: #2563EB; }
+
+    /* ── BOTÃO DE TEMA ── */
+    .theme-toggle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px; margin-left: 16px; flex-shrink: 0;
+      border: 1.5px solid #E2E8F0; border-radius: 8px;
+      background: #fff; color: #475569; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { border-color: #2563EB; color: #2563EB; }
+    .theme-toggle:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
+    .theme-toggle .icon-sun { display: none; }
+    .nav-links { margin-left: auto; }
+
+    /* ── TEMA ESCURO (html[data-theme="dark"], ver /js/theme.js) ── */
+    [data-theme="dark"] { color-scheme: dark; }
+    [data-theme="dark"] body { background: #0B1220; color: #E5E7EB; }
+    [data-theme="dark"] .landing-nav { background: rgba(11,18,32,0.85); border-bottom-color: rgba(38,50,68,0.8); }
+    [data-theme="dark"] .landing-nav .nav-brand { color: #E5E7EB; }
+    [data-theme="dark"] .nav-links a { color: #B6C2D1; }
+    [data-theme="dark"] .nav-links a:hover { color: #FFFFFF; }
+    [data-theme="dark"] .nav-links a.nav-cta { background: #2563EB; color: #FFFFFF; }
+    [data-theme="dark"] .nav-links a.nav-cta:hover { background: #1D4ED8; }
+    [data-theme="dark"] .theme-toggle { background: #111827; border-color: #263244; color: #FBBF24; }
+    [data-theme="dark"] .theme-toggle:hover { border-color: #60A5FA; }
+    [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+    [data-theme="dark"] .hero { background: linear-gradient(180deg, #111C33 0%, #0B1220 100%); }
+    [data-theme="dark"] .hero-badge { background: rgba(96,165,250,0.12); border-color: rgba(96,165,250,0.25); color: #93C5FD; }
+    [data-theme="dark"] .hero-badge .dot { background: #60A5FA; }
+    [data-theme="dark"] .hero h1,
+    [data-theme="dark"] .hero-stat .number,
+    [data-theme="dark"] .section-header h2,
+    [data-theme="dark"] .feature-card h3,
+    [data-theme="dark"] .pillar .pillar-name { color: #F1F5F9; }
+    [data-theme="dark"] .hero h1 .gradient-text { background: linear-gradient(135deg, #60A5FA, #22D3EE); -webkit-background-clip: text; background-clip: text; }
+    [data-theme="dark"] .hero p,
+    [data-theme="dark"] .hero-stat .label,
+    [data-theme="dark"] .section-header p,
+    [data-theme="dark"] .feature-card p,
+    [data-theme="dark"] .mil-level .level-label { color: #B6C2D1; }
+    [data-theme="dark"] .mil-level .level-desc,
+    [data-theme="dark"] .landing-footer p { color: #8391A7; }
+    [data-theme="dark"] .section-header .overline,
+    [data-theme="dark"] .landing-footer a { color: #60A5FA; }
+    [data-theme="dark"] .hero-btn-secondary { background: #111827; color: #E5E7EB; border-color: #263244; }
+    [data-theme="dark"] .hero-btn-secondary:hover { border-color: #60A5FA; color: #93C5FD; }
+    [data-theme="dark"] .section-alt,
+    [data-theme="dark"] .landing-footer { background: #0F172A; }
+    [data-theme="dark"] .landing-footer { border-top-color: #263244; }
+    [data-theme="dark"] .feature-card,
+    [data-theme="dark"] .pillar,
+    [data-theme="dark"] .mil-level { background: #111827; border-color: #263244; }
+    [data-theme="dark"] .mil-level.l2 { border-color: #3B82F6; background: linear-gradient(180deg, #172554, #111827); }
+    [data-theme="dark"] .mil-recommended { background: #1E3A8A; color: #BFDBFE; }
 
     /* ── ANIMATIONS ── */
     @keyframes fadeIn {
@@ -529,6 +587,11 @@
         <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
+    <!-- Fora de .nav-links para continuar visível no mobile, onde os links são ocultados -->
+    <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Ativar modo escuro" title="Ativar modo escuro">
+      <svg class="icon-moon" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      <svg class="icon-sun" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
   </nav>
 
   <!-- HERO -->
@@ -721,7 +784,8 @@
   <!-- FOOTER -->
   <footer class="landing-footer">
     <p>Protótipo TCC · FATEC Zona Leste · Análise e Desenvolvimento de Sistemas · 2026–2027</p>
-    <p style="margin-top: 4px;">Framework Híbrido <a href="#">NIST CSF 2.0</a> × <a href="#">C2M2/MIL</a></p>
+    <p style="margin-top: 4px;">Framework Híbrido <a href="#framework">NIST CSF 2.0</a> × <a href="#framework">C2M2/MIL</a></p>
+    <p style="margin-top: 4px;"><a th:href="@{/termos}">Termos de Uso</a> · <a th:href="@{/privacidade}">Política de Privacidade</a></p>
   </footer>
 
 </body>

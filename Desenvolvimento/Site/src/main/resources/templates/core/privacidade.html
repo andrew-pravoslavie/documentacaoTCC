@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <script th:src="@{/js/theme.js}"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureDesk — Política de Privacidade</title>
+  <meta name="description" content="Política de Privacidade da plataforma SecureDesk: quais dados pessoais são tratados, para quê e como exercer seus direitos (LGPD).">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/legal.css}">
+</head>
+<body>
+
+  <header th:replace="~{fragments/legal :: nav('privacidade')}"></header>
+
+  <main class="legal-main">
+    <h1>Política de Privacidade</h1>
+    <p class="legal-meta">
+      Versão <span th:text="${legalVersao}">0.1</span> · Vigente a partir de <span th:text="${legalDataVigencia}">16/11/2026</span>
+    </p>
+
+    <div th:replace="~{fragments/legal :: minuta}"></div>
+
+    <p>Esta Política explica, em linguagem direta, quais dados pessoais o <strong>SecureDesk</strong> trata, para quê, com quem são compartilhados e como você exerce os direitos previstos na Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD). Ela complementa os <a th:href="@{/termos}">Termos de Uso</a>.</p>
+
+    <nav class="legal-toc" aria-label="Sumário">
+      <h2>Sumário</h2>
+      <ol>
+        <li><a href="#resumo">Resumo</a></li>
+        <li><a href="#papeis">Quem é responsável pelos dados</a></li>
+        <li><a href="#dados">Dados que tratamos</a></li>
+        <li><a href="#finalidades">Finalidades e bases legais</a></li>
+        <li><a href="#cookies">Cookies e armazenamento local</a></li>
+        <li><a href="#compartilhamento">Compartilhamento</a></li>
+        <li><a href="#transferencia">Transferência internacional</a></li>
+        <li><a href="#retencao">Por quanto tempo guardamos</a></li>
+        <li><a href="#seguranca">Segurança</a></li>
+        <li><a href="#direitos">Seus direitos</a></li>
+        <li><a href="#menores">Crianças e adolescentes</a></li>
+        <li><a href="#alteracoes">Alterações desta Política</a></li>
+        <li><a href="#contato">Contato e encarregado</a></li>
+      </ol>
+    </nav>
+
+    <section id="resumo">
+      <h2>1. Resumo</h2>
+      <ul>
+        <li>Coletamos o mínimo necessário para você ter uma conta: <strong>nome, sobrenome e e-mail</strong>. Não pedimos CPF, RG, telefone, endereço residencial ou data de nascimento.</li>
+        <li>Não tratamos dados pessoais sensíveis e não usamos seus dados para publicidade, criação de perfis de consumo ou venda a terceiros.</li>
+        <li>Não usamos ferramentas de análise de audiência nem cookies de rastreamento — apenas o cookie de sessão necessário para manter você conectado.</li>
+        <li>Sua senha é armazenada somente como hash criptográfico (BCrypt); ninguém da equipe consegue lê-la.</li>
+      </ul>
+    </section>
+
+    <section id="papeis">
+      <h2>2. Quem é responsável pelos dados</h2>
+      <p>O SecureDesk é usado por empresas para avaliar a própria segurança da informação. Por isso há dois papéis:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Papel na LGPD</th><th>Quem exerce</th><th>O que decide ou faz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Controlador</strong> (art. 5º, VI)</td>
+              <td>A empresa que usa a plataforma</td>
+              <td>Decide quais colaboradores terão conta, quem é indicado como responsável por ativos e tarefas e quais arquivos são anexados como evidência.</td>
+            </tr>
+            <tr>
+              <td><strong>Operador</strong> (art. 5º, VII)</td>
+              <td>A equipe SecureDesk</td>
+              <td>Armazena e processa esses dados para fazer a plataforma funcionar, seguindo as finalidades desta Política.</td>
+            </tr>
+            <tr>
+              <td><strong>Controlador</strong></td>
+              <td>A equipe SecureDesk</td>
+              <td>Quanto aos dados necessários para autenticar você e manter a segurança da própria plataforma (credenciais e sessão).</td>
+            </tr>
+            <tr>
+              <td><strong>Titular</strong> (art. 5º, V)</td>
+              <td>Você</td>
+              <td>A pessoa a quem os dados se referem: usuários da plataforma e colaboradores citados nominalmente pela empresa.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Na prática: para questões sobre a sua conta ou sobre informações que a sua empresa registrou a seu respeito, o primeiro contato é o <strong>Administrador da sua empresa</strong> na plataforma.</p>
+    </section>
+
+    <section id="dados">
+      <h2>3. Dados que tratamos</h2>
+      <h3>3.1 Dados pessoais</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Dado</th><th>De onde vem</th><th>Observações</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nome e sobrenome</td>
+              <td>Você, o administrador da sua empresa ou a sua conta Google</td>
+              <td>Exibidos no painel e na lista de usuários da empresa.</td>
+            </tr>
+            <tr>
+              <td>E-mail</td>
+              <td>Você, o administrador da sua empresa ou a sua conta Google</td>
+              <td>É o seu identificador de login. É único na plataforma.</td>
+            </tr>
+            <tr>
+              <td>Senha</td>
+              <td>Você ou o administrador que criou a conta</td>
+              <td>Guardada apenas como hash BCrypt, que não pode ser revertido. Quem entra só pelo Google recebe uma senha aleatória que ninguém conhece.</td>
+            </tr>
+            <tr>
+              <td>Perfil de acesso, situação da conta e data de cadastro</td>
+              <td>Gerados pela plataforma ou definidos pelo administrador</td>
+              <td>Administrador, Editor ou Visualizador; conta ativa ou inativa.</td>
+            </tr>
+            <tr>
+              <td>Registro de aceite dos Termos e desta Política</td>
+              <td>Gerado quando a conta é criada</td>
+              <td>Hoje a plataforma registra apenas que o aceite ocorreu.</td>
+            </tr>
+            <tr>
+              <td>Nome de responsáveis por ativos e tarefas</td>
+              <td>Usuários da empresa</td>
+              <td>Campo de texto livre. Recomendamos informar cargo ou setor em vez do nome de uma pessoa.</td>
+            </tr>
+            <tr>
+              <td>Dados pessoais eventualmente contidos em evidências</td>
+              <td>Arquivos anexados por usuários da empresa</td>
+              <td>A plataforma não analisa o conteúdo dos arquivos. Pedimos que não sejam enviados documentos com dados pessoais de terceiros.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>3.2 Login com Google</h3>
+      <p>Se você escolher "Continuar com Google", o Google nos informa o seu <strong>e-mail, nome, sobrenome e um identificador da conta</strong>. Não recebemos a sua senha do Google nem acessamos contatos, arquivos ou qualquer outro dado da sua conta.</p>
+      <h3>3.3 Dados da empresa (não pessoais)</h3>
+      <p>Nome empresarial, CNPJ, setor, porte, número de funcionários e endereço comercial; respostas do diagnóstico, scores e gaps; inventário de ativos de TI; tarefas de remediação; políticas e seu histórico de revisão. Essas informações descrevem a organização e, em regra, não são dados pessoais — mas são tratadas com o mesmo cuidado, pois revelam a postura de segurança da empresa.</p>
+      <h3>3.4 O que não coletamos</h3>
+      <p>CPF, RG, telefone, endereço residencial, data de nascimento, gênero, dados de pagamento, localização, dados biométricos ou qualquer dado pessoal sensível (art. 5º, II, da LGPD).</p>
+    </section>
+
+    <section id="finalidades">
+      <h2>4. Finalidades e bases legais</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Para quê</th><th>Dados usados</th><th>Base legal (LGPD)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Criar a conta, autenticar você e manter a sessão</td>
+              <td>E-mail, senha (hash), dados recebidos do Google, cookie de sessão</td>
+              <td>Execução de contrato e procedimentos preliminares (art. 7º, V)</td>
+            </tr>
+            <tr>
+              <td>Identificar você no painel e para os colegas da sua empresa</td>
+              <td>Nome, sobrenome, perfil</td>
+              <td>Execução de contrato (art. 7º, V)</td>
+            </tr>
+            <tr>
+              <td>Atribuir responsáveis por ativos e tarefas de segurança</td>
+              <td>Nome ou cargo informado pela empresa</td>
+              <td>Legítimo interesse da empresa controladora (art. 7º, IX)</td>
+            </tr>
+            <tr>
+              <td>Guardar evidências de implementação de controles</td>
+              <td>Arquivos anexados</td>
+              <td>Execução de contrato (art. 7º, V)</td>
+            </tr>
+            <tr>
+              <td>Proteger a plataforma contra acesso indevido</td>
+              <td>Credenciais, situação da conta</td>
+              <td>Legítimo interesse e prevenção à fraude (art. 7º, IX)</td>
+            </tr>
+            <tr>
+              <td>Comprovar o aceite dos documentos legais</td>
+              <td>Registro de aceite</td>
+              <td>Cumprimento de obrigação legal (art. 7º, II, e art. 8º, § 2º)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Não tomamos decisões automatizadas que afetem seus interesses pessoais. Os scores calculados pela plataforma avaliam processos da empresa, não pessoas.</p>
+    </section>
+
+    <section id="cookies">
+      <h2>5. Cookies e armazenamento local</h2>
+      <ul>
+        <li><strong>Cookie de sessão (<code>JSESSIONID</code>):</strong> estritamente necessário. Mantém você conectado e expira ao sair ou ao encerrar a sessão. Não exige consentimento.</li>
+        <li><strong>Preferência de tema (<code>securedesk-theme</code>):</strong> guardada no armazenamento local do seu navegador para lembrar a escolha entre modo claro e escuro. Não é enviada ao servidor.</li>
+        <li><strong>Sem rastreamento:</strong> não usamos cookies de publicidade nem ferramentas de análise de audiência.</li>
+        <li><strong>Fontes:</strong> as páginas carregam a fonte tipográfica a partir do Google Fonts; por isso o seu navegador faz uma requisição aos servidores do Google, que recebem o seu endereço IP.</li>
+      </ul>
+    </section>
+
+    <section id="compartilhamento">
+      <h2>6. Compartilhamento</h2>
+      <p>Não vendemos nem alugamos dados pessoais. Os dados são acessados por:</p>
+      <ul>
+        <li><strong>Usuários da sua empresa</strong>, que veem o conteúdo da empresa e a lista de usuários;</li>
+        <li><strong>Google</strong>, apenas se você usar o login com Google (como provedor de identidade) e no carregamento das fontes;</li>
+        <li><strong>Provedor de hospedagem</strong> em que a plataforma estiver instalada, na condição de suboperador;</li>
+        <li><strong>Autoridades públicas</strong>, quando houver obrigação legal ou ordem judicial.</li>
+      </ul>
+    </section>
+
+    <section id="transferencia">
+      <h2>7. Transferência internacional</h2>
+      <p>O login com Google e o carregamento de fontes envolvem servidores do Google, que podem estar fora do Brasil. Nessas situações, a transferência se limita aos dados descritos nos itens 3.2 e 5 e ocorre para viabilizar um recurso que você escolheu usar ou a exibição das páginas.</p>
+    </section>
+
+    <section id="retencao">
+      <h2>8. Por quanto tempo guardamos</h2>
+      <ul>
+        <li><strong>Dados da conta:</strong> enquanto a conta existir. Quando o administrador da empresa remove um usuário, o cadastro é excluído do banco de dados.</li>
+        <li><strong>Contas inativas:</strong> permanecem armazenadas, sem acesso à plataforma, até serem reativadas ou removidas pelo administrador.</li>
+        <li><strong>Conteúdo da empresa e evidências:</strong> enquanto a empresa mantiver o uso da plataforma ou até que seus usuários os excluam.</li>
+        <li><strong>Sessão:</strong> até o logout ou a expiração por inatividade.</li>
+      </ul>
+      <p>Dados podem ser mantidos por prazo maior quando a lei exigir, ou para o exercício regular de direitos em processos.</p>
+    </section>
+
+    <section id="seguranca">
+      <h2>9. Segurança</h2>
+      <p>Adotamos medidas técnicas compatíveis com a natureza do projeto: senhas armazenadas com hash BCrypt, acesso às áreas internas apenas para usuários autenticados, bloqueio de contas inativas e perfis de acesso por usuário. Como se trata de um protótipo acadêmico em evolução, não recomendamos inserir informações que causariam dano relevante se expostas.</p>
+      <p>Se ocorrer um incidente de segurança que possa trazer risco ou dano relevante aos titulares, comunicaremos a empresa controladora e, quando cabível, a Autoridade Nacional de Proteção de Dados (ANPD) e os titulares afetados, nos termos do art. 48 da LGPD.</p>
+    </section>
+
+    <section id="direitos">
+      <h2>10. Seus direitos</h2>
+      <p>A LGPD (art. 18) garante a você, entre outros, os direitos de:</p>
+      <ul>
+        <li>confirmar se tratamos seus dados e acessá-los;</li>
+        <li>corrigir dados incompletos, inexatos ou desatualizados;</li>
+        <li>pedir a anonimização, o bloqueio ou a eliminação de dados desnecessários ou tratados em desconformidade com a lei;</li>
+        <li>pedir a portabilidade dos dados;</li>
+        <li>obter informação sobre com quem os dados foram compartilhados;</li>
+        <li>revogar o consentimento e pedir a eliminação dos dados tratados com base nele;</li>
+        <li>opor-se a tratamento realizado com base em legítimo interesse.</li>
+      </ul>
+      <h3>Como exercer</h3>
+      <ul>
+        <li><strong>Correção e exclusão da conta:</strong> o Administrador da sua empresa pode corrigir seu nome e e-mail, inativar ou remover a sua conta na tela de Configurações.</li>
+        <li><strong>Demais pedidos:</strong> escreva para <span th:replace="~{fragments/legal :: contato}"></span>. Responderemos nos prazos da LGPD e poderemos pedir informações para confirmar a sua identidade.</li>
+        <li>Você também pode apresentar reclamação à ANPD (<a href="https://www.gov.br/anpd" target="_blank" rel="noopener">www.gov.br/anpd</a>).</li>
+      </ul>
+    </section>
+
+    <section id="menores">
+      <h2>11. Crianças e adolescentes</h2>
+      <p>A plataforma é destinada a profissionais de empresas e não é direcionada a menores de 18 anos. Não coletamos intencionalmente dados de crianças e adolescentes.</p>
+    </section>
+
+    <section id="alteracoes">
+      <h2>12. Alterações desta Política</h2>
+      <p>Esta Política pode ser atualizada para refletir mudanças na plataforma ou na legislação. A versão e a data de vigência ficam no topo da página, e mudanças relevantes serão comunicadas na própria plataforma.</p>
+    </section>
+
+    <section id="contato">
+      <h2>13. Contato e encarregado</h2>
+      <p>Pedidos e dúvidas sobre o tratamento de dados pessoais podem ser enviados para <span th:replace="~{fragments/legal :: contato}"></span>. O mesmo canal atende às funções de encarregado pelo tratamento de dados pessoais (art. 41 da LGPD).</p>
+    </section>
+  </main>
+
+  <footer th:replace="~{fragments/legal :: footer}"></footer>
+
+</body>
+</html>

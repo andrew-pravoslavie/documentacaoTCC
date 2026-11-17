@@ -82,6 +82,12 @@ public class UsuarioInteractor implements UsuarioInputBoundary {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public Optional<UsuarioResponseModel> buscarPorEmail(String email) {
+        return usuarioGateway.buscarPorEmail(email).map(UsuarioResponseModel::fromDomain);
+    }
+
+    @Override
     @Transactional
     public UsuarioResponseModel atualizar(Long id, UsuarioRequestModel request) {
         Usuario existente = usuarioGateway.buscarPorId(id)

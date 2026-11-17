@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <script th:src="@{/js/theme.js}"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureDesk — Termos de Uso</title>
+  <meta name="description" content="Termos de Uso da plataforma SecureDesk de diagnóstico de maturidade em cibersegurança para PMEs.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/legal.css}">
+</head>
+<body>
+
+  <header th:replace="~{fragments/legal :: nav('termos')}"></header>
+
+  <main class="legal-main">
+    <h1>Termos de Uso</h1>
+    <p class="legal-meta">
+      Versão <span th:text="${legalVersao}">0.1</span> · Vigente a partir de <span th:text="${legalDataVigencia}">16/11/2026</span>
+    </p>
+
+    <div th:replace="~{fragments/legal :: minuta}"></div>
+
+    <nav class="legal-toc" aria-label="Sumário">
+      <h2>Sumário</h2>
+      <ol>
+        <li><a href="#aceitacao">Aceitação</a></li>
+        <li><a href="#definicoes">Definições</a></li>
+        <li><a href="#servico">O que é o SecureDesk</a></li>
+        <li><a href="#conta">Cadastro e conta</a></li>
+        <li><a href="#uso">Uso permitido</a></li>
+        <li><a href="#conteudo">Conteúdo da empresa</a></li>
+        <li><a href="#modelos">Modelos de políticas e planilhas</a></li>
+        <li><a href="#propriedade">Propriedade intelectual</a></li>
+        <li><a href="#disponibilidade">Disponibilidade e garantias</a></li>
+        <li><a href="#responsabilidade">Limitação de responsabilidade</a></li>
+        <li><a href="#encerramento">Suspensão e encerramento</a></li>
+        <li><a href="#privacidade">Privacidade</a></li>
+        <li><a href="#alteracoes">Alterações destes Termos</a></li>
+        <li><a href="#lei">Lei aplicável e foro</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ol>
+    </nav>
+
+    <section id="aceitacao">
+      <h2>1. Aceitação</h2>
+      <p>Estes Termos de Uso regulam o acesso e a utilização da plataforma <strong>SecureDesk</strong>. Ao criar uma conta, entrar com e-mail e senha ou entrar com uma conta Google, você declara que leu, entendeu e concorda com estes Termos e com a <a th:href="@{/privacidade}">Política de Privacidade</a>.</p>
+      <p>Se você usa a plataforma em nome de uma empresa, declara ter poderes para vinculá-la a estes Termos. Se não concordar com alguma condição, não utilize a plataforma.</p>
+    </section>
+
+    <section id="definicoes">
+      <h2>2. Definições</h2>
+      <ul>
+        <li><strong>Plataforma:</strong> a aplicação web SecureDesk e suas funcionalidades.</li>
+        <li><strong>Equipe SecureDesk ("nós"):</strong> os responsáveis pelo desenvolvimento e pela operação da plataforma.</li>
+        <li><strong>Empresa:</strong> a pequena ou média empresa cujo parque tecnológico é avaliado na plataforma.</li>
+        <li><strong>Usuário ("você"):</strong> a pessoa que acessa a plataforma com uma conta de perfil Administrador, Editor ou Visualizador.</li>
+        <li><strong>Conteúdo da Empresa:</strong> tudo o que os usuários inserem na plataforma — respostas do diagnóstico, inventário de ativos, tarefas, evidências, políticas e dados cadastrais da empresa.</li>
+      </ul>
+    </section>
+
+    <section id="servico">
+      <h2>3. O que é o SecureDesk</h2>
+      <p>O SecureDesk é uma ferramenta de <strong>autoavaliação e acompanhamento</strong> da maturidade em segurança da informação para empresas com pequenos parques tecnológicos (até 100 ativos de TI). Ela combina as seis funções do NIST Cybersecurity Framework 2.0 com os níveis de maturidade (MIL 0 a MIL 3) do modelo C2M2 e oferece:</p>
+      <ul>
+        <li>questionário de diagnóstico e cálculo de scores por função;</li>
+        <li>radar de maturidade, lista de lacunas (gaps) e matriz de prioridade;</li>
+        <li>inventário de ativos de TI, limitado a 100 ativos por empresa;</li>
+        <li>quadro de tarefas de remediação com anexação de evidências;</li>
+        <li>repositório de políticas e modelos de documentos para download.</li>
+      </ul>
+      <h3>3.1 O que o SecureDesk não é</h3>
+      <p>Os resultados dependem inteiramente das respostas informadas pelos usuários e têm caráter <strong>orientativo</strong>. O SecureDesk <strong>não</strong> é auditoria, certificação, parecer jurídico ou consultoria de segurança, e seus scores não atestam conformidade com a LGPD, com a ABNT NBR ISO/IEC 27001 ou com qualquer outra norma. A plataforma também não monitora, protege nem testa os sistemas da empresa: as decisões e a implementação dos controles são de responsabilidade da própria empresa.</p>
+      <h3>3.2 Natureza acadêmica</h3>
+      <p>A plataforma é um protótipo desenvolvido como Trabalho de Graduação. Ela é disponibilizada gratuitamente, para fins de estudo e validação, e pode ser alterada ou descontinuada.</p>
+    </section>
+
+    <section id="conta">
+      <h2>4. Cadastro e conta</h2>
+      <ul>
+        <li>O uso das áreas internas exige uma conta. Você deve ter 18 anos ou mais e informar dados verdadeiros e atualizados.</li>
+        <li>A conta é pessoal. Você é responsável por manter sua senha em sigilo e por toda atividade realizada com a sua conta. Avise o administrador da sua empresa se suspeitar de uso indevido.</li>
+        <li>Se você entrar com o Google e ainda não tiver cadastro, uma conta com perfil <strong>Editor</strong> é criada automaticamente com o nome e o e-mail da sua conta Google.</li>
+        <li>O Administrador da empresa pode cadastrar, editar, inativar e remover outros usuários e definir o perfil de cada um. Cabe à empresa manter essa lista atualizada, inclusive removendo quem deixa a organização.</li>
+        <li>Contas inativadas não conseguem entrar na plataforma.</li>
+      </ul>
+    </section>
+
+    <section id="uso">
+      <h2>5. Uso permitido</h2>
+      <p>Você pode usar a plataforma para avaliar e melhorar a segurança da informação da sua empresa. Ao utilizá-la, você concorda em <strong>não</strong>:</p>
+      <ul>
+        <li>acessar ou tentar acessar contas, dados ou áreas para os quais não tem autorização;</li>
+        <li>testar, explorar ou contornar mecanismos de segurança da plataforma sem autorização por escrito da equipe;</li>
+        <li>enviar arquivos com código malicioso ou conteúdo ilícito, ofensivo ou que viole direitos de terceiros;</li>
+        <li>automatizar acessos de forma que degrade o serviço para os demais usuários;</li>
+        <li>copiar, revender ou explorar comercialmente a plataforma sem autorização;</li>
+        <li>apresentar os resultados do diagnóstico a terceiros como certificação ou auditoria independente.</li>
+      </ul>
+    </section>
+
+    <section id="conteudo">
+      <h2>6. Conteúdo da empresa</h2>
+      <p>O Conteúdo da Empresa pertence à empresa. Você nos concede apenas a permissão necessária para armazenar, processar e exibir esse conteúdo aos usuários da própria empresa, com a finalidade de prestar as funcionalidades descritas nestes Termos. Não usamos esse conteúdo para publicidade nem o vendemos.</p>
+      <p>Você é responsável pelo que insere na plataforma e declara ter o direito de fazê-lo. Em especial:</p>
+      <ul>
+        <li><strong>Evidências:</strong> os arquivos anexados às tarefas (limite de 10 MB por arquivo) devem comprovar controles de segurança. Não envie documentos com dados pessoais de terceiros, dados pessoais sensíveis, senhas, chaves de acesso ou segredos de negócio que não precisem estar ali.</li>
+        <li><strong>Responsáveis por ativos e tarefas:</strong> sempre que possível, indique o cargo ou o setor em vez do nome de uma pessoa.</li>
+        <li><strong>Cópias de segurança:</strong> por se tratar de um protótipo, mantenha cópia própria de tudo o que for importante para a empresa.</li>
+      </ul>
+    </section>
+
+    <section id="modelos">
+      <h2>7. Modelos de políticas e planilhas</h2>
+      <p>Os modelos disponíveis para download (políticas, inventário, matriz de riscos e checklist) são <strong>pontos de partida</strong> baseados em boas práticas do NIST CSF 2.0, da ABNT NBR ISO/IEC 27001 e 27002 e da LGPD. Eles precisam ser preenchidos, adaptados à realidade da empresa e aprovados por quem tem autoridade para isso. Usar um modelo sem adaptação não torna a empresa conforme a nenhuma norma ou lei; quando houver impacto jurídico, consulte um profissional habilitado.</p>
+      <p>Você pode usar, copiar e modificar os modelos livremente dentro da sua empresa.</p>
+    </section>
+
+    <section id="propriedade">
+      <h2>8. Propriedade intelectual</h2>
+      <p>O software, a identidade visual, os textos do questionário e a metodologia de pontuação do SecureDesk pertencem aos seus autores. Estes Termos não transferem a você nenhum direito sobre eles além do direito de usar a plataforma conforme aqui descrito.</p>
+      <p>NIST Cybersecurity Framework, C2M2, ISO/IEC e ABNT são referências e marcas de seus respectivos titulares. O SecureDesk se baseia em materiais públicos dessas organizações, não reproduz o texto das normas ABNT/ISO e não possui vínculo, endosso ou certificação de nenhuma delas.</p>
+    </section>
+
+    <section id="disponibilidade">
+      <h2>9. Disponibilidade e garantias</h2>
+      <p>A plataforma é fornecida <strong>"no estado em que se encontra"</strong>. Trabalhamos para mantê-la disponível e correta, mas, por ser um protótipo acadêmico gratuito, não há acordo de nível de serviço: podem ocorrer falhas, indisponibilidades, alterações de funcionalidades e, em casos extremos, perda de dados. Não garantimos que os resultados do diagnóstico sejam adequados a uma finalidade específica.</p>
+    </section>
+
+    <section id="responsabilidade">
+      <h2>10. Limitação de responsabilidade</h2>
+      <p>Na máxima extensão permitida pela legislação brasileira, a equipe SecureDesk não responde por danos indiretos, lucros cessantes, perda de dados ou incidentes de segurança ocorridos nos sistemas da empresa, nem por decisões tomadas com base nos resultados do diagnóstico ou nos modelos de documentos.</p>
+      <p>Nada nestes Termos exclui responsabilidades que não possam ser afastadas por lei, inclusive os direitos assegurados pelo Código de Defesa do Consumidor e pela LGPD, quando aplicáveis.</p>
+    </section>
+
+    <section id="encerramento">
+      <h2>11. Suspensão e encerramento</h2>
+      <ul>
+        <li>Você pode deixar de usar a plataforma a qualquer momento e pedir ao administrador da sua empresa a exclusão da sua conta.</li>
+        <li>Podemos suspender ou encerrar contas que violem estes Termos ou coloquem em risco a plataforma ou outros usuários.</li>
+        <li>Se a plataforma for descontinuada, faremos o possível para avisar com antecedência e permitir que a empresa copie o seu conteúdo.</li>
+      </ul>
+    </section>
+
+    <section id="privacidade">
+      <h2>12. Privacidade</h2>
+      <p>O tratamento de dados pessoais realizado pela plataforma está descrito na <a th:href="@{/privacidade}">Política de Privacidade</a>, que faz parte destes Termos.</p>
+    </section>
+
+    <section id="alteracoes">
+      <h2>13. Alterações destes Termos</h2>
+      <p>Podemos atualizar estes Termos para refletir mudanças na plataforma ou na legislação. A versão e a data de vigência ficam indicadas no topo desta página. Mudanças relevantes serão comunicadas na própria plataforma; o uso continuado após a vigência da nova versão significa concordância com ela.</p>
+    </section>
+
+    <section id="lei">
+      <h2>14. Lei aplicável e foro</h2>
+      <p>Estes Termos são regidos pelas leis da República Federativa do Brasil. Fica eleito o foro da Comarca de São Paulo/SP para resolver controvérsias, ressalvado o direito do consumidor de demandar no foro do seu domicílio.</p>
+    </section>
+
+    <section id="contato">
+      <h2>15. Contato</h2>
+      <p>Dúvidas sobre estes Termos podem ser enviadas para <span th:replace="~{fragments/legal :: contato}"></span>.</p>
+    </section>
+  </main>
+
+  <footer th:replace="~{fragments/legal :: footer}"></footer>
+
+</body>
+</html>

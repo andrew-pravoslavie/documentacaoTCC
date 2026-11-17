@@ -2,6 +2,7 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
+  <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SecureDesk — Dashboard</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -30,9 +31,11 @@
       border: none; cursor: pointer; font-family: inherit;
       display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;
     }
-    .banner-btn.white { background: #fff; color: #1E3A5F; }
+    .banner-btn.white, .banner-btn.white:hover { color: #1E3A5F; }
+    .banner-btn.white { background: #fff; }
     .banner-btn.white:hover { background: #F1F5F9; transform: translateY(-1px); }
-    .banner-btn.ghost { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+    .banner-btn.ghost, .banner-btn.ghost:hover { color: #FFFFFF; }
+    .banner-btn.ghost { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); }
     .banner-btn.ghost:hover { background: rgba(255,255,255,0.25); }
 
     .score-ring {
@@ -149,7 +152,8 @@
           </div>
           <div class="stat-value" th:text="${scoreGlobalFormatado != null ? scoreGlobalFormatado : '45%'}">45%</div>
           <div class="stat-label">Score Global de Maturidade</div>
-          <div class="stat-change up">↑ 8% desde o último mês</div>
+          <div class="stat-change up" th:if="${!diagnosticoReal}">↑ 8% desde o último mês</div>
+          <div class="stat-change up" th:if="${diagnosticoReal}" th:text="'Diagnóstico de ' + ${painel.dataUltimoDiagnostico}">Diagnóstico de 24/09/2026</div>
         </div>
         <div class="stat-card">
           <div class="stat-icon purple">
@@ -165,7 +169,8 @@
           </div>
           <div class="stat-value" th:text="${totalGaps != null ? totalGaps : '12'}">12</div>
           <div class="stat-label">Gaps Identificados</div>
-          <div class="stat-change down">↓ 3 resolvidos esta semana</div>
+          <div class="stat-change down" th:if="${!diagnosticoReal}">↓ 3 resolvidos esta semana</div>
+          <div class="stat-change down" th:if="${diagnosticoReal}" th:text="${gapsCriticos} + ' críticos'">2 críticos</div>
         </div>
         <div class="stat-card">
           <div class="stat-icon green">
@@ -233,7 +238,7 @@
               <svg width="160" height="160" viewBox="0 0 160 160">
                 <circle cx="80" cy="80" r="68" fill="none" stroke="#E2E8F0" stroke-width="12"/>
                 <circle cx="80" cy="80" r="68" fill="none" stroke="url(#scoreGrad)" stroke-width="12"
-                        stroke-dasharray="427.26" stroke-dashoffset="235"
+                        stroke-dasharray="427.26" th:attr="stroke-dashoffset=${painel.scoreRingOffset}" stroke-dashoffset="235"
                         stroke-linecap="round" transform="rotate(-90 80 80)"/>
                 <defs>
                   <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -321,7 +326,7 @@
 
         <div class="card animate-fade">
           <div class="card-header">
-            <h3>Gaps Críticos</h3>
+            <h3 th:text="${diagnosticoReal} ? 'Gaps Prioritários' : 'Gaps Críticos'">Gaps Críticos</h3>
             <a th:href="@{/governanca}" class="btn btn-ghost btn-sm">Ver todos →</a>
           </div>
           <div class="card-body" style="padding: 0;">
@@ -333,7 +338,7 @@
                   <th>MIL</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody th:if="${!diagnosticoReal}">
                 <tr>
                   <td style="font-weight: 500;">Plano de recuperação inexistente</td>
                   <td><span class="nist-badge nist-rc">RC</span></td>
@@ -358,6 +363,16 @@
                   <td style="font-weight: 500;">Resposta a incidentes informal</td>
                   <td><span class="nist-badge nist-rs">RS</span></td>
                   <td><span class="mil-badge mil-1">MIL 1</span></td>
+                </tr>
+              </tbody>
+              <tbody th:if="${diagnosticoReal}">
+                <tr th:each="g : ${painel.gapsPrioritarios}">
+                  <td style="font-weight: 500;" th:text="${g.titulo}">Plano de recuperação inexistente</td>
+                  <td><span class="nist-badge" th:classappend="'nist-' + ${#strings.toLowerCase(g.funcaoSigla)}" th:text="${g.funcaoSigla}">RC</span></td>
+                  <td><span class="mil-badge" th:classappend="'mil-' + ${g.milAtual}" th:text="'MIL ' + ${g.milAtual}">MIL 0</span></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(painel.gapsPrioritarios)}">
+                  <td colspan="3" style="color: var(--text-muted);">Nenhum gap abaixo do MIL 2 no último diagnóstico.</td>
                 </tr>
               </tbody>
             </table>

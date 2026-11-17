@@ -2,6 +2,7 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
+  <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SecureDesk — Configurações</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -107,14 +108,14 @@
 
     .danger-zone {
       border-color: var(--danger);
-      background: #FFF5F5;
+      background: var(--danger-light);
     }
     .danger-zone h3 { color: var(--danger); }
 
     .company-logo-placeholder {
       width: 80px; height: 80px;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
+      background: linear-gradient(135deg, #1E3A5F, #0891B2);
       display: flex; align-items: center; justify-content: center;
       color: white;
       font-size: 28px; font-weight: 800;
@@ -199,47 +200,51 @@
 
             <div class="company-logo-placeholder">IT</div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-              <div class="form-group">
-                <label class="form-label">Nome da Empresa</label>
-                <input class="form-input" th:value="${empresaNome}" value="InnovaTech Soluções Ltda.">
+            <div th:if="${empresaSucesso}" class="alert-banner alert-success" role="status" th:text="${empresaSucesso}">Perfil atualizado.</div>
+            <div th:if="${empresaErro}" class="alert-banner alert-error" role="alert" th:text="${empresaErro}">Erro ao salvar o perfil.</div>
+
+            <form id="empresaForm" th:action="@{/configuracoes/empresa}" method="post">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="form-group">
+                  <label class="form-label" for="empresa-nome">Nome da Empresa</label>
+                  <input class="form-input" id="empresa-nome" name="nomeEmpresa" th:value="${empresaNome}" value="InnovaTech Soluções Ltda." maxlength="150" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="empresa-cnpj">CNPJ</label>
+                  <input class="form-input" id="empresa-cnpj" name="cnpj" th:value="${empresaCnpj}" value="12.345.678/0001-90" maxlength="18">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="empresa-setor">Setor</label>
+                  <select class="form-select" id="empresa-setor" name="setor">
+                    <option th:each="opcao : ${ {'Comércio', 'Tecnologia', 'Serviços', 'Indústria', 'Saúde'} }"
+                            th:value="${opcao}" th:text="${opcao}" th:selected="${opcao == empresaSetor}">Tecnologia</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="empresa-porte">Porte</label>
+                  <select class="form-select" id="empresa-porte" name="porte">
+                    <option th:each="opcao : ${ {'Microempresa', 'Pequena Empresa', 'Média Empresa'} }"
+                            th:value="${opcao}" th:text="${opcao}" th:selected="${opcao == empresaPorte}">Pequena Empresa</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="empresa-funcionarios">Nº de Funcionários</label>
+                  <input class="form-input" id="empresa-funcionarios" name="numeroFuncionarios" type="number" min="0" th:value="${empresaFuncionarios}" value="12">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nº de Dispositivos Gerenciados (Trava 100 ativos)</label>
+                  <input class="form-input" type="number" max="100" th:value="${totalAtivos}" value="0" readonly>
+                  <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;" th:text="${trava100Ativos != null ? trava100Ativos : '0 de 100 ativos gerenciados (trava PME em conformidade)'}">0 de 100 ativos gerenciados (trava PME em conformidade)</div>
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                  <label class="form-label" for="empresa-endereco">Endereço</label>
+                  <input class="form-input" id="empresa-endereco" name="endereco" th:value="${empresaEndereco}" value="Rua das Inovações, 123 — São Paulo, SP" maxlength="200">
+                </div>
               </div>
-              <div class="form-group">
-                <label class="form-label">CNPJ</label>
-                <input class="form-input" th:value="${empresaCnpj}" value="12.345.678/0001-90">
+              <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
+                <button type="submit" class="btn btn-primary">Salvar Perfil da Empresa</button>
               </div>
-              <div class="form-group">
-                <label class="form-label">Setor</label>
-                <select class="form-select">
-                  <option>Comércio</option>
-                  <option selected>Tecnologia</option>
-                  <option>Serviços</option>
-                  <option>Indústria</option>
-                  <option>Saúde</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Porte</label>
-                <select class="form-select">
-                  <option>Microempresa</option>
-                  <option selected>Pequena Empresa</option>
-                  <option>Média Empresa</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Nº de Funcionários</label>
-                <input class="form-input" type="number" th:value="${empresaFuncionarios}" value="12">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Nº de Dispositivos Gerenciados (Trava 100 ativos)</label>
-                <input class="form-input" type="number" max="100" th:value="${totalAtivos}" value="0" readonly>
-                <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;" th:text="${trava100Ativos != null ? trava100Ativos : '0 de 100 ativos gerenciados (trava PME em conformidade)'}">0 de 100 ativos gerenciados (trava PME em conformidade)</div>
-              </div>
-              <div class="form-group" style="grid-column: span 2;">
-                <label class="form-label">Endereço</label>
-                <input class="form-input" value="Rua das Inovações, 123 — São Paulo, SP">
-              </div>
-            </div>
+            </form>
           </div>
 
           <!-- Usuários -->
@@ -259,7 +264,7 @@
             <p class="section-desc">Gerencie quem tem acesso à plataforma e seus níveis de permissão (NIST CSF 2.0 PR.AC & C2M2).</p>
 
             <!-- Formulário Thymeleaf Real (Cadastrar / Editar Usuário) -->
-            <div style="padding: 20px; background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 24px;">
+            <div style="padding: 20px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 24px;">
               <h4 style="font-size: 15px; font-weight: 600; margin-bottom: 4px;"
                   th:text="${usuarioEmEdicaoId != null ? 'Editar Colaborador #' + usuarioEmEdicaoId : 'Cadastrar Novo Usuário da PME'}">
                 Cadastrar Novo Usuário da PME

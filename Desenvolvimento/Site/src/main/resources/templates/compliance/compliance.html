@@ -2,6 +2,7 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
+  <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SecureDesk — Compliance e Políticas</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -371,7 +372,7 @@
       </div>
 
       <div class="base-templates-grid stagger">
-        <a href="#" class="base-template-item" onclick="event.preventDefault(); alert('Download simulado: Template_PSI_Base.docx')">
+        <a th:href="@{/downloads/templates/Template_PSI_Base.docx}" class="base-template-item" download="Template_PSI_Base.docx">
           <div class="bti-icon" style="background: #DBEAFE;">📋</div>
           <div class="bti-info">
             <h5>PSI — Modelo Base</h5>
@@ -380,7 +381,7 @@
           <span class="bti-ext">docx</span>
         </a>
 
-        <a href="#" class="base-template-item" onclick="event.preventDefault(); alert('Download simulado: Template_Controle_Acesso_Base.docx')">
+        <a th:href="@{/downloads/templates/Template_Controle_Acesso_Base.docx}" class="base-template-item" download="Template_Controle_Acesso_Base.docx">
           <div class="bti-icon" style="background: #F3E8FF;">🔐</div>
           <div class="bti-info">
             <h5>Controle de Acesso</h5>
@@ -389,7 +390,7 @@
           <span class="bti-ext">docx</span>
         </a>
 
-        <a href="#" class="base-template-item" onclick="event.preventDefault(); alert('Download simulado: Template_Backup_Base.docx')">
+        <a th:href="@{/downloads/templates/Template_Backup_Base.docx}" class="base-template-item" download="Template_Backup_Base.docx">
           <div class="bti-icon" style="background: #D1FAE5;">💾</div>
           <div class="bti-info">
             <h5>Backup e Restauração</h5>
@@ -398,7 +399,7 @@
           <span class="bti-ext">docx</span>
         </a>
 
-        <a href="#" class="base-template-item" onclick="event.preventDefault(); alert('Download simulado: Template_LGPD_Base.docx')">
+        <a th:href="@{/downloads/templates/Template_LGPD_Base.docx}" class="base-template-item" download="Template_LGPD_Base.docx">
           <div class="bti-icon" style="background: #FEF3C7;">⚖️</div>
           <div class="bti-info">
             <h5>Privacidade e LGPD</h5>
@@ -407,7 +408,7 @@
           <span class="bti-ext">docx</span>
         </a>
 
-        <a href="#" class="base-template-item" onclick="event.preventDefault(); alert('Download simulado: Template_Resposta_Incidentes_Base.docx')">
+        <a th:href="@{/downloads/templates/Template_Resposta_Incidentes_Base.docx}" class="base-template-item" download="Template_Resposta_Incidentes_Base.docx">
           <div class="bti-icon" style="background: #FEE2E2;">🚨</div>
           <div class="bti-info">
             <h5>Gestão de Incidentes</h5>
@@ -416,7 +417,7 @@
           <span class="bti-ext">docx</span>
         </a>
 
-        <a href="#" class="base-template-item" onclick="event.preventDefault(); alert('Download simulado: Template_Senhas_Base.docx')">
+        <a th:href="@{/downloads/templates/Template_Senhas_Base.docx}" class="base-template-item" download="Template_Senhas_Base.docx">
           <div class="bti-icon" style="background: #CCFBF1;">🔑</div>
           <div class="bti-info">
             <h5>Senhas e Credenciais</h5>
@@ -425,7 +426,7 @@
           <span class="bti-ext">docx</span>
         </a>
 
-        <a href="#" class="base-template-item" onclick="event.preventDefault(); alert('Download simulado: Inventario_Ativos_Base.xlsx')">
+        <a th:href="@{/downloads/templates/Inventario_Ativos_Base.xlsx}" class="base-template-item" download="Inventario_Ativos_Base.xlsx">
           <div class="bti-icon" style="background: #E0E7FF;">📊</div>
           <div class="bti-info">
             <h5>Inventário de Ativos</h5>
@@ -434,7 +435,7 @@
           <span class="bti-ext">xlsx</span>
         </a>
 
-        <a href="#" class="base-template-item" onclick="event.preventDefault(); alert('Download simulado: Analise_Riscos_Base.xlsx')">
+        <a th:href="@{/downloads/templates/Analise_Riscos_Base.xlsx}" class="base-template-item" download="Analise_Riscos_Base.xlsx">
           <div class="bti-icon" style="background: #FCE7F3;">📈</div>
           <div class="bti-info">
             <h5>Análise de Riscos</h5>
@@ -443,7 +444,7 @@
           <span class="bti-ext">xlsx</span>
         </a>
 
-        <a href="#" class="base-template-item" onclick="event.preventDefault(); alert('Download simulado: Checklist_NIST_CSF_Base.xlsx')">
+        <a th:href="@{/downloads/templates/Checklist_NIST_CSF_Base.xlsx}" class="base-template-item" download="Checklist_NIST_CSF_Base.xlsx">
           <div class="bti-icon" style="background: #DBEAFE;">✅</div>
           <div class="bti-info">
             <h5>Checklist NIST CSF 2.0</h5>

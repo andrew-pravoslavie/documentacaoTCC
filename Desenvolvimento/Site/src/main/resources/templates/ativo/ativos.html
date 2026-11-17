@@ -2,6 +2,7 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
+  <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SecureDesk — Inventário de Ativos de TI</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -85,7 +86,7 @@
     .table-ativos th {
       font-weight: 600;
       color: var(--text-secondary);
-      background: #F8FAFC;
+      background: var(--surface-alt);
     }
     .actions-cell {
       display: flex;
@@ -126,7 +127,7 @@
           <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--text-muted);">
             Cota do Parque Tecnológico (RN01)
           </div>
-          <div style="font-size: 26px; font-weight: 800; color: var(--text-primary); margin-top: 2px;">
+          <div style="font-size: 26px; font-weight: 800; color: var(--text); margin-top: 2px;">
             <span th:text="${ativosTexto}">0/100</span>
             <span style="font-size: 13px; font-weight: 500; color: var(--text-secondary);" th:text="${trava100Ativos}">
               0 de 100 ativos gerenciados

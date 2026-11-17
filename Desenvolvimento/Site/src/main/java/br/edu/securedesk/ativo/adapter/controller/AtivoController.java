@@ -150,12 +150,5 @@ public class AtivoController {
         model.addAttribute("trava100Ativos",
                 String.format("%d de %d ativos gerenciados (%d disponíveis na cota da PME)",
                         totalAtivos, limiteAtivos, cotaDisponivel));
-
-        // Dados de cabeçalho/sidebar da PME
-        model.addAttribute("empresaNome", "InnovaTech Soluções Ltda.");
-        model.addAttribute("usuarioNome", "Gabriel Andrew");
-        model.addAttribute("usuarioPerfil", "Administrador");
-        model.addAttribute("usuarioAvatar", "GA");
-        model.addAttribute("totalGaps", 5);
     }
 }

@@ -2,6 +2,7 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
+  <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SecureDesk — Entrar</title>
   <meta name="description" content="Acesse a plataforma SecureDesk para gerenciar a segurança da informação da sua empresa.">
@@ -266,6 +267,7 @@
     }
 
     .submit-btn:hover {
+      color: #FFFFFF;
       transform: translateY(-1px);
       box-shadow: 0 6px 20px rgba(30,58,95,0.3);
     }
@@ -303,9 +305,52 @@
       transition: all 0.2s;
     }
     .social-btn:hover {
+      color: #1E293B;
       border-color: #2563EB;
       background: #F8FAFC;
     }
+
+    .auth-alert {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 18px;
+      border: 1px solid transparent;
+    }
+    .auth-alert.error { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+    .auth-alert.success { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+    .auth-alert.info { background: #EFF6FF; border-color: #BFDBFE; color: #1E40AF; }
+
+    /* ── TEMA ESCURO (html[data-theme="dark"], ver /js/theme.js) ── */
+    [data-theme="dark"] { color-scheme: dark; }
+    [data-theme="dark"] body { background: #0B1220; }
+    [data-theme="dark"] a { color: #60A5FA; }
+    [data-theme="dark"] a:hover { color: #93C5FD; }
+    [data-theme="dark"] .auth-left a, [data-theme="dark"] .auth-left a:hover { color: inherit; }
+    [data-theme="dark"] .auth-form-container h2,
+    [data-theme="dark"] .field label { color: #F1F5F9; }
+    [data-theme="dark"] .auth-form-container .auth-subtitle,
+    [data-theme="dark"] .auth-form-container .back-link,
+    [data-theme="dark"] .remember-row label,
+    [data-theme="dark"] .auth-form label { color: #B6C2D1; }
+    [data-theme="dark"] .auth-form-container .back-link:hover { color: #FFFFFF; }
+    [data-theme="dark"] .auth-tabs { background: #111827; }
+    [data-theme="dark"] .auth-tab { color: #8391A7; }
+    [data-theme="dark"] .auth-tab.active { background: #1F2937; color: #F1F5F9; }
+    [data-theme="dark"] .field input, [data-theme="dark"] .field select { background: #111827; border-color: #263244; color: #E5E7EB; }
+    [data-theme="dark"] .field input::placeholder { color: #64748B; }
+    [data-theme="dark"] .field .hint, [data-theme="dark"] .divider, [data-theme="dark"] .terms { color: #8391A7; }
+    [data-theme="dark"] .divider::before, [data-theme="dark"] .divider::after { background: #263244; }
+    [data-theme="dark"] .social-btn, [data-theme="dark"] .social-btn:hover { background: #111827; border-color: #263244; color: #E5E7EB; }
+    [data-theme="dark"] .social-btn:hover { background: #1F2937; border-color: #60A5FA; }
+    [data-theme="dark"] .submit-btn, [data-theme="dark"] .submit-btn:hover { color: #FFFFFF; }
+    [data-theme="dark"] .auth-alert.error { background: #450A0A; border-color: #7F1D1D; color: #FECACA; }
+    [data-theme="dark"] .auth-alert.success { background: #064E3B; border-color: #065F46; color: #A7F3D0; }
+    [data-theme="dark"] .auth-alert.info { background: #172554; border-color: #1E3A8A; color: #BFDBFE; }
+
+    .consent-label { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #475569; cursor: pointer; }
+    [data-theme="dark"] .consent-label { color: #B6C2D1; }
 
     .terms {
       text-align: center;
@@ -388,21 +433,41 @@
       <h2>Bem-vindo(a)</h2>
       <p class="auth-subtitle">Acesse sua conta ou crie uma nova para começar.</p>
 
+      <!-- Alertas de autenticação -->
+      <div class="auth-alert error" role="alert" th:if="${param.error != null and param.error[0] == 'inativo'}">
+        Este usuário está inativo. Procure o administrador da empresa para reativar o acesso.
+      </div>
+      <div class="auth-alert error" role="alert" th:if="${param.error != null and param.error[0] != 'inativo'}">
+        E-mail ou senha inválidos. Confira os dados e tente novamente.
+      </div>
+      <div class="auth-alert success" role="status" th:if="${param.logout != null}">
+        Você saiu da plataforma com segurança.
+      </div>
+      <div class="auth-alert success" role="status" th:if="${sucesso != null or param.registrado != null}"
+           th:text="${sucesso != null ? sucesso : 'Conta criada com sucesso! Entre com seu e-mail e senha.'}">
+        Conta criada com sucesso!
+      </div>
+      <div class="auth-alert error" role="alert" th:if="${erro != null}" th:text="${erro}">Erro ao criar a conta.</div>
+      <div class="auth-alert info" role="status" th:if="${param.google != null}">
+        O login com Google não está configurado neste ambiente (defina <code>GOOGLE_CLIENT_ID</code> e
+        <code>GOOGLE_CLIENT_SECRET</code>). Entre com e-mail e senha.
+      </div>
+
       <!-- Tabs -->
       <div class="auth-tabs">
-        <button class="auth-tab active" onclick="switchTab('login')">Entrar</button>
-        <button class="auth-tab" onclick="switchTab('register')">Criar Conta</button>
+        <button type="button" class="auth-tab active" onclick="switchTab('login')">Entrar</button>
+        <button type="button" class="auth-tab" onclick="switchTab('register')">Criar Conta</button>
       </div>
 
       <!-- LOGIN FORM -->
       <form class="auth-form active" id="loginForm" th:action="@{/login}" method="post">
         <div class="field">
           <label for="login-email">E-mail</label>
-          <input type="email" id="login-email" name="email" placeholder="seu@email.com.br" value="admin@innovatech.com.br">
+          <input type="email" id="login-email" name="email" placeholder="seu@email.com.br" value="admin@innovatech.com.br" required autocomplete="username">
         </div>
         <div class="field">
           <label for="login-password">Senha</label>
-          <input type="password" id="login-password" name="password" placeholder="••••••••" value="12345678">
+          <input type="password" id="login-password" name="password" placeholder="••••••••" value="12345678" required autocomplete="current-password">
         </div>
         <div class="remember-row">
           <label><input type="checkbox" checked> Lembrar de mim</label>
@@ -415,57 +480,56 @@
 
         <div class="divider">ou continue com</div>
 
-        <a th:href="@{/dashboard}" class="social-btn">
+        <a th:href="@{${googleLoginUrl}}" href="/oauth2/authorization/google" class="social-btn" id="googleLoginBtn">
           <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
           Continuar com Google
         </a>
 
-        <p class="terms">Ao entrar, você concorda com os <a href="#">Termos de Uso</a> e <a href="#">Política de Privacidade</a>.</p>
+        <p class="terms">Ao entrar, você concorda com os <a th:href="@{/termos}" target="_blank" rel="noopener">Termos de Uso</a> e a <a th:href="@{/privacidade}" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
       </form>
 
       <!-- REGISTER FORM -->
-      <form class="auth-form" id="registerForm" th:action="@{/login}" method="post">
+      <form class="auth-form" id="registerForm" th:action="@{/registro}" method="post">
         <div class="field-row">
           <div class="field">
             <label for="reg-name">Nome</label>
-            <input type="text" id="reg-name" placeholder="Seu nome">
+            <input type="text" id="reg-name" name="nome" th:value="${registroForm.nome}" placeholder="Seu nome" maxlength="80" required>
           </div>
           <div class="field">
             <label for="reg-lastname">Sobrenome</label>
-            <input type="text" id="reg-lastname" placeholder="Sobrenome">
+            <input type="text" id="reg-lastname" name="sobrenome" th:value="${registroForm.sobrenome}" placeholder="Sobrenome" maxlength="80">
           </div>
         </div>
         <div class="field">
           <label for="reg-company">Nome da Empresa</label>
-          <input type="text" id="reg-company" placeholder="Ex: InnovaTech Soluções">
+          <input type="text" id="reg-company" name="nomeEmpresa" th:value="${registroForm.nomeEmpresa}" placeholder="Ex: InnovaTech Soluções" maxlength="150">
         </div>
         <div class="field">
           <label for="reg-email">E-mail corporativo</label>
-          <input type="email" id="reg-email" placeholder="seu@empresa.com.br">
+          <input type="email" id="reg-email" name="email" th:value="${registroForm.email}" placeholder="seu@empresa.com.br" maxlength="120" required autocomplete="username">
         </div>
         <div class="field-row">
           <div class="field">
             <label for="reg-password">Senha</label>
-            <input type="password" id="reg-password" placeholder="Mín. 8 caracteres">
+            <input type="password" id="reg-password" name="senha" placeholder="Mín. 8 caracteres" minlength="8" required autocomplete="new-password">
           </div>
           <div class="field">
             <label for="reg-confirm">Confirmar Senha</label>
-            <input type="password" id="reg-confirm" placeholder="Repita a senha">
+            <input type="password" id="reg-confirm" name="confirmarSenha" placeholder="Repita a senha" minlength="8" required autocomplete="new-password">
           </div>
         </div>
         <div class="field">
-          <label for="reg-devices">Qtd. de dispositivos</label>
-          <select id="reg-devices">
-            <option>1 – 25 dispositivos</option>
-            <option selected>26 – 50 dispositivos</option>
-            <option>51 – 100 dispositivos</option>
+          <label for="reg-perfil">Perfil de acesso</label>
+          <select id="reg-perfil" name="perfil">
+            <option th:each="p : ${perfisUsuario}" th:value="${p.name()}" th:text="${p.descricao}"
+                    th:selected="${p == registroForm.perfil}">Administrador</option>
           </select>
-          <div class="hint">Estimativa do parque tecnológico gerenciado</div>
+          <div class="hint">Administrador, Editor ou Visualizador — define o nível de permissão da conta</div>
         </div>
         <div style="margin-bottom: 22px;">
-          <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #475569; cursor: pointer;">
-            <input type="checkbox" style="accent-color: #2563EB; width: 16px; height: 16px; margin-top: 2px;">
-            Li e concordo com os <a href="#" style="margin-left: 4px;">Termos de Uso</a>&nbsp;e&nbsp;<a href="#">Política de Privacidade</a>
+          <label class="consent-label">
+            <input type="checkbox" name="consentimentoLgpd" value="true" required style="accent-color: #2563EB; width: 16px; height: 16px; margin-top: 2px;">
+            <span>Li e concordo com os <a th:href="@{/termos}" target="_blank" rel="noopener">Termos de Uso</a> e a <a th:href="@{/privacidade}" target="_blank" rel="noopener">Política de Privacidade</a> (LGPD)</span>
           </label>
         </div>
         <button type="submit" class="submit-btn">
@@ -498,6 +562,14 @@
         subtitle.textContent = 'Preencha os dados abaixo para começar a usar a plataforma.';
       }
     }
+
+    // Confere a confirmação de senha já no navegador (o servidor valida novamente).
+    document.getElementById('reg-confirm').addEventListener('input', function () {
+      var senha = document.getElementById('reg-password').value;
+      this.setCustomValidity(this.value && this.value !== senha ? 'As senhas não conferem.' : '');
+    });
   </script>
+  <!-- Reabre a aba "Criar Conta" quando o registro voltou com erro de validação -->
+  <script th:if="${param.registro != null}">switchTab('register');</script>
 </body>
 </html>
