@@ -30,9 +30,12 @@ public class DataInitializer implements ApplicationRunner {
     private final UsuarioGateway usuarioGateway;
     private final PasswordEncoder passwordEncoder;
     private final boolean seedHabilitado;
+    private final String versaoTermos;
 
     public DataInitializer(UsuarioGateway usuarioGateway, PasswordEncoder passwordEncoder,
-                           @Value("${securedesk.seed.usuarios-demo:true}") boolean seedHabilitado) {
+                           @Value("${securedesk.seed.usuarios-demo:true}") boolean seedHabilitado,
+                           @Value("${securedesk.legal.versao:0.1}") String versaoTermos) {
+        this.versaoTermos = versaoTermos;
         this.usuarioGateway = usuarioGateway;
         this.passwordEncoder = passwordEncoder;
         this.seedHabilitado = seedHabilitado;
@@ -56,7 +59,10 @@ public class DataInitializer implements ApplicationRunner {
         if (usuarioGateway.existePorEmail(email)) {
             return;
         }
-        usuarioGateway.salvar(new Usuario(null, EMPRESA_PADRAO_ID, nome, sobrenome, email,
-                passwordEncoder.encode(SENHA_DEMO), perfil, true, true, LocalDateTime.now()));
+        Usuario usuario = new Usuario(null, EMPRESA_PADRAO_ID, nome, sobrenome, email,
+                passwordEncoder.encode(SENHA_DEMO), perfil, true, true, LocalDateTime.now());
+        // Contas fictícias de demonstração: já nascem com o aceite da versão vigente, sem IP de origem.
+        usuario.registrarAceiteTermos(versaoTermos, null);
+        usuarioGateway.salvar(usuario);
     }
 }

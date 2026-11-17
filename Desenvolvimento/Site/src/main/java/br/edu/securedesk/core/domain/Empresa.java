@@ -6,6 +6,8 @@ package br.edu.securedesk.core.domain;
 public class Empresa {
 
     public static final String NOME_PADRAO = "InnovaTech Soluções Ltda.";
+    /** Empresa de demonstração: abriga os usuários semeados do protótipo. */
+    public static final long ID_DEMONSTRACAO = 1L;
 
     private final Long id;
     private String nome;
@@ -26,6 +28,10 @@ public class Empresa {
 
     /** Perfil demonstrativo usado enquanto a PME não grava os próprios dados em /configuracoes. */
     public static Empresa padrao(Long id) {
+        if (id != null && id != ID_DEMONSTRACAO) {
+            // Empresa real ainda sem perfil gravado: nunca herda os dados fictícios da demonstração.
+            return new Empresa(id, "Minha Empresa", null, null, null, null, null);
+        }
         return new Empresa(id, NOME_PADRAO, "12.345.678/0001-90", "Tecnologia", "Pequena Empresa", 12,
                 "Rua das Inovações, 123 — São Paulo, SP");
     }

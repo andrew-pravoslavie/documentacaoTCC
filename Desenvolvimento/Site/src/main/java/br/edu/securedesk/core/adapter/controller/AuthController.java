@@ -1,8 +1,9 @@
 package br.edu.securedesk.core.adapter.controller;
 
 import br.edu.securedesk.core.domain.PerfilUsuario;
-import br.edu.securedesk.core.usecase.boundary.input.UsuarioInputBoundary;
+import br.edu.securedesk.core.usecase.boundary.input.RegistroInputBoundary;
 import br.edu.securedesk.core.usecase.model.RegistroRequestModel;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
@@ -21,16 +22,21 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 public class AuthController {
 
-    private static final Long EMPRESA_PADRAO_ID = 1L;
     /** Valor placeholder de client-id usado quando GOOGLE_CLIENT_ID não foi definido no ambiente. */
     private static final String CLIENT_ID_PLACEHOLDER = "google-client-id-dev";
 
-    private final UsuarioInputBoundary usuarioInputBoundary;
+    private final RegistroInputBoundary registroInputBoundary;
     private final boolean googleConfigurado;
+    private final boolean permitirEmpresaDemo;
+    private final String versaoTermos;
 
-    public AuthController(UsuarioInputBoundary usuarioInputBoundary,
-                          @Value("${spring.security.oauth2.client.registration.google.client-id:}") String googleClientId) {
-        this.usuarioInputBoundary = usuarioInputBoundary;
+    public AuthController(RegistroInputBoundary registroInputBoundary,
+                          @Value("${spring.security.oauth2.client.registration.google.client-id:}") String googleClientId,
+                          @Value("${securedesk.registro.permitir-empresa-demo:true}") boolean permitirEmpresaDemo,
+                          @Value("${securedesk.legal.versao:0.1}") String versaoTermos) {
+        this.registroInputBoundary = registroInputBoundary;
+        this.permitirEmpresaDemo = permitirEmpresaDemo;
+        this.versaoTermos = versaoTermos;
         this.googleConfigurado = googleClientId != null && !googleClientId.isBlank()
                 && !CLIENT_ID_PLACEHOLDER.equals(googleClientId);
     }
@@ -42,6 +48,7 @@ public class AuthController {
                     new RegistroRequestModel("", "", "", "", null, null, PerfilUsuario.ADMINISTRADOR, false));
         }
         model.addAttribute("perfisUsuario", PerfilUsuario.values());
+        model.addAttribute("permitirEmpresaDemo", permitirEmpresaDemo);
         // Sem credenciais reais do Google Cloud o botão leva a um aviso amigável em vez de um erro do Google.
         model.addAttribute("googleLoginUrl",
                 googleConfigurado ? "/oauth2/authorization/google" : "/login?google=indisponivel");
@@ -51,14 +58,15 @@ public class AuthController {
     @PostMapping("/registro")
     public String registrar(@Valid @ModelAttribute("registroForm") RegistroRequestModel registroForm,
                             BindingResult bindingResult,
+                            HttpServletRequest request,
                             RedirectAttributes redirectAttributes) {
         if (bindingResult.hasErrors()) {
             return voltarComErro(redirectAttributes, registroForm,
                     bindingResult.getAllErrors().getFirst().getDefaultMessage());
         }
         try {
-            // Tenant único: toda conta criada pela tela de registro entra na empresa padrão.
-            usuarioInputBoundary.cadastrar(registroForm.paraUsuario(EMPRESA_PADRAO_ID));
+            // O IP de origem compõe a prova do aceite dos termos (LGPD art. 8º, § 2º).
+            registroInputBoundary.registrar(registroForm, versaoTermos, request.getRemoteAddr());
         } catch (IllegalArgumentException ex) {
             return voltarComErro(redirectAttributes, registroForm, ex.getMessage());
         }

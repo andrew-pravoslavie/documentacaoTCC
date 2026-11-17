@@ -35,4 +35,13 @@ public class EmpresaInteractor implements EmpresaInputBoundary {
                 request.numeroFuncionarios(), request.endereco());
         return EmpresaResponseModel.fromDomain(empresaGateway.salvar(empresa));
     }
+
+    @Override
+    @Transactional
+    public EmpresaResponseModel criar(String nome) {
+        // O id 1 é reservado à empresa de demonstração, mesmo que ela ainda não tenha sido gravada.
+        long novoId = Math.max(empresaGateway.maiorId(), Empresa.ID_DEMONSTRACAO) + 1;
+        Empresa nova = new Empresa(novoId, nome, null, null, null, null, null);
+        return EmpresaResponseModel.fromDomain(empresaGateway.salvar(nova));
+    }
 }

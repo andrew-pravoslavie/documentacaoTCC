@@ -1,6 +1,7 @@
 package br.edu.securedesk.core.adapter.controller;
 
 import br.edu.securedesk.core.domain.PerfilUsuario;
+import br.edu.securedesk.core.infrastructure.security.EmpresaAtual;
 import br.edu.securedesk.core.usecase.boundary.input.UsuarioInputBoundary;
 import br.edu.securedesk.core.usecase.model.UsuarioRequestModel;
 import br.edu.securedesk.core.usecase.model.UsuarioResponseModel;
@@ -22,18 +23,36 @@ import java.util.NoSuchElementException;
 @RequestMapping("/configuracoes")
 public class UsuarioController {
 
-    private static final Long EMPRESA_PADRAO_ID = 1L;
-
     private final UsuarioInputBoundary usuarioInputBoundary;
+    private final EmpresaAtual empresaAtual;
 
-    public UsuarioController(UsuarioInputBoundary usuarioInputBoundary) {
+    public UsuarioController(UsuarioInputBoundary usuarioInputBoundary, EmpresaAtual empresaAtual) {
         this.usuarioInputBoundary = usuarioInputBoundary;
+        this.empresaAtual = empresaAtual;
+    }
+
+    /** Isolamento multiempresa (RN04): toda rota com {id} só alcança usuários da empresa da sessão. */
+    @ModelAttribute
+    public void exigirUsuarioDaEmpresa(@PathVariable(name = "id", required = false) Long id) {
+        if (id == null) {
+            return;
+        }
+        try {
+            empresaAtual.exigir(usuarioInputBoundary.buscarPorId(id).empresaId());
+        } catch (NoSuchElementException ex) {
+            // Inexistente: o próprio handler devolve a mensagem de "não encontrado".
+        }
+    }
+
+    /** Evita que o administrador se tranque para fora inativando ou removendo a própria conta. */
+    private boolean ehAPropriaConta(Long id) {
+        return empresaAtual.usuario().map(u -> u.getId().equals(id)).orElse(false);
     }
 
     @GetMapping
     public String configuracoes(Model model) {
         if (!model.containsAttribute("usuarioForm")) {
-            model.addAttribute("usuarioForm", UsuarioRequestModel.padrao(EMPRESA_PADRAO_ID));
+            model.addAttribute("usuarioForm", UsuarioRequestModel.padrao(empresaAtual.id()));
         }
         popularModelConfiguracoes(model, null);
         return "core/configuracoes";
@@ -63,7 +82,7 @@ public class UsuarioController {
         }
 
         try {
-            UsuarioResponseModel salvo = usuarioInputBoundary.cadastrar(usuarioForm);
+            UsuarioResponseModel salvo = usuarioInputBoundary.cadastrar(usuarioForm.comEmpresa(empresaAtual.id()));
             redirectAttributes.addFlashAttribute("sucesso",
                     String.format("Colaborador '%s' cadastrado com sucesso!", salvo.nomeCompleto()));
             return "redirect:/configuracoes";
@@ -86,7 +105,7 @@ public class UsuarioController {
         }
 
         try {
-            UsuarioResponseModel atualizado = usuarioInputBoundary.atualizar(id, usuarioForm);
+            UsuarioResponseModel atualizado = usuarioInputBoundary.atualizar(id, usuarioForm.comEmpresa(empresaAtual.id()));
             redirectAttributes.addFlashAttribute("sucesso",
                     String.format("Colaborador '%s' atualizado com sucesso!", atualizado.nomeCompleto()));
             return "redirect:/configuracoes";
@@ -99,6 +118,10 @@ public class UsuarioController {
 
     @PostMapping("/usuarios/{id}/status")
     public String alternarStatus(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        if (ehAPropriaConta(id)) {
+            redirectAttributes.addFlashAttribute("erro", "Você não pode inativar a própria conta.");
+            return "redirect:/configuracoes";
+        }
         try {
             UsuarioResponseModel atualizado = usuarioInputBoundary.alternarStatusAtivo(id);
             String statusTexto = atualizado.ativo() ? "ativado" : "inativado";
@@ -112,6 +135,10 @@ public class UsuarioController {
 
     @PostMapping("/usuarios/{id}/excluir")
     public String excluir(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        if (ehAPropriaConta(id)) {
+            redirectAttributes.addFlashAttribute("erro", "Você não pode remover a própria conta.");
+            return "redirect:/configuracoes";
+        }
         try {
             usuarioInputBoundary.excluir(id);
             redirectAttributes.addFlashAttribute("sucesso", "Usuário removido com sucesso!");
@@ -122,7 +149,7 @@ public class UsuarioController {
     }
 
     private void popularModelConfiguracoes(Model model, Long usuarioEmEdicaoId) {
-        List<UsuarioResponseModel> usuarios = usuarioInputBoundary.listarPorEmpresa(EMPRESA_PADRAO_ID);
+        List<UsuarioResponseModel> usuarios = usuarioInputBoundary.listarPorEmpresa(empresaAtual.id());
         model.addAttribute("usuarios", usuarios);
         model.addAttribute("perfisUsuario", PerfilUsuario.values());
         model.addAttribute("usuarioEmEdicaoId", usuarioEmEdicaoId);

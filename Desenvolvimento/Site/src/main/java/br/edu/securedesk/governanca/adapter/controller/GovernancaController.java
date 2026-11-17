@@ -1,5 +1,6 @@
 package br.edu.securedesk.governanca.adapter.controller;
 
+import br.edu.securedesk.core.infrastructure.security.EmpresaAtual;
 import br.edu.securedesk.governanca.adapter.storage.EvidenciaFileStorage;
 import br.edu.securedesk.governanca.domain.Prioridade;
 import br.edu.securedesk.governanca.domain.StatusTarefa;
@@ -28,17 +29,32 @@ import java.util.stream.Collectors;
 @RequestMapping("/governanca")
 public class GovernancaController {
 
-    private static final Long EMPRESA_PADRAO_ID = 1L;
     private static final int DESCRICAO_EVIDENCIA_MAX = 500;
     private static final Set<String> SIGLAS_NIST = Set.of("GV", "ID", "PR", "DE", "RS", "RC");
 
     private final TarefaInputBoundary tarefaInputBoundary;
     private final EvidenciaFileStorage evidenciaFileStorage;
+    private final EmpresaAtual empresaAtual;
 
     public GovernancaController(TarefaInputBoundary tarefaInputBoundary,
-                                EvidenciaFileStorage evidenciaFileStorage) {
+                                EvidenciaFileStorage evidenciaFileStorage,
+                                EmpresaAtual empresaAtual) {
         this.tarefaInputBoundary = tarefaInputBoundary;
         this.evidenciaFileStorage = evidenciaFileStorage;
+        this.empresaAtual = empresaAtual;
+    }
+
+    /** Isolamento multiempresa (RN04): toda rota com {id} só alcança recursos da empresa da sessão. */
+    @ModelAttribute
+    public void exigirRecursoDaEmpresa(@PathVariable(name = "id", required = false) Long id) {
+        if (id == null) {
+            return;
+        }
+        try {
+            empresaAtual.exigir(tarefaInputBoundary.buscarPorId(id).empresaId());
+        } catch (NoSuchElementException ex) {
+            // Inexistente: o próprio handler devolve a mensagem de "não encontrado".
+        }
     }
 
     /** Opção do seletor de função NIST CSF 2.0 exibida no formulário e nos filtros do Kanban. */
@@ -51,7 +67,7 @@ public class GovernancaController {
                          Model model) {
         boolean formularioReapresentado = model.containsAttribute("tarefaForm");
         if (!formularioReapresentado) {
-            model.addAttribute("tarefaForm", TarefaRequestModel.padrao(EMPRESA_PADRAO_ID));
+            model.addAttribute("tarefaForm", TarefaRequestModel.padrao(empresaAtual.id()));
         }
         popularModelKanban(model, null, funcao, prioridade);
         model.addAttribute("modalTarefaAberto", formularioReapresentado);
@@ -169,7 +185,7 @@ public class GovernancaController {
     }
 
     private void popularModelKanban(Model model, Long tarefaEmEdicaoId, String funcao, String prioridade) {
-        List<TarefaResponseModel> todas = tarefaInputBoundary.listarPorEmpresa(EMPRESA_PADRAO_ID);
+        List<TarefaResponseModel> todas = tarefaInputBoundary.listarPorEmpresa(empresaAtual.id());
 
         String siglaFiltro = funcao != null && SIGLAS_NIST.contains(funcao.toUpperCase()) ? funcao.toUpperCase() : null;
         Prioridade prioridadeFiltro = parsePrioridade(prioridade);
@@ -240,8 +256,8 @@ public class GovernancaController {
     }
 
     /** Impede que um campo adulterado no navegador grave a tarefa em outra empresa. */
-    private static TarefaRequestModel comEmpresaPadrao(TarefaRequestModel f) {
+    private TarefaRequestModel comEmpresaPadrao(TarefaRequestModel f) {
         return new TarefaRequestModel(f.titulo(), f.descricao(), f.funcaoNistSigla(), f.responsavelNome(),
-                f.status(), f.prioridade(), f.prazoLimite(), f.gapId(), EMPRESA_PADRAO_ID);
+                f.status(), f.prioridade(), f.prazoLimite(), f.gapId(), empresaAtual.id());
     }
 }

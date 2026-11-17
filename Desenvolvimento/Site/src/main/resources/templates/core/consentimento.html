@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <script th:src="@{/js/theme.js}"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureDesk — Termos e Privacidade</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/legal.css}">
+  <style>
+    .consent-card { background: var(--l-surface); border: 1px solid var(--l-border); border-radius: 12px; padding: 24px 28px; margin-top: 24px; }
+    .consent-card label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; margin: 18px 0; }
+    .consent-card input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: #2563EB; }
+    .consent-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .consent-btn { padding: 11px 22px; border-radius: 8px; border: 1px solid var(--l-border); background: var(--l-surface); color: var(--l-text); font: 600 14px inherit; font-family: inherit; cursor: pointer; }
+    .consent-btn.primary { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
+    .consent-error { margin-top: 16px; padding: 12px 14px; border-radius: 8px; background: var(--l-note-bg); border: 1px solid var(--l-note-border); color: var(--l-note-text); font-size: 13.5px; }
+  </style>
+</head>
+<body>
+
+  <header th:replace="~{fragments/legal :: nav('')}"></header>
+
+  <main class="legal-main">
+    <h1>Antes de continuar</h1>
+    <p class="legal-meta">Documentos legais — versão <span th:text="${legalVersao}">0.1</span></p>
+
+    <div class="consent-error" role="alert" th:if="${erro}" th:text="${erro}">É necessário aceitar os termos.</div>
+
+    <div class="consent-card">
+      <p>Olá, <strong th:text="${usuarioNome}">Usuário</strong>. Para usar o SecureDesk precisamos do seu aceite dos documentos abaixo. Leia-os com calma — eles abrem em outra aba:</p>
+      <ul>
+        <li><a th:href="@{/termos}" target="_blank" rel="noopener">Termos de Uso</a> — o que a plataforma faz, o que não faz e as regras de utilização.</li>
+        <li><a th:href="@{/privacidade}" target="_blank" rel="noopener">Política de Privacidade</a> — tratamos apenas seu nome, sobrenome e e-mail para identificar você e manter a sua conta.</li>
+      </ul>
+      <p>Ao aceitar, registramos a versão dos documentos, a data, a hora e o endereço IP deste acesso, como comprovação do seu consentimento (LGPD, art. 8º, § 2º).</p>
+
+      <form th:action="@{/consentimento-lgpd}" method="post">
+        <label>
+          <input type="checkbox" name="aceito" value="true" required>
+          <span>Li e concordo com os Termos de Uso e a Política de Privacidade.</span>
+        </label>
+        <div class="consent-actions">
+          <button type="submit" class="consent-btn primary">Aceitar e continuar</button>
+        </div>
+      </form>
+      <form th:action="@{/logout}" method="post" style="margin-top: 12px;">
+        <button type="submit" class="consent-btn">Não aceito — sair</button>
+      </form>
+    </div>
+  </main>
+
+  <footer th:replace="~{fragments/legal :: footer}"></footer>
+
+</body>
+</html>

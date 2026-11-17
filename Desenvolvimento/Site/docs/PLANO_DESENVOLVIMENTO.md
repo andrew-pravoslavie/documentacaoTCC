@@ -3,6 +3,9 @@
 > [!NOTE]
 > Data da análise: 19/10/2026. Fontes: repositório `git/documentacaoTCC` (Monografia + `Desenvolvimento/Site`), [tcc-projeto.html](file:///home/georgios/Área%20de%20trabalho/Fatec/TCC/git/documentacaoTCC/Desenvolvimento/Site/tcc-projeto.html), [Cronograma TG1](file:///home/georgios/Área%20de%20trabalho/Fatec/TCC/git/documentacaoTCC/Monografia/00%20-%20Gestão%20&%20Dashboard/Cronograma%20&%20Entregas%20TG1.md) e os papéis do Maestri em `Site/.maestri/roles`.
 
+> [!IMPORTANT]
+> **Atualização de 16/11/2026.** A análise original (19/10/2026) está preservada abaixo como histórico, mas o quadro "Sistema" da seção 1 e a Fase 3 foram atualizados: o núcleo funcional está implementado e testado. O que resta para o sistema está em **"Fase 4: Backlog do TG2"**, e o que resta para a monografia em `Monografia/00 - Gestão & Dashboard/Plano de Escrita da Monografia.md`.
+
 ---
 
 ## 1. Onde estamos
@@ -19,18 +22,21 @@
 - ⚠️ A proposta do Bruno (Módulos 3/4, OED 7–9) está marcada como **"pendente de alinhamento com o grupo e com o orientador"**.
 
 ### Sistema (`Desenvolvimento/Site`, Spring Boot 4.1.1 / Java 21)
-| Camada | Situação |
+| Camada | Situação em 16/11/2026 |
 |---|---|
-| Entidades JPA | ✅ 30 classes em 5 domínios (`core`, `ativo`, `diagnostico`, `governanca`, `compliance`). Compila. |
-| Telas (8 templates) | 🟡 Mockups HTML/CSS **estáticos**: landing (`index`), `login`, `dashboard`, `diagnostico`, `acompanhamento`, `governanca`, `compliance`, `configuracoes`. Usam só `th:href`, sem nenhum `${...}` (nenhum dado dinâmico). |
-| Controllers / Services / Repositories | ❌ Não existem. Nenhuma rota responde. |
-| Config do banco (`application.properties`) | ❌ Só tem o nome da aplicação. Com JPA + MySQL e sem URL, **a aplicação não sobe**. |
-| Seed (questionário NIST×MIL, funções, templates) | ❌ Inexistente |
-| Motor de score / gaps | ❌ Inexistente |
-| Segurança (login, perfis, LGPD) | ❌ Sem Spring Security nem Bean Validation no `pom.xml` |
-| Testes | ❌ Só o teste de contexto padrão |
+| Arquitetura | ✅ Clean Architecture por módulo (`core`, `ativo`, `diagnostico`, `governanca`, `compliance`), cada um com `domain`, `usecase`, `adapter` e `infrastructure`. O pacote legado `entity` (28 classes sem uso) foi removido. |
+| Telas | ✅ Dinâmicas: landing, login/cadastro, dashboard, inventário, diagnóstico, acompanhamento, governança, compliance, configurações, Termos de Uso, Política de Privacidade e consentimento. Tema claro/escuro. |
+| Controllers / casos de uso / persistência | ✅ 4 CRUDs (ativos, usuários, tarefas com evidências, políticas com histórico), perfil da empresa e diagnóstico completo. |
+| Banco | ✅ MySQL/MariaDB em `dev`/`prod`; H2 em memória nos testes. Modelo físico documentado em `DER.md`, seção 0. |
+| Questionário e templates | ✅ 30 questões NIST × MIL em catálogo no código; 3 templates oficiais de política; 9 modelos `.docx`/`.xlsx` para download. |
+| Motor de score / gaps | ✅ Regra cumulativa C2M2, score percentual, priorização Impacto × Custo, radar e conversão de gaps em tarefas. Os 8 casos `UT-SCORE` passam. |
+| Segurança e LGPD | ✅ Login local (BCrypt) e Google; perfis com regras por rota; CSRF; isolamento por empresa; registro de versão, data e IP do aceite dos termos; documentos legais em minuta. |
+| Testes | ✅ 122 testes automatizados (`./mvnw test`), unitários e de integração. |
+| Validação em campo | ❌ Ainda não realizada (estudo de caso do TG2). |
 
 ### Problemas de higiene e consistência
+> **Situação em 16/11/2026:** itens 1 a 4 resolvidos na Fase 0; itens 5, 6 e 7 resolvidos na implementação (4 categorias de ativo no formulário, MIL cumulativo por função e trava de 100 ativos — ver `DER.md`, seção 0.1). O vínculo entre questão e categoria de ativo (parte do item 7) continua em aberto. A lista original segue abaixo como registro.
+
 1. A pasta `target/` e a `.idea/` estão **versionadas no git** (dá conflito a cada build).
 2. Tem um projeto duplicado/legado em `Desenvolvimento/06 - Desenvolvimento/microsec`.
 3. A reorganização das pastas para `Monografia/` ainda **não foi commitada** (o git mostra os arquivos antigos como deletados e a pasta nova sem rastreamento).
@@ -85,8 +91,8 @@ flowchart LR
 A implementação segue estritamente a **Clean Architecture (Robert C. Martin / Baeldung)**, garantindo independência total de frameworks no núcleo de negócio, testabilidade pura e alta manutenibilidade.
 
 #### 3.0 Ajuste de Dependências (`pom.xml`)
-- [ ] Adicionar `spring-boot-starter-validation`: suporte a Bean Validation (`@Valid`, `@NotBlank`, `@Size`, `@Min`, `@Max`).
-- [ ] Adicionar `spring-boot-starter-security`: autenticação real, proteção CSRF em formulários web, hash adaptativo **BCrypt** de senhas e autorização baseada em papéis (`ADMINISTRADOR`, `EDITOR`, `VISUALIZADOR`).
+- [x] Adicionar `spring-boot-starter-validation`: suporte a Bean Validation (`@Valid`, `@NotBlank`, `@Size`, `@Min`, `@Max`).
+- [x] Adicionar `spring-boot-starter-security`: autenticação real, proteção CSRF em formulários web, hash adaptativo **BCrypt** de senhas e autorização baseada em papéis (`ADMINISTRADOR`, `EDITOR`, `VISUALIZADOR`).
 
 #### 3.1 Estrutura em Camadas da Clean Architecture (Opção A)
 Para manter um sistema grande legível e simples de manter, o código é estruturado em **fatias verticais por domínio** (`core`, `ativo`, `diagnostico`, `governanca`, `compliance`), com responsabilidades estritas:
@@ -231,6 +237,42 @@ Substituição progressiva do `PageController` monolítico por controllers coeso
 
 ---
 
+### Fase 3 — situação em 16/11/2026
+
+- [x] 3.0 Dependências (validation, security, OAuth2 client, security-test).
+- [x] 3.1 Estrutura em camadas por módulo.
+- [x] 3.2 Os 4 CRUDs e o motor de diagnóstico.
+- [x] 3.3 Controllers especializados (`AuthController`, `AtivoController`, `UsuarioController`, `EmpresaConfigController`, `DiagnosticoController`, `GovernancaController`, `ComplianceController`, `LegalController`, `ConsentimentoController`). O `PageController` foi mantido só para a landing e o dashboard, em vez de dividido em `HomeController` e `DashboardController`.
+- [x] 3.4 Binding real nos templates, com validação e mensagens de retorno.
+- [x] 3.5 Testes de caso de uso e de integração.
+
+### Fase 4: Backlog do TG2
+
+**Necessário para o estudo de caso**
+- [ ] Rodar e homologar contra MySQL/MariaDB real (os testes usam H2) e definir o ambiente de implantação (HTTPS, proxy, backup do banco e da pasta de evidências).
+- [ ] Criar as credenciais do Google Cloud (`GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`) e testar o login com Google de ponta a ponta — ou desativar o botão na implantação.
+- [ ] Definir o e-mail de contato/encarregado (`securedesk.legal.contato-email`) e submeter os Termos de Uso e a Política de Privacidade a revisão.
+- [ ] Executar o teste de aceitação com a empresa parceira (`PLANO_TESTES.md`), incluindo a medição de usabilidade (SUS).
+- [ ] Revisar com o orientador os textos das 30 questões e os pesos de impacto e custo, antes de aplicá-los na empresa.
+
+**Segurança e LGPD**
+- [ ] Recuperação de senha por e-mail (hoje o administrador redefine).
+- [ ] Autoatendimento do titular: editar os próprios dados, trocar senha, revogar consentimento, exportar dados.
+- [ ] Histórico de aceites dos termos em tabela própria (hoje só o último aceite fica gravado).
+- [ ] Bloqueio temporário após tentativas de login incorretas.
+- [ ] Evidências: restringir tipos de arquivo e proteger o armazenamento.
+- [ ] Ocultar, para o perfil Visualizador, os botões de ação que hoje aparecem e respondem 403.
+
+**Funcionalidades**
+- [ ] "Exportar Todos" das políticas e exportação do relatório de diagnóstico em PDF próprio (hoje o "Exportar PDF" usa a impressão do navegador).
+- [ ] Busca global e central de notificações (removidas da barra superior por não terem função).
+- [ ] Vínculo entre questões do diagnóstico e categorias de ativos do inventário.
+- [ ] Comparação entre diagnósticos (antes × depois), útil para o estudo de caso.
+- [ ] Acabamento dos modelos para download (formatação das planilhas, revisão dos textos das políticas).
+- [ ] Separar o código em repositório próprio (pendência da Fase 0).
+
+---
+
 ## 3. Decisões Arquiteturais e Alinhamentos Consolidados
 
 1. **Estilo Arquitetural (Opção A — Clean Architecture Estrita):**
@@ -247,6 +289,12 @@ Substituição progressiva do `PageController` monolítico por controllers coeso
    - Inclusão mandatória de `spring-boot-starter-validation` e `spring-boot-starter-security` no `pom.xml`.
 5. **Carga de Dados:**
    - Desacoplada da construção da arquitetura; realizada manualmente como etapa de homologação posterior.
+   - *Atualização (16/11/2026):* o questionário e os templates oficiais ficaram como **catálogo em código**, sem carga em banco (`DER.md`, seção 0.1).
+6. **Multiempresa (16/11/2026):**
+   - Cada conta pertence a uma empresa (`empresa_id`) e só acessa os dados dela. Quem se cadastra informando o nome da empresa funda uma nova empresa e é o seu Administrador.
+   - A empresa de id 1 é a **demonstração**: abriga os usuários semeados e recebe cadastros sem nome de empresa e primeiros logins com Google, para testar os perfis. Em produção isso é desligado por `securedesk.registro.permitir-empresa-demo=false`.
+7. **Perfis de acesso (16/11/2026):**
+   - Visualizador apenas consulta; Editor altera ativos, diagnóstico, tarefas e políticas; Administrador também gerencia usuários e dados da empresa.
 
 ---
 
@@ -281,12 +329,7 @@ Substituição progressiva do `PageController` monolítico por controllers coeso
 
 | 21/10/2026 | Fase 3 — Especificação da Clean Architecture Estrita (Opção A), definição detalhada dos 4 CRUDs, 9 Controllers especializados, estratégia de dependências e seed manual posterior | Alinhamento Geral | Concluído e documentado em `docs/PLANO_DESENVOLVIMENTO.md` |
 | 31/10/2026 | Persistência Real (MySQL / MariaDB) — Configuração unificada via `jdbc:mysql://` (`com.mysql.cj.jdbc.Driver` + `MySQLDialect`) no perfil `dev`/`prod` e isolamento da suíte de testes em H2 (`src/test/resources/application.properties`) | Argon (Supervisor) | Concluído e validado no MariaDB (Arch Linux) e H2 (Testes) |
-
-
-
-
-
-
-
-
-
+| 16/11/2026 | Fase 3 — Motor de diagnóstico NIST × C2M2 (catálogo das 30 questões, regra cumulativa, radar dinâmico, gaps → Kanban), autenticação local e Google, auto-cadastro, perfil da empresa, correções de CSS | Claude Code | Concluído; commit `e860de7` |
+| 16/11/2026 | Termos de Uso e Política de Privacidade (`/termos`, `/privacidade`), 9 modelos `.docx`/`.xlsx` para download (`docs/templates-base/gerar_templates.py`) e modo escuro | Claude Code | Concluído; documentos legais em minuta, sem revisão jurídica |
+| 16/11/2026 | Segurança — perfis com regras por rota, CSRF ativo, isolamento por empresa, consentimento LGPD com versão/data/IP e tela de aceite no primeiro acesso; dashboard com contadores e atividade reais; remoção do pacote legado `entity` | Claude Code | Concluído; 122 testes passando |
+| 16/11/2026 | Documentação — `MAPEAMENTO_LGPD.md` v2 e `DER.md` (seção 0) alinhados ao código; este plano atualizado; plano de escrita e levantamento de fontes da monografia | Claude Code | Concluído; fontes conferidas só pelo resumo, a fichar |

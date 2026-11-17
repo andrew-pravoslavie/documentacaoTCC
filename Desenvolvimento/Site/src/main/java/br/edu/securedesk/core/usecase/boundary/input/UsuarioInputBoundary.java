@@ -23,5 +23,8 @@ public interface UsuarioInputBoundary {
 
     UsuarioResponseModel alternarStatusAtivo(Long id);
 
+    /** Registra que o usuário aceitou a versão informada dos Termos de Uso e da Política de Privacidade. */
+    UsuarioResponseModel registrarAceiteTermos(String email, String versaoTermos, String ipOrigem);
+
     void excluir(Long id);
 }

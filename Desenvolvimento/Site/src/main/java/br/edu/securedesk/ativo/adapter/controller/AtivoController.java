@@ -1,5 +1,6 @@
 package br.edu.securedesk.ativo.adapter.controller;
 
+import br.edu.securedesk.core.infrastructure.security.EmpresaAtual;
 import br.edu.securedesk.ativo.domain.Ativo;
 import br.edu.securedesk.ativo.domain.LimiteAtivosExcedidoException;
 import br.edu.securedesk.ativo.domain.TipoAtivo;
@@ -24,18 +25,31 @@ import java.util.NoSuchElementException;
 @RequestMapping("/ativos")
 public class AtivoController {
 
-    private static final Long EMPRESA_PADRAO_ID = 1L;
-
     private final AtivoInputBoundary ativoInputBoundary;
+    private final EmpresaAtual empresaAtual;
 
-    public AtivoController(AtivoInputBoundary ativoInputBoundary) {
+    public AtivoController(AtivoInputBoundary ativoInputBoundary, EmpresaAtual empresaAtual) {
         this.ativoInputBoundary = ativoInputBoundary;
+        this.empresaAtual = empresaAtual;
+    }
+
+    /** Isolamento multiempresa (RN04): toda rota com {id} só alcança recursos da empresa da sessão. */
+    @ModelAttribute
+    public void exigirRecursoDaEmpresa(@PathVariable(name = "id", required = false) Long id) {
+        if (id == null) {
+            return;
+        }
+        try {
+            empresaAtual.exigir(ativoInputBoundary.buscarPorId(id).empresaId());
+        } catch (NoSuchElementException ex) {
+            // Inexistente: o próprio handler devolve a mensagem de "não encontrado".
+        }
     }
 
     @GetMapping
     public String listar(Model model) {
         if (!model.containsAttribute("ativoForm")) {
-            model.addAttribute("ativoForm", AtivoRequestModel.padrao(EMPRESA_PADRAO_ID));
+            model.addAttribute("ativoForm", AtivoRequestModel.padrao(empresaAtual.id()));
         }
         popularModelInventario(model, null);
         return "ativo/ativos";
@@ -43,7 +57,7 @@ public class AtivoController {
 
     @GetMapping("/novo")
     public String exibirFormularioNovo(Model model) {
-        model.addAttribute("ativoForm", AtivoRequestModel.padrao(EMPRESA_PADRAO_ID));
+        model.addAttribute("ativoForm", AtivoRequestModel.padrao(empresaAtual.id()));
         popularModelInventario(model, null);
         return "ativo/ativos";
     }
@@ -72,7 +86,7 @@ public class AtivoController {
         }
 
         try {
-            AtivoResponseModel salvo = ativoInputBoundary.cadastrar(ativoForm);
+            AtivoResponseModel salvo = ativoInputBoundary.cadastrar(ativoForm.comEmpresa(empresaAtual.id()));
             redirectAttributes.addFlashAttribute("sucesso",
                     String.format("Ativo '%s' (%d un.) cadastrado com sucesso!", salvo.nome(), salvo.quantidade()));
             return "redirect:/ativos";
@@ -95,7 +109,7 @@ public class AtivoController {
         }
 
         try {
-            AtivoResponseModel atualizado = ativoInputBoundary.atualizar(id, ativoForm);
+            AtivoResponseModel atualizado = ativoInputBoundary.atualizar(id, ativoForm.comEmpresa(empresaAtual.id()));
             redirectAttributes.addFlashAttribute("sucesso",
                     String.format("Ativo '%s' atualizado com sucesso!", atualizado.nome()));
             return "redirect:/ativos";
@@ -129,8 +143,8 @@ public class AtivoController {
     }
 
     private void popularModelInventario(Model model, Long ativoEmEdicaoId) {
-        List<AtivoResponseModel> ativos = ativoInputBoundary.listarPorEmpresa(EMPRESA_PADRAO_ID);
-        int totalAtivos = ativoInputBoundary.consultarTotalAtivosPorEmpresa(EMPRESA_PADRAO_ID);
+        List<AtivoResponseModel> ativos = ativoInputBoundary.listarPorEmpresa(empresaAtual.id());
+        int totalAtivos = ativoInputBoundary.consultarTotalAtivosPorEmpresa(empresaAtual.id());
         int limiteAtivos = Ativo.LIMITE_MAXIMO_PARQUE;
         int cotaDisponivel = Math.max(0, limiteAtivos - totalAtivos);
 

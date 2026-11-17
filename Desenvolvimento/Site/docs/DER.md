@@ -9,6 +9,152 @@
 
 ---
 
+> [!IMPORTANT]
+> **Atualização de 16/11/2026 — modelo conceitual × modelo implementado.** As seções 1 a 5 descrevem o **modelo conceitual do TG1** (17 tabelas, pacote `br.edu.securedesk.entity`). Na implementação em Clean Architecture cada módulo passou a ter suas próprias classes de persistência (`*DataMapper`), com um modelo físico mais enxuto, e o pacote `entity` — que não era usado por nenhum caso de uso e só criava tabelas vazias — **foi removido do código**. O modelo que o sistema realmente cria e usa está na **seção 0**; as seções seguintes ficam como registro do projeto conceitual e das decisões tomadas a partir dele.
+
+---
+
+## 0. Modelo Físico Implementado (novembro de 2026)
+
+```mermaid
+erDiagram
+    tb_empresa_clean ||--o{ tb_usuario_clean : "empresa_id"
+    tb_empresa_clean ||--o{ tb_ativo_ti : "empresa_id"
+    tb_empresa_clean ||--o{ tb_diagnostico_clean : "empresa_id"
+    tb_empresa_clean ||--o{ tb_tarefa_remediacao_clean : "empresa_id"
+    tb_empresa_clean ||--o{ tb_politica_empresa_clean : "empresa_id"
+    tb_diagnostico_clean ||--o{ tb_diagnostico_resposta_clean : "diagnostico_id"
+    tb_diagnostico_clean ||--o{ tb_diagnostico_score_clean : "diagnostico_id"
+    tb_tarefa_remediacao_clean ||--o{ tb_evidencia_clean : "tarefa_id"
+    tb_politica_empresa_clean ||--o{ tb_historico_revisao_clean : "politica_empresa_id"
+
+    tb_empresa_clean {
+        bigint id PK "atribuído pela aplicação; 1 = empresa de demonstração"
+        varchar nome
+        varchar cnpj
+        varchar setor
+        varchar porte
+        int numero_funcionarios
+        varchar endereco
+    }
+    tb_usuario_clean {
+        bigint id PK
+        bigint empresa_id
+        varchar nome
+        varchar sobrenome
+        varchar email UK
+        varchar senha_hash "BCrypt"
+        varchar perfil "ADMINISTRADOR, EDITOR, VISUALIZADOR"
+        boolean ativo
+        boolean consentimento_lgpd_aceito
+        varchar versao_termos_aceita
+        datetime data_aceite_termos
+        varchar ip_aceite_termos
+        datetime data_cadastro
+    }
+    tb_ativo_ti {
+        bigint id PK
+        bigint empresa_id
+        varchar nome
+        varchar tipo
+        varchar descricao
+        int quantidade "soma dos ativos por empresa limitada a 100 (RN01)"
+        varchar localizacao
+        varchar responsavel
+        boolean ativo
+        datetime data_cadastro
+    }
+    tb_diagnostico_clean {
+        bigint id PK
+        bigint empresa_id
+        varchar status "RASCUNHO, CONCLUIDO"
+        double score_global
+        double mil_global
+        int total_gaps
+        int gaps_criticos
+        datetime data_inicio
+        datetime data_conclusao
+    }
+    tb_diagnostico_resposta_clean {
+        bigint diagnostico_id PK
+        varchar codigo_questao PK "GV-01 a RC-05"
+        int nivel_mil "0 a 3"
+    }
+    tb_diagnostico_score_clean {
+        bigint diagnostico_id PK
+        varchar funcao_sigla PK "GV, ID, PR, DE, RS, RC"
+        int mil_alcancado "regra cumulativa"
+        double score_percentual
+        int total_questoes
+    }
+    tb_tarefa_remediacao_clean {
+        bigint id PK
+        bigint empresa_id
+        bigint gap_id "reservado; hoje não preenchido"
+        varchar funcao_nist_sigla
+        varchar titulo
+        varchar descricao
+        varchar responsavel_nome
+        varchar status
+        varchar prioridade
+        date prazo_limite
+        datetime data_conclusao
+        datetime data_criacao
+    }
+    tb_evidencia_clean {
+        bigint id PK
+        bigint tarefa_id
+        varchar nome_arquivo
+        varchar tipo_arquivo
+        bigint tamanho_bytes
+        varchar caminho_arquivo
+        varchar descricao
+        varchar autor_upload
+        datetime data_upload
+    }
+    tb_politica_empresa_clean {
+        bigint id PK
+        bigint empresa_id
+        varchar codigo_template_origem "PSI, ACESSO, BACKUP ou nulo"
+        varchar titulo
+        varchar norma_referencia
+        varchar funcao_nist_sigla
+        text conteudo_customizado
+        varchar versao_atual
+        varchar status
+        date data_aprovacao
+        date data_ultima_revisao
+        int periodicidade_meses_revisao
+        date proxima_revisao
+    }
+    tb_historico_revisao_clean {
+        bigint id PK
+        bigint politica_empresa_id
+        varchar versao
+        varchar revisor_nome
+        varchar observacoes
+        datetime data_revisao
+    }
+```
+
+### 0.1 Diferenças em relação ao modelo conceitual
+
+| Modelo conceitual (seções 1–3) | Modelo implementado | Motivo |
+|---|---|---|
+| `tb_funcao_nist`, `tb_questao_diagnostico`, `tb_opcao_resposta` | **Não são tabelas.** As 6 funções são o enum `FuncaoNist` e as 30 questões ficam no catálogo em código `CatalogoQuestoesNistCsf` (transcrito de `QUESTIONARIO_DIAGNOSTICO.md`). | O questionário é fixo e versionado junto com o sistema; evita carga inicial (`data.sql`) e divergência entre banco e documento. |
+| `tb_resposta_diagnostico` | `tb_diagnostico_resposta_clean`, com chave `(diagnostico_id, codigo_questao)`. | A chave composta já garante uma resposta por questão (resolve a Inconsistência 6). |
+| `tb_score_funcao` com `mil_calculado` contínuo | `tb_diagnostico_score_clean` com `mil_alcancado` **inteiro** (regra cumulativa) e `score_percentual` separado. | Resolve a Inconsistência 2: o nível formal segue o C2M2 e o percentual mostra o progresso. |
+| `tb_gap` | **Não é tabela.** Os gaps são recalculados a partir das respostas (`CalculadoraScoreC2M2`); `total_gaps` e `gaps_criticos` ficam gravados no diagnóstico. | O gap é função determinística das respostas; persistir duplicaria dado derivado. |
+| `tb_termo_consentimento_lgpd` | Colunas `versao_termos_aceita`, `data_aceite_termos` e `ip_aceite_termos` em `tb_usuario_clean` (só o último aceite). | Simplificação; o histórico de aceites é pendência do TG2 (ver `MAPEAMENTO_LGPD.md`, seção 6). |
+| `tb_template_politica`, `tb_notificacao` | **Não são tabelas.** Os três templates oficiais ficam em código e as notificações de revisão são calculadas a partir de `proxima_revisao`. | Mesmo critério do questionário. |
+| Chaves estrangeiras JPA entre módulos (`@ManyToOne`) | Referência por identificador simples (`empresa_id`, `tarefa_id`, `politica_empresa_id`), sem relacionamento JPA entre módulos. | Mantém os módulos independentes (Clean Architecture). **Consequência:** o banco não impõe integridade referencial entre módulos; ela é garantida pelos casos de uso. |
+| `TipoAtivo` com 6 valores | O formulário oferece as **4 categorias da monografia** (`ENDPOINTS`, `SERVIDORES_LOCAIS`, `ATIVOS_REDE`, `MOBILE_E_NUVEM`); os valores antigos permanecem no enum só por compatibilidade com dados já gravados. | Resolve a Inconsistência 1 na interface. |
+| Trava de 100 ativos ausente | Implementada no domínio e no caso de uso (`Ativo.LIMITE_MAXIMO_PARQUE`, `AtivoInteractor`) e coberta por testes. | Resolve a Inconsistência 3. |
+
+> Bancos criados antes desta atualização (perfil `dev` com `ddl-auto=update`) continuam com as tabelas antigas do pacote `entity` (`tb_empresa`, `tb_usuario`, `tb_diagnostico` etc.). Elas não são mais usadas e podem ser removidas manualmente.
+
+---
+
 ## 1. Visão Geral da Arquitetura de Dados
 
 O modelo de dados do **SecureDesk** reflete a operacionalização do **Framework Híbrido** concebido para pequenas e médias empresas (PMEs) que gerenciam parques de TI de até 100 ativos. O banco de dados relacional foi estruturado em 5 módulos de domínio:

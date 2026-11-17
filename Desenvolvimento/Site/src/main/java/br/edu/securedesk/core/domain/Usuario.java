@@ -19,6 +19,10 @@ public class Usuario {
     private boolean ativo;
     private boolean consentimentoLgpdAceito;
     private LocalDateTime dataCadastro;
+    /** Prova do aceite dos Termos de Uso e da Política de Privacidade (LGPD art. 8º, § 2º). */
+    private String versaoTermosAceita;
+    private LocalDateTime dataAceiteTermos;
+    private String ipAceiteTermos;
 
     public Usuario() {
         this.perfil = PerfilUsuario.EDITOR;
@@ -72,6 +76,28 @@ public class Usuario {
         this.consentimentoLgpdAceito = true;
     }
 
+    /** Registra o aceite de uma versão dos documentos legais, com data e IP de origem (RN05). */
+    public void registrarAceiteTermos(String versao, String ipOrigem) {
+        if (versao == null || versao.isBlank()) {
+            throw new IllegalArgumentException("A versão dos termos aceitos é obrigatória.");
+        }
+        this.versaoTermosAceita = versao.trim();
+        this.dataAceiteTermos = LocalDateTime.now();
+        this.ipAceiteTermos = ipOrigem;
+        this.consentimentoLgpdAceito = true;
+    }
+
+    /** Copia a prova de aceite de outro retrato do mesmo usuário (usado ao reconstruir o agregado). */
+    public void restaurarAceiteTermos(String versao, LocalDateTime data, String ipOrigem) {
+        this.versaoTermosAceita = versao;
+        this.dataAceiteTermos = data;
+        this.ipAceiteTermos = ipOrigem;
+    }
+
+    public boolean aceitouTermos(String versaoVigente) {
+        return versaoVigente != null && versaoVigente.equals(versaoTermosAceita);
+    }
+
     public String getNomeCompleto() {
         if (sobrenome != null && !sobrenome.isBlank()) {
             return nome + " " + sobrenome;
@@ -106,6 +132,9 @@ public class Usuario {
     public void setConsentimentoLgpdAceito(boolean consentimentoLgpdAceito) { this.consentimentoLgpdAceito = consentimentoLgpdAceito; }
     public LocalDateTime getDataCadastro() { return dataCadastro; }
     public void setDataCadastro(LocalDateTime dataCadastro) { this.dataCadastro = dataCadastro; }
+    public String getVersaoTermosAceita() { return versaoTermosAceita; }
+    public LocalDateTime getDataAceiteTermos() { return dataAceiteTermos; }
+    public String getIpAceiteTermos() { return ipAceiteTermos; }
 
     @Override
     public boolean equals(Object o) {

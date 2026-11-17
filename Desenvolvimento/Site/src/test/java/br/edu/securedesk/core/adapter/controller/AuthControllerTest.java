@@ -55,7 +55,7 @@ class AuthControllerTest {
         MockHttpServletRequestBuilder requisicao = post("/registro")
                 .param("nome", nome)
                 .param("sobrenome", sobrenome)
-                .param("nomeEmpresa", "InnovaTech Soluções")
+                .param("nomeEmpresa", "")   // em branco: entra na empresa de demonstração com o perfil escolhido
                 .param("email", email)
                 .param("senha", senha)
                 .param("confirmarSenha", confirmarSenha)

@@ -119,6 +119,9 @@ public class UsuarioInteractor implements UsuarioInputBoundary {
                 lgpdAceito,
                 existente.getDataCadastro()
         );
+        // A edição cadastral não altera a prova de aceite dos termos dada pelo próprio titular.
+        atualizado.restaurarAceiteTermos(existente.getVersaoTermosAceita(), existente.getDataAceiteTermos(),
+                existente.getIpAceiteTermos());
 
         return UsuarioResponseModel.fromDomain(usuarioGateway.salvar(atualizado));
     }
@@ -134,6 +137,15 @@ public class UsuarioInteractor implements UsuarioInputBoundary {
             existente.ativar();
         }
         return UsuarioResponseModel.fromDomain(usuarioGateway.salvar(existente));
+    }
+
+    @Override
+    @Transactional
+    public UsuarioResponseModel registrarAceiteTermos(String email, String versaoTermos, String ipOrigem) {
+        Usuario usuario = usuarioGateway.buscarPorEmail(email)
+                .orElseThrow(() -> new NoSuchElementException("Usuário não encontrado com e-mail: " + email));
+        usuario.registrarAceiteTermos(versaoTermos, ipOrigem);
+        return UsuarioResponseModel.fromDomain(usuarioGateway.salvar(usuario));
     }
 
     @Override

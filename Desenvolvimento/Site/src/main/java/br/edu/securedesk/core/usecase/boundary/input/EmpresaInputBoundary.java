@@ -12,4 +12,7 @@ public interface EmpresaInputBoundary {
     EmpresaResponseModel buscarPerfil(Long empresaId);
 
     EmpresaResponseModel atualizarPerfil(Long empresaId, EmpresaRequestModel request);
+
+    /** Cria uma nova empresa (tenant) com o nome informado e devolve o perfil com o id gerado. */
+    EmpresaResponseModel criar(String nome);
 }

@@ -1,5 +1,6 @@
 package br.edu.securedesk.diagnostico.adapter.controller;
 
+import br.edu.securedesk.core.infrastructure.security.EmpresaAtual;
 import br.edu.securedesk.diagnostico.adapter.controller.PainelMaturidadeViewModel.FuncaoView;
 import br.edu.securedesk.diagnostico.usecase.boundary.input.DiagnosticoInputBoundary;
 import org.springframework.ui.Model;
@@ -13,17 +14,18 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 @ControllerAdvice
 public class MaturidadeModelAdvice {
 
-    private static final Long EMPRESA_PADRAO_ID = 1L;
 
     private final DiagnosticoInputBoundary diagnosticoInputBoundary;
+    private final EmpresaAtual empresaAtual;
 
-    public MaturidadeModelAdvice(DiagnosticoInputBoundary diagnosticoInputBoundary) {
+    public MaturidadeModelAdvice(DiagnosticoInputBoundary diagnosticoInputBoundary, EmpresaAtual empresaAtual) {
         this.diagnosticoInputBoundary = diagnosticoInputBoundary;
+        this.empresaAtual = empresaAtual;
     }
 
     @ModelAttribute
     public void popularIndicadoresMaturidade(Model model) {
-        PainelMaturidadeViewModel painel = diagnosticoInputBoundary.buscarUltimoConcluido(EMPRESA_PADRAO_ID)
+        PainelMaturidadeViewModel painel = diagnosticoInputBoundary.buscarUltimoConcluido(empresaAtual.id())
                 .map(PainelMaturidadeViewModel::de)
                 .orElseGet(PainelMaturidadeViewModel::demonstrativo);
 

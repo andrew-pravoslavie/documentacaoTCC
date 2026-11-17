@@ -19,7 +19,9 @@ public record UsuarioResponseModel(
         PerfilUsuario perfil,
         boolean ativo,
         boolean consentimentoLgpdAceito,
-        LocalDateTime dataCadastro
+        LocalDateTime dataCadastro,
+        String versaoTermosAceita,
+        LocalDateTime dataAceiteTermos
 ) {
     public static UsuarioResponseModel fromDomain(Usuario u) {
         return new UsuarioResponseModel(
@@ -33,7 +35,9 @@ public record UsuarioResponseModel(
                 u.getPerfil(),
                 u.isAtivo(),
                 u.isConsentimentoLgpdAceito(),
-                u.getDataCadastro()
+                u.getDataCadastro(),
+                u.getVersaoTermosAceita(),
+                u.getDataAceiteTermos()
         );
     }
 }

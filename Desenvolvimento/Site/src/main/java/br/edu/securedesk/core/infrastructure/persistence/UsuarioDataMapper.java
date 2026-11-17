@@ -54,6 +54,16 @@ public class UsuarioDataMapper {
     @Column(name = "data_cadastro", nullable = false, updatable = false)
     private LocalDateTime dataCadastro = LocalDateTime.now();
 
+    @Column(name = "versao_termos_aceita", length = 20)
+    private String versaoTermosAceita;
+
+    @Column(name = "data_aceite_termos")
+    private LocalDateTime dataAceiteTermos;
+
+    /** IPv4 ou IPv6 de onde partiu o aceite. */
+    @Column(name = "ip_aceite_termos", length = 45)
+    private String ipAceiteTermos;
+
     @PrePersist
     public void prePersist() {
         if (this.dataCadastro == null) {

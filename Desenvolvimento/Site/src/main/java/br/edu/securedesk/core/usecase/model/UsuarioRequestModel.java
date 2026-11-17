@@ -35,6 +35,10 @@ public record UsuarioRequestModel(
         Long empresaId
 ) {
     public UsuarioRequestModel {
+        // Campo de senha vazio no formulário de edição significa "manter a senha atual".
+        if (senha != null && senha.isBlank()) {
+            senha = null;
+        }
         if (perfil == null) {
             perfil = PerfilUsuario.EDITOR;
         }
@@ -49,8 +53,13 @@ public record UsuarioRequestModel(
         }
     }
 
+    /** Cópia vinculada à empresa informada (o valor vindo do formulário nunca é confiável). */
+    public UsuarioRequestModel comEmpresa(Long empresaId) {
+        return new UsuarioRequestModel(nome, sobrenome, email, senha, perfil, ativo, consentimentoLgpd, empresaId);
+    }
+
     public static UsuarioRequestModel padrao(Long empresaId) {
-        return new UsuarioRequestModel("", "", "", "Senha@123", PerfilUsuario.EDITOR, true, true, empresaId);
+        return new UsuarioRequestModel("", "", "", null, PerfilUsuario.EDITOR, true, true, empresaId);
     }
 
     public static UsuarioRequestModel fromResponse(UsuarioResponseModel resp) {
@@ -58,7 +67,7 @@ public record UsuarioRequestModel(
                 resp.nome(),
                 resp.sobrenome(),
                 resp.email(),
-                "Senha@123",
+                null,
                 resp.perfil(),
                 resp.ativo(),
                 resp.consentimentoLgpdAceito(),

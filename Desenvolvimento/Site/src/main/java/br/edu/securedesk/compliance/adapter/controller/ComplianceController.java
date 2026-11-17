@@ -1,5 +1,6 @@
 package br.edu.securedesk.compliance.adapter.controller;
 
+import br.edu.securedesk.core.infrastructure.security.EmpresaAtual;
 import br.edu.securedesk.compliance.domain.StatusPolitica;
 import br.edu.securedesk.compliance.usecase.boundary.input.PoliticaInputBoundary;
 import br.edu.securedesk.compliance.usecase.model.PoliticaRequestModel;
@@ -29,7 +30,6 @@ import java.util.stream.Collectors;
 @RequestMapping("/compliance")
 public class ComplianceController {
 
-    private static final Long EMPRESA_PADRAO_ID = 1L;
 
     private static final List<TemplateOpcao> TEMPLATES = List.of(
             new TemplateOpcao("PSI", "Política de Segurança da Informação (PSI)",
@@ -47,9 +47,24 @@ public class ComplianceController {
             .collect(Collectors.toUnmodifiableSet());
 
     private final PoliticaInputBoundary politicaInputBoundary;
+    private final EmpresaAtual empresaAtual;
 
-    public ComplianceController(PoliticaInputBoundary politicaInputBoundary) {
+    public ComplianceController(PoliticaInputBoundary politicaInputBoundary, EmpresaAtual empresaAtual) {
         this.politicaInputBoundary = politicaInputBoundary;
+        this.empresaAtual = empresaAtual;
+    }
+
+    /** Isolamento multiempresa (RN04): toda rota com {id} só alcança recursos da empresa da sessão. */
+    @ModelAttribute
+    public void exigirRecursoDaEmpresa(@PathVariable(name = "id", required = false) Long id) {
+        if (id == null) {
+            return;
+        }
+        try {
+            empresaAtual.exigir(politicaInputBoundary.buscarPorId(id).empresaId());
+        } catch (NoSuchElementException ex) {
+            // Inexistente: o próprio handler devolve a mensagem de "não encontrado".
+        }
     }
 
     /** Template oficial do OED 2 disponível para adoção; {@code adotado} indica se a PME já o possui. */
@@ -77,7 +92,7 @@ public class ComplianceController {
     public String listar(Model model) {
         boolean formularioReapresentado = model.containsAttribute("politicaForm");
         if (!formularioReapresentado) {
-            model.addAttribute("politicaForm", PoliticaRequestModel.padrao(EMPRESA_PADRAO_ID));
+            model.addAttribute("politicaForm", PoliticaRequestModel.padrao(empresaAtual.id()));
         }
         popularModelCompliance(model, null, null);
         model.addAttribute("modalPoliticaAberto", formularioReapresentado);
@@ -88,7 +103,7 @@ public class ComplianceController {
     public String exibirHistorico(@PathVariable Long id, Model model, RedirectAttributes redirectAttributes) {
         try {
             PoliticaResponseModel detalhe = politicaInputBoundary.buscarPorId(id);
-            model.addAttribute("politicaForm", PoliticaRequestModel.padrao(EMPRESA_PADRAO_ID));
+            model.addAttribute("politicaForm", PoliticaRequestModel.padrao(empresaAtual.id()));
             popularModelCompliance(model, null, detalhe);
             return "compliance/compliance";
         } catch (NoSuchElementException ex) {
@@ -117,14 +132,14 @@ public class ComplianceController {
             redirectAttributes.addFlashAttribute("erro", "Template de política desconhecido: " + codigo);
             return "redirect:/compliance";
         }
-        boolean jaAdotado = politicaInputBoundary.listarPorEmpresa(EMPRESA_PADRAO_ID).stream()
+        boolean jaAdotado = politicaInputBoundary.listarPorEmpresa(empresaAtual.id()).stream()
                 .anyMatch(p -> codigoNormalizado.equals(p.codigoTemplateOrigem()));
         if (jaAdotado) {
             redirectAttributes.addFlashAttribute("erro",
                     "O template " + codigoNormalizado + " já foi adotado. Use \"Revisar\" para atualizar a política existente.");
             return "redirect:/compliance";
         }
-        PoliticaResponseModel adotada = politicaInputBoundary.adotarTemplatePadrao(codigoNormalizado, EMPRESA_PADRAO_ID);
+        PoliticaResponseModel adotada = politicaInputBoundary.adotarTemplatePadrao(codigoNormalizado, empresaAtual.id());
         redirectAttributes.addFlashAttribute("sucesso",
                 String.format("Template '%s' adotado (versão %s). Customize o conteúdo para a realidade da PME.",
                         adotada.titulo(), adotada.versaoAtual()));
@@ -186,7 +201,7 @@ public class ComplianceController {
     }
 
     private void popularModelCompliance(Model model, Long politicaEmEdicaoId, PoliticaResponseModel detalhe) {
-        List<PoliticaResponseModel> politicas = politicaInputBoundary.listarPorEmpresa(EMPRESA_PADRAO_ID);
+        List<PoliticaResponseModel> politicas = politicaInputBoundary.listarPorEmpresa(empresaAtual.id());
         LocalDate hoje = LocalDate.now();
 
         List<PoliticaCard> cards = politicas.stream()
@@ -237,9 +252,9 @@ public class ComplianceController {
     }
 
     /** Impede que um campo adulterado no navegador grave a política em outra empresa. */
-    private static PoliticaRequestModel comEmpresaPadrao(PoliticaRequestModel f) {
+    private PoliticaRequestModel comEmpresaPadrao(PoliticaRequestModel f) {
         return new PoliticaRequestModel(f.titulo(), f.codigoTemplateOrigem(), f.normaReferencia(),
                 f.funcaoNistSigla(), f.conteudoCustomizado(), f.status(), f.periodicidadeMesesRevisao(),
-                f.revisorNome(), f.observacoesRevisao(), EMPRESA_PADRAO_ID);
+                f.revisorNome(), f.observacoesRevisao(), empresaAtual.id());
     }
 }

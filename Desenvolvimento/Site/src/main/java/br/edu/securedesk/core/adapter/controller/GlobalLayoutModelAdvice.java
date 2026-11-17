@@ -2,16 +2,11 @@ package br.edu.securedesk.core.adapter.controller;
 
 import br.edu.securedesk.ativo.domain.Ativo;
 import br.edu.securedesk.ativo.usecase.boundary.input.AtivoInputBoundary;
+import br.edu.securedesk.core.domain.PerfilUsuario;
+import br.edu.securedesk.core.domain.Usuario;
+import br.edu.securedesk.core.infrastructure.security.EmpresaAtual;
 import br.edu.securedesk.core.usecase.boundary.input.EmpresaInputBoundary;
-import br.edu.securedesk.core.usecase.boundary.input.UsuarioInputBoundary;
 import br.edu.securedesk.core.usecase.model.EmpresaResponseModel;
-import br.edu.securedesk.core.usecase.model.UsuarioResponseModel;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.authentication.AnonymousAuthenticationToken;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -20,30 +15,56 @@ import java.util.Optional;
 
 /**
  * Popula globalmente, em todas as páginas Thymeleaf, os atributos do layout: cota real de ativos de TI,
- * perfil persistido da PME e o usuário autenticado (nome, e-mail, perfil e iniciais do avatar).
+ * perfil persistido da PME e o usuário autenticado (nome, e-mail, perfil, iniciais e permissões),
+ * sempre relativos à empresa da sessão.
  */
 @ControllerAdvice
 public class GlobalLayoutModelAdvice {
 
-    private static final Long EMPRESA_PADRAO_ID = 1L;
-
     private final AtivoInputBoundary ativoInputBoundary;
-    private final UsuarioInputBoundary usuarioInputBoundary;
     private final EmpresaInputBoundary empresaInputBoundary;
+    private final EmpresaAtual empresaAtual;
 
-    public GlobalLayoutModelAdvice(@Autowired(required = false) AtivoInputBoundary ativoInputBoundary,
-                                   @Autowired(required = false) UsuarioInputBoundary usuarioInputBoundary,
-                                   @Autowired(required = false) EmpresaInputBoundary empresaInputBoundary) {
+    public GlobalLayoutModelAdvice(AtivoInputBoundary ativoInputBoundary,
+                                   EmpresaInputBoundary empresaInputBoundary,
+                                   EmpresaAtual empresaAtual) {
         this.ativoInputBoundary = ativoInputBoundary;
-        this.usuarioInputBoundary = usuarioInputBoundary;
         this.empresaInputBoundary = empresaInputBoundary;
+        this.empresaAtual = empresaAtual;
     }
 
     @ModelAttribute
-    public void popularCotaAtivosReal(Model model) {
-        int totalAtivos = ativoInputBoundary != null
-                ? ativoInputBoundary.consultarTotalAtivosPorEmpresa(EMPRESA_PADRAO_ID)
-                : 0;
+    public void popularLayout(Model model) {
+        Optional<Usuario> usuario = empresaAtual.usuario();
+        if (empresaAtual.autenticado() && usuario.isEmpty()) {
+            // Sessão sem usuário correspondente (removido após o login): só a identidade mínima, sem dados de empresa.
+            model.addAttribute("usuarioAutenticado", true);
+            preencherUsuario(model, empresaAtual.emailDaSessao(), empresaAtual.emailDaSessao(), "Usuário", "U");
+            model.addAttribute("podeEditar", false);
+            model.addAttribute("podeAdministrar", false);
+            return;
+        }
+
+        Long empresaId = empresaAtual.id();
+        popularCotaAtivos(model, empresaId);
+        popularPerfilEmpresa(model, empresaId);
+
+        model.addAttribute("usuarioAutenticado", usuario.isPresent());
+        if (usuario.isPresent()) {
+            Usuario u = usuario.get();
+            preencherUsuario(model, u.getNomeCompleto(), u.getEmail(), u.getPerfil().getDescricao(), u.getIniciais());
+            model.addAttribute("podeEditar", u.getPerfil() != PerfilUsuario.VISUALIZADOR);
+            model.addAttribute("podeAdministrar", u.getPerfil() == PerfilUsuario.ADMINISTRADOR);
+        } else {
+            // Sem sessão (páginas públicas e testes MockMvc sem usuário): identidade demonstrativa do protótipo.
+            preencherUsuario(model, "Gabriel Andrew", "admin@innovatech.com.br", "Administrador", "GA");
+            model.addAttribute("podeEditar", true);
+            model.addAttribute("podeAdministrar", true);
+        }
+    }
+
+    private void popularCotaAtivos(Model model, Long empresaId) {
+        int totalAtivos = ativoInputBoundary.consultarTotalAtivosPorEmpresa(empresaId);
         int limiteAtivos = Ativo.LIMITE_MAXIMO_PARQUE;
         int cotaDisponivel = Math.max(0, limiteAtivos - totalAtivos);
 
@@ -56,55 +77,14 @@ public class GlobalLayoutModelAdvice {
                         totalAtivos, limiteAtivos, cotaDisponivel));
     }
 
-    @ModelAttribute
-    public void popularPerfilEmpresa(Model model) {
-        if (empresaInputBoundary == null) {
-            return;
-        }
-        EmpresaResponseModel empresa = empresaInputBoundary.buscarPerfil(EMPRESA_PADRAO_ID);
+    private void popularPerfilEmpresa(Model model, Long empresaId) {
+        EmpresaResponseModel empresa = empresaInputBoundary.buscarPerfil(empresaId);
         model.addAttribute("empresaNome", empresa.nome());
         model.addAttribute("empresaCnpj", empresa.cnpj());
         model.addAttribute("empresaSetor", empresa.setor());
         model.addAttribute("empresaPorte", empresa.porte());
         model.addAttribute("empresaFuncionarios", empresa.numeroFuncionarios());
         model.addAttribute("empresaEndereco", empresa.endereco());
-    }
-
-    @ModelAttribute
-    public void popularUsuarioLogado(Model model) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        boolean anonimo = authentication == null || !authentication.isAuthenticated()
-                || authentication instanceof AnonymousAuthenticationToken;
-        model.addAttribute("usuarioAutenticado", !anonimo);
-
-        if (anonimo) {
-            // Sem sessão (páginas públicas e testes MockMvc sem usuário): identidade demonstrativa do protótipo.
-            preencherUsuario(model, "Gabriel Andrew", "admin@innovatech.com.br", "Administrador", "GA");
-            return;
-        }
-
-        String email = extrairEmail(authentication);
-        Optional<UsuarioResponseModel> usuario = usuarioInputBoundary != null && email != null
-                ? usuarioInputBoundary.buscarPorEmail(email)
-                : Optional.empty();
-        if (usuario.isPresent()) {
-            UsuarioResponseModel u = usuario.get();
-            preencherUsuario(model, u.nomeCompleto(), u.email(), u.perfil().getDescricao(), u.iniciais());
-        } else {
-            String nome = authentication.getName();
-            preencherUsuario(model, nome, email, "Usuário", nome.isBlank() ? "U" : nome.substring(0, 1).toUpperCase());
-        }
-    }
-
-    private static String extrairEmail(Authentication authentication) {
-        Object principal = authentication.getPrincipal();
-        if (principal instanceof UserDetails userDetails) {
-            return userDetails.getUsername();
-        }
-        if (principal instanceof OAuth2User oauth2User && oauth2User.getAttribute("email") instanceof String email) {
-            return email;
-        }
-        return authentication.getName();
     }
 
     private static void preencherUsuario(Model model, String nome, String email, String perfil, String avatar) {

@@ -1,5 +1,6 @@
 package br.edu.securedesk.diagnostico.adapter.controller;
 
+import br.edu.securedesk.core.infrastructure.security.EmpresaAtual;
 import br.edu.securedesk.diagnostico.domain.CustoMitigacao;
 import br.edu.securedesk.diagnostico.domain.NivelImpacto;
 import br.edu.securedesk.diagnostico.usecase.boundary.input.DiagnosticoInputBoundary;
@@ -28,7 +29,6 @@ import java.util.Optional;
 @Controller
 public class DiagnosticoController {
 
-    private static final Long EMPRESA_PADRAO_ID = 1L;
     /** Prefixo dos campos de resposta no formulário: q_GV-01=2, q_ID-03=0, ... */
     private static final String PREFIXO_RESPOSTA = "q_";
     private static final int HISTORICO_MAX = 4;
@@ -41,9 +41,11 @@ public class DiagnosticoController {
             "GV", "#F3E8FF", "ID", "#DBEAFE", "PR", "#D1FAE5", "DE", "#FEF3C7", "RS", "#FEE2E2", "RC", "#CFFAFE");
 
     private final DiagnosticoInputBoundary diagnosticoInputBoundary;
+    private final EmpresaAtual empresaAtual;
 
-    public DiagnosticoController(DiagnosticoInputBoundary diagnosticoInputBoundary) {
+    public DiagnosticoController(DiagnosticoInputBoundary diagnosticoInputBoundary, EmpresaAtual empresaAtual) {
         this.diagnosticoInputBoundary = diagnosticoInputBoundary;
+        this.empresaAtual = empresaAtual;
     }
 
     /** Célula da Matriz de Prioridade (Impacto × Custo) com os Gaps que caem nela. */
@@ -58,7 +60,7 @@ public class DiagnosticoController {
 
     @GetMapping("/diagnostico")
     public String diagnostico(Model model) {
-        model.addAttribute("questionario", diagnosticoInputBoundary.carregarQuestionario(EMPRESA_PADRAO_ID));
+        model.addAttribute("questionario", diagnosticoInputBoundary.carregarQuestionario(empresaAtual.id()));
         model.addAttribute("iconesFuncao", ICONES);
         model.addAttribute("fundosFuncao", FUNDOS);
         return "diagnostico/diagnostico";
@@ -66,7 +68,7 @@ public class DiagnosticoController {
 
     @PostMapping("/diagnostico/rascunho")
     public String salvarRascunho(@RequestParam Map<String, String> parametros, RedirectAttributes redirectAttributes) {
-        var questionario = diagnosticoInputBoundary.salvarRascunho(EMPRESA_PADRAO_ID, extrairRespostas(parametros));
+        var questionario = diagnosticoInputBoundary.salvarRascunho(empresaAtual.id(), extrairRespostas(parametros));
         redirectAttributes.addFlashAttribute("sucesso", String.format(
                 "Rascunho salvo: %d de %d questões respondidas.",
                 questionario.totalRespondidas(), questionario.totalQuestoes()));
@@ -78,9 +80,9 @@ public class DiagnosticoController {
                             @RequestParam(defaultValue = "false") boolean gerarTarefas,
                             RedirectAttributes redirectAttributes) {
         // As respostas são sempre gravadas antes, para que nada se perca se o questionário estiver incompleto.
-        diagnosticoInputBoundary.salvarRascunho(EMPRESA_PADRAO_ID, extrairRespostas(parametros));
+        diagnosticoInputBoundary.salvarRascunho(empresaAtual.id(), extrairRespostas(parametros));
         try {
-            DiagnosticoResponseModel resultado = diagnosticoInputBoundary.finalizar(EMPRESA_PADRAO_ID, gerarTarefas);
+            DiagnosticoResponseModel resultado = diagnosticoInputBoundary.finalizar(empresaAtual.id(), gerarTarefas);
             String mensagem = String.format(Locale.ROOT,
                     "Diagnóstico concluído! Score global de %.1f%% e %d gap(s) abaixo do MIL 2.",
                     resultado.scoreGlobal(), resultado.totalGaps());
@@ -98,7 +100,7 @@ public class DiagnosticoController {
 
     @GetMapping("/acompanhamento")
     public String acompanhamento(Model model) {
-        Optional<DiagnosticoResponseModel> ultimo = diagnosticoInputBoundary.buscarUltimoConcluido(EMPRESA_PADRAO_ID);
+        Optional<DiagnosticoResponseModel> ultimo = diagnosticoInputBoundary.buscarUltimoConcluido(empresaAtual.id());
         ultimo.ifPresent(diagnostico -> {
             model.addAttribute("matrizPrioridade", montarMatriz(diagnostico.gaps()));
             model.addAttribute("historicoScores", montarHistorico());
@@ -147,7 +149,7 @@ public class DiagnosticoController {
     }
 
     private List<PontoHistorico> montarHistorico() {
-        List<DiagnosticoResponseModel> historico = diagnosticoInputBoundary.listarHistorico(EMPRESA_PADRAO_ID, HISTORICO_MAX);
+        List<DiagnosticoResponseModel> historico = diagnosticoInputBoundary.listarHistorico(empresaAtual.id(), HISTORICO_MAX);
         List<PontoHistorico> pontos = new ArrayList<>();
         for (int i = 0; i < historico.size(); i++) {
             DiagnosticoResponseModel d = historico.get(i);

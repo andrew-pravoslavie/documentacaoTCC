@@ -55,8 +55,4 @@ public record RegistroRequestModel(
     public RegistroRequestModel semSenhas() {
         return new RegistroRequestModel(nome, sobrenome, nomeEmpresa, email, null, null, perfil, consentimentoLgpd);
     }
-
-    public UsuarioRequestModel paraUsuario(Long empresaId) {
-        return new UsuarioRequestModel(nome, sobrenome, email, senha, perfil, true, true, empresaId);
-    }
 }

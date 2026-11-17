@@ -12,4 +12,7 @@ public interface EmpresaGateway {
     Empresa salvar(Empresa empresa);
 
     Optional<Empresa> buscarPorId(Long id);
+
+    /** Maior identificador de empresa já gravado (0 se não houver nenhuma). */
+    long maiorId();
 }

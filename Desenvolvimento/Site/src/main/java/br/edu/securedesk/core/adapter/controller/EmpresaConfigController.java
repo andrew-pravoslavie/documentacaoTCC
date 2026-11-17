@@ -1,5 +1,6 @@
 package br.edu.securedesk.core.adapter.controller;
 
+import br.edu.securedesk.core.infrastructure.security.EmpresaAtual;
 import br.edu.securedesk.core.usecase.boundary.input.EmpresaInputBoundary;
 import br.edu.securedesk.core.usecase.model.EmpresaRequestModel;
 import br.edu.securedesk.core.usecase.model.EmpresaResponseModel;
@@ -17,12 +18,12 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 public class EmpresaConfigController {
 
-    private static final Long EMPRESA_PADRAO_ID = 1L;
-
     private final EmpresaInputBoundary empresaInputBoundary;
+    private final EmpresaAtual empresaAtual;
 
-    public EmpresaConfigController(EmpresaInputBoundary empresaInputBoundary) {
+    public EmpresaConfigController(EmpresaInputBoundary empresaInputBoundary, EmpresaAtual empresaAtual) {
         this.empresaInputBoundary = empresaInputBoundary;
+        this.empresaAtual = empresaAtual;
     }
 
     @PostMapping("/configuracoes/empresa")
@@ -35,7 +36,7 @@ public class EmpresaConfigController {
             return "redirect:/configuracoes";
         }
         try {
-            EmpresaResponseModel salva = empresaInputBoundary.atualizarPerfil(EMPRESA_PADRAO_ID, empresaForm);
+            EmpresaResponseModel salva = empresaInputBoundary.atualizarPerfil(empresaAtual.id(), empresaForm);
             redirectAttributes.addFlashAttribute("empresaSucesso",
                     String.format("Perfil da empresa '%s' atualizado com sucesso!", salva.nome()));
         } catch (IllegalArgumentException ex) {

@@ -17,6 +17,8 @@ tags: [dashboard, tcc, moc]
 
 ### 1. Planejamento & Gestão
 - [[Cronograma & Entregas TG1]] — Linha do tempo, prazos e entregáveis da Fatec.
+- [[Plano de Escrita da Monografia]] — O que escrever em cada capítulo, com fontes, responsáveis e sequência de trabalho.
+- [[Levantamento de Fontes (nov-2026)]] — Fontes pesquisadas (normas, dados, artigos e trabalhos correlatos) a fichar.
 - [[Equipe & Atribuições]] — Divisão de papéis e responsabilidades dos 4 integrantes.
 - [[Atas de Reuniões/Template - Ata de Reunião|Template de Ata de Reunião]] | [[Atas de Reuniões/2026-09-XX - Alinhamento com Orientador|Reunião de Alinhamento]]
 

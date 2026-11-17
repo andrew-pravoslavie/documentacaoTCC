@@ -75,8 +75,10 @@
           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
           Entrar
         </a>
-        <!-- GET /logout encerra a sessão e leva à tela de login para entrar com outra conta -->
-        <a th:href="@{/logout}" class="sidebar-switch" th:if="${usuarioAutenticado}">Trocar de usuário</a>
+        <!-- Encerra a sessão (POST com token CSRF) e leva à tela de login para entrar com outra conta -->
+        <form th:action="@{/logout}" method="post" th:if="${usuarioAutenticado}">
+          <button type="submit" class="sidebar-switch">Trocar de usuário</button>
+        </form>
       </div>
     </div>
   </aside>
@@ -95,29 +97,19 @@
         <svg class="icon-moon" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
         <svg class="icon-sun" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
       </button>
+      <span class="badge badge-gray" th:if="${podeEditar != null and !podeEditar}" title="Seu perfil permite apenas consulta">Somente leitura</span>
       <!-- Dashboard actions -->
       <th:block th:if="${pageTitle == 'dashboard'}">
-        <div class="topbar-search">
-          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#94A3B8" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input type="text" placeholder="Buscar...">
-        </div>
-        <button class="topbar-icon-btn" title="Notificações">
-          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
-          <span class="notif-dot"></span>
-        </button>
       </th:block>
 
       <!-- Diagnostico actions -->
       <th:block th:if="${pageTitle == 'diagnostico'}">
-        <div class="topbar-search">
-          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#94A3B8" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input type="text" placeholder="Buscar...">
-        </div>
       </th:block>
 
       <!-- Acompanhamento actions -->
       <th:block th:if="${pageTitle == 'acompanhamento'}">
-        <button class="btn btn-secondary btn-sm">
+        <!-- Usa a impressão do navegador ("Salvar como PDF"); o CSS de impressão oculta menu e botões -->
+        <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">
           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
           Exportar PDF
         </button>
@@ -137,10 +129,6 @@
 
       <!-- Compliance actions -->
       <th:block th:if="${pageTitle == 'compliance'}">
-        <button class="btn btn-secondary btn-sm">
-          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-          Exportar Todos
-        </button>
         <button class="btn btn-primary btn-sm" onclick="document.getElementById('modal-politica').classList.add('active')">
           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
           Nova Política
@@ -157,14 +145,6 @@
 
       <!-- Default actions if not matched -->
       <th:block th:if="${pageTitle != 'dashboard' and pageTitle != 'diagnostico' and pageTitle != 'acompanhamento' and pageTitle != 'governanca' and pageTitle != 'compliance' and pageTitle != 'configuracoes'}">
-        <div class="topbar-search">
-          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#94A3B8" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input type="text" placeholder="Buscar...">
-        </div>
-        <button class="topbar-icon-btn" title="Notificações">
-          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
-          <span class="notif-dot"></span>
-        </button>
       </th:block>
     </div>
   </header>

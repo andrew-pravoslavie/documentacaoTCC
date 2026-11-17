@@ -30,6 +30,12 @@ public class EmpresaGatewayImpl implements EmpresaGateway {
         return jpaEmpresaRepository.findById(id).map(EmpresaGatewayImpl::toDomain);
     }
 
+    @Override
+    public long maiorId() {
+        Long maior = jpaEmpresaRepository.buscarMaiorId();
+        return maior != null ? maior : 0L;
+    }
+
     public static Empresa toDomain(EmpresaDataMapper mapper) {
         return new Empresa(mapper.getId(), mapper.getNome(), mapper.getCnpj(), mapper.getSetor(), mapper.getPorte(),
                 mapper.getNumeroFuncionarios(), mapper.getEndereco());

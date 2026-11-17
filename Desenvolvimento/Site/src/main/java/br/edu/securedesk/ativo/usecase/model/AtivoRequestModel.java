@@ -49,6 +49,11 @@ public record AtivoRequestModel(
         }
     }
 
+    /** Cópia vinculada à empresa informada (o valor vindo do formulário nunca é confiável). */
+    public AtivoRequestModel comEmpresa(Long empresaId) {
+        return new AtivoRequestModel(nome, tipo, descricao, quantidade, localizacao, responsavel, ativo, empresaId);
+    }
+
     public static AtivoRequestModel padrao(Long empresaId) {
         return new AtivoRequestModel("", TipoAtivo.ENDPOINTS, "", 1, "", "", true, empresaId);
     }

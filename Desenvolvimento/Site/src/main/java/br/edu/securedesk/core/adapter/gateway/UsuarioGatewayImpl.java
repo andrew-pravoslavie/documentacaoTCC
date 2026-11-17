@@ -71,7 +71,7 @@ public class UsuarioGatewayImpl implements UsuarioGateway {
         if (mapper == null) {
             return null;
         }
-        return new Usuario(
+        Usuario usuario = new Usuario(
                 mapper.getId(),
                 mapper.getEmpresaId(),
                 mapper.getNome(),
@@ -83,6 +83,9 @@ public class UsuarioGatewayImpl implements UsuarioGateway {
                 mapper.isConsentimentoLgpdAceito(),
                 mapper.getDataCadastro()
         );
+        usuario.restaurarAceiteTermos(mapper.getVersaoTermosAceita(), mapper.getDataAceiteTermos(),
+                mapper.getIpAceiteTermos());
+        return usuario;
     }
 
     public static UsuarioDataMapper toDataMapper(Usuario domain) {
@@ -100,6 +103,9 @@ public class UsuarioGatewayImpl implements UsuarioGateway {
                 .ativo(domain.isAtivo())
                 .consentimentoLgpdAceito(domain.isConsentimentoLgpdAceito())
                 .dataCadastro(domain.getDataCadastro())
+                .versaoTermosAceita(domain.getVersaoTermosAceita())
+                .dataAceiteTermos(domain.getDataAceiteTermos())
+                .ipAceiteTermos(domain.getIpAceiteTermos())
                 .build();
     }
 }

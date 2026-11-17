@@ -118,8 +118,8 @@
             </tr>
             <tr>
               <td>Registro de aceite dos Termos e desta Política</td>
-              <td>Gerado quando a conta é criada</td>
-              <td>Hoje a plataforma registra apenas que o aceite ocorreu.</td>
+              <td>Gerado quando você aceita os documentos (no cadastro ou no primeiro acesso)</td>
+              <td>Versão dos documentos aceita, data e hora do aceite e endereço IP de origem.</td>
             </tr>
             <tr>
               <td>Nome de responsáveis por ativos e tarefas</td>
@@ -177,7 +177,7 @@
             </tr>
             <tr>
               <td>Comprovar o aceite dos documentos legais</td>
-              <td>Registro de aceite</td>
+              <td>Versão aceita, data, hora e endereço IP</td>
               <td>Cumprimento de obrigação legal (art. 7º, II, e art. 8º, § 2º)</td>
             </tr>
           </tbody>
@@ -218,6 +218,7 @@
         <li><strong>Dados da conta:</strong> enquanto a conta existir. Quando o administrador da empresa remove um usuário, o cadastro é excluído do banco de dados.</li>
         <li><strong>Contas inativas:</strong> permanecem armazenadas, sem acesso à plataforma, até serem reativadas ou removidas pelo administrador.</li>
         <li><strong>Conteúdo da empresa e evidências:</strong> enquanto a empresa mantiver o uso da plataforma ou até que seus usuários os excluam.</li>
+        <li><strong>Registro de aceite (versão, data e IP):</strong> enquanto a conta existir; é eliminado junto com ela.</li>
         <li><strong>Sessão:</strong> até o logout ou a expiração por inatividade.</li>
       </ul>
       <p>Dados podem ser mantidos por prazo maior quando a lei exigir, ou para o exercício regular de direitos em processos.</p>
@@ -225,7 +226,7 @@
 
     <section id="seguranca">
       <h2>9. Segurança</h2>
-      <p>Adotamos medidas técnicas compatíveis com a natureza do projeto: senhas armazenadas com hash BCrypt, acesso às áreas internas apenas para usuários autenticados, bloqueio de contas inativas e perfis de acesso por usuário. Como se trata de um protótipo acadêmico em evolução, não recomendamos inserir informações que causariam dano relevante se expostas.</p>
+      <p>Adotamos medidas técnicas compatíveis com a natureza do projeto: senhas armazenadas com hash BCrypt; acesso às áreas internas apenas para usuários autenticados; perfis de acesso (o Visualizador apenas consulta, o Editor altera os dados operacionais e só o Administrador gerencia usuários e dados da empresa); separação dos dados por empresa; proteção dos formulários contra requisições forjadas (CSRF); e encerramento imediato da sessão de contas inativadas ou removidas. Como se trata de um protótipo acadêmico em evolução, não recomendamos inserir informações que causariam dano relevante se expostas.</p>
       <p>Se ocorrer um incidente de segurança que possa trazer risco ou dano relevante aos titulares, comunicaremos a empresa controladora e, quando cabível, a Autoridade Nacional de Proteção de Dados (ANPD) e os titulares afetados, nos termos do art. 48 da LGPD.</p>
     </section>
 
