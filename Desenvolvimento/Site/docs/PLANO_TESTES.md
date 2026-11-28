@@ -1,11 +1,11 @@
-# Plano de Testes de Software — SecureDesk
+# Plano de Testes de Software - SecureDesk
 
 > [!NOTE]
-> **Projeto:** SecureDesk — Plataforma de Diagnóstico e Governança Progressiva de Cibersegurança para Pequenos Parques Tecnológicos (NIST CSF 2.0 × C2M2)  
-> **Curso:** Tecnologia em Análise e Desenvolvimento de Sistemas — FATEC Zona Leste (2026–2027)  
+> **Projeto:** SecureDesk - Plataforma de Diagnóstico e Governança Progressiva de Cibersegurança para Pequenos Parques Tecnológicos (NIST CSF 2.0 × C2M2)  
+> **Curso:** Tecnologia em Análise e Desenvolvimento de Sistemas - FATEC Zona Leste (2026–2027)  
 > **Autores:** Bruno Cavalcante, Gabriel Andrew, Lucas Oliveira, Rafael Melo  
 > **Artefato TG1:** OEM 7a / Item 1.6 do `PLANO_DESENVOLVIMENTO.md`  
-> **Versão:** 1.0 — Outubro/2026  
+> **Versão:** 1.0 - Outubro/2026  
 
 ---
 
@@ -15,7 +15,7 @@ O plano de testes do **SecureDesk** adota os princípios clássicos da Pirâmide
 
 ```mermaid
 flowchart TD
-    subgraph Piramide["Pirâmide de Testes — SecureDesk"]
+    subgraph Piramide["Pirâmide de Testes - SecureDesk"]
         UAT["Testes de Aceitação / Campo (UAT)<br/><b>Estudo de Caso na Empresa Parceira</b><br/><i>(Métricas SUS, Usabilidade, Validação de Políticas e Radar)</i>"]
         IT["Testes de Integração e Segurança<br/><b>@SpringBootTest + MockMvc + JPA / H2</b><br/><i>(Rotas Web, Isolamento Multi-Empresa RN04, Imutabilidade RN06, LGPD RN05)</i>"]
         UT["Testes Unitários Automatizados<br/><b>JUnit 5 + Mockito + AssertJ</b><br/><i>(Motor Cumulativo C2M2 RN02, Matriz de Gaps, Trava de 100 Ativos RN01)</i>"]
@@ -179,7 +179,7 @@ Os testes de integração web utilizam `@SpringBootTest` com `@AutoConfigureMock
 
 ---
 
-## 4. Roteiro de Testes de Aceitação do Usuário (UAT) — Estudo de Caso
+## 4. Roteiro de Testes de Aceitação do Usuário (UAT) - Estudo de Caso
 
 ### 4.1 Contexto e Caracterização da PME Parceira (OEM 8 / OED 9)
 
@@ -295,7 +295,7 @@ Para garantir rigor científico e relevância acadêmica na defesa do TCC, a ace
 
 ```mermaid
 xychart-beta
-    title "Metas de Avaliação UAT — Escala e Indicadores"
+    title "Metas de Avaliação UAT - Escala e Indicadores"
     x-axis ["SUS Score (Usabilidade)", "Tempo Preenchimento (min)", "Clareza Recomendações (1-5)", "Redução Gaps Críticos (%)"]
     y-axis "Pontuação / Percentual" 0 --> 100
     bar [78, 40, 84, 60]
@@ -303,7 +303,7 @@ xychart-beta
 
 #### Indicadores-Chave de Desempenho (KPIs de UAT):
 
-1. **Usabilidade — System Usability Scale (SUS):**
+1. **Usabilidade - System Usability Scale (SUS):**
    - Questionário padronizado internacional de 10 perguntas (escala Likert de 1 a 5).
    - **Meta Aceitável:** Pontuação SUS **$\ge 70$** (classificação *"Bom/Aceitável"* segundo a literatura de IHC de Brooke/Bangor).
 2. **Eficiência Temporal de Diagnóstico:**

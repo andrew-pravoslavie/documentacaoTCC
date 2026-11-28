@@ -21,7 +21,6 @@ public class WebMvcSecurityConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(consentimentoInterceptor)
                 .excludePathPatterns("/", "/login", "/registro", "/logout", "/termos", "/privacidade",
-                        "/consentimento-lgpd", "/error", "/css/**", "/js/**", "/images/**", "/favicon.ico",
-                        "/oauth2/**", "/login/oauth2/**");
+                        "/consentimento-lgpd", "/error", "/css/**", "/js/**", "/images/**", "/favicon.ico");
     }
 }

@@ -6,9 +6,13 @@ import br.edu.securedesk.governanca.domain.Prioridade;
 import br.edu.securedesk.governanca.domain.StatusTarefa;
 import br.edu.securedesk.governanca.usecase.boundary.input.TarefaInputBoundary;
 import br.edu.securedesk.governanca.usecase.model.TarefaRequestModel;
+import br.edu.securedesk.governanca.usecase.model.TarefaResponseModel;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Ponte entre o módulo de Diagnóstico e o Kanban de Governança: cada Gap vira uma tarefa de remediação
@@ -26,26 +30,40 @@ public class TarefaRemediacaoGatewayImpl implements TarefaRemediacaoGateway {
     }
 
     @Override
-    public boolean criarTarefaParaGap(Long empresaId, Gap gap) {
-        String prefixo = "[" + gap.questao().codigo() + "] ";
-        boolean jaExisteEmAberto = tarefaInputBoundary.listarPorEmpresa(empresaId).stream()
-                .anyMatch(t -> t.titulo() != null && t.titulo().startsWith(prefixo)
-                        && !t.status().isConcluido() && t.status() != StatusTarefa.CANCELADA);
-        if (jaExisteEmAberto) {
-            return false;
+    public int criarTarefasParaGaps(Long empresaId, List<Gap> gaps) {
+        if (gaps == null || gaps.isEmpty()) {
+            return 0;
         }
 
-        String titulo = prefixo + gap.questao().titulo();
-        if (titulo.length() > TITULO_MAX) {
-            titulo = titulo.substring(0, TITULO_MAX);
-        }
-        String descricao = String.format("Gap identificado no diagnóstico (resposta em MIL %d, alvo MIL 2). %s",
-                gap.milAtual(), gap.questao().recomendacao() != null ? gap.questao().recomendacao() : "");
-        Prioridade prioridade = Prioridade.valueOf(gap.prioridade().name());
+        List<String> titulosEmAberto = tarefaInputBoundary.listarPorEmpresa(empresaId).stream()
+                .filter(t -> t.titulo() != null
+                        && !t.status().isConcluido()
+                        && t.status() != StatusTarefa.CANCELADA)
+                .map(TarefaResponseModel::titulo)
+                .collect(Collectors.toCollection(ArrayList::new));
 
-        tarefaInputBoundary.criar(new TarefaRequestModel(titulo, descricao.trim(), gap.funcao().name(), null,
-                StatusTarefa.BACKLOG, prioridade, LocalDate.now().plusDays(prazoEmDias(prioridade)), null, empresaId));
-        return true;
+        int criadas = 0;
+        for (Gap gap : gaps) {
+            String prefixo = "[" + gap.questao().codigo() + "] ";
+            boolean jaExisteEmAberto = titulosEmAberto.stream().anyMatch(t -> t.startsWith(prefixo));
+            if (jaExisteEmAberto) {
+                continue;
+            }
+
+            String titulo = prefixo + gap.questao().titulo();
+            if (titulo.length() > TITULO_MAX) {
+                titulo = titulo.substring(0, TITULO_MAX);
+            }
+            String descricao = String.format("Gap identificado no diagnóstico (resposta em MIL %d, alvo MIL 2). %s",
+                    gap.milAtual(), gap.questao().recomendacao() != null ? gap.questao().recomendacao() : "");
+            Prioridade prioridade = Prioridade.valueOf(gap.prioridade().name());
+
+            tarefaInputBoundary.criar(new TarefaRequestModel(titulo, descricao.trim(), gap.funcao().name(), null,
+                    StatusTarefa.BACKLOG, prioridade, LocalDate.now().plusDays(prazoEmDias(prioridade)), null, empresaId));
+            titulosEmAberto.add(titulo);
+            criadas++;
+        }
+        return criadas;
     }
 
     private static int prazoEmDias(Prioridade prioridade) {

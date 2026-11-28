@@ -11,6 +11,9 @@ public interface EmpresaGateway {
 
     Empresa salvar(Empresa empresa);
 
+    /** Insere uma nova empresa sem risco de sobrescrever um registro já existente. */
+    Empresa inserir(Empresa empresa);
+
     Optional<Empresa> buscarPorId(Long id);
 
     /** Maior identificador de empresa já gravado (0 se não houver nenhuma). */

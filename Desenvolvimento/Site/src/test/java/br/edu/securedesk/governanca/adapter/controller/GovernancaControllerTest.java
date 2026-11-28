@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
@@ -12,6 +13,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -145,6 +148,57 @@ class GovernancaControllerTest {
         mockMvc.perform(multipart("/governanca/{id}/evidencias", 999999L)
                         .file(new MockMultipartFile("arquivo", "x.txt", "text/plain", "x".getBytes())))
                 .andExpect(flash().attribute("erro", containsString("não encontrada")));
+    }
+
+    @Test
+    @DisplayName("GET /governanca/{id}/evidencias/{evId} entrega o arquivo anexado com cabeçalhos seguros")
+    void deveBaixarEvidencia() throws Exception {
+        Long id = criarTarefa("Tarefa download evidencia", "EM_ANDAMENTO");
+        byte[] conteudo = "conteudo-pdf-evidencia".getBytes();
+        MockMultipartFile arquivo = new MockMultipartFile(
+                "arquivo", "comprovante.pdf", "application/pdf", conteudo);
+
+        mockMvc.perform(multipart("/governanca/{id}/evidencias", id).file(arquivo))
+                .andExpect(redirectedUrl("/governanca"))
+                .andExpect(flash().attributeExists("sucesso"));
+
+        String html = mockMvc.perform(get("/governanca")).andReturn().getResponse().getContentAsString();
+        Matcher matcher = Pattern.compile("/governanca/" + id + "/evidencias/(\\d+)\"").matcher(html);
+        assertTrue(matcher.find(), "HTML deve conter link de download da evidência");
+        Long evId = Long.valueOf(matcher.group(1));
+
+        mockMvc.perform(get("/governanca/{id}/evidencias/{evId}", id, evId))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.APPLICATION_OCTET_STREAM))
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"))
+                .andExpect(header().string("Content-Disposition", containsString("attachment")))
+                .andExpect(header().string("Content-Disposition", containsString("tarefa" + id + "_comprovante.pdf")))
+                .andExpect(content().bytes(conteudo));
+
+        mockMvc.perform(get("/governanca/{id}/evidencias/{evId}", id, 999999L))
+                .andExpect(status().isNotFound());
+
+        mockMvc.perform(post("/governanca/{id}/excluir", id)).andExpect(flash().attributeExists("sucesso"));
+    }
+
+    @Test
+    @DisplayName("Upload com extensão proibida (.exe, .html) é rejeitado sem gravar arquivo em disco")
+    void deveRejeitarExtensaoProibida() throws Exception {
+        Long id = criarTarefa("Tarefa extensao proibida", "BACKLOG");
+
+        mockMvc.perform(multipart("/governanca/{id}/evidencias", id)
+                        .file(new MockMultipartFile("arquivo", "malware.exe", "application/octet-stream", "MZ".getBytes())))
+                .andExpect(redirectedUrl("/governanca"))
+                .andExpect(flash().attribute("erro", containsString("Tipo de arquivo não permitido")));
+        assertFalse(Files.exists(Paths.get("target/test-uploads", "tarefa" + id + "_malware.exe")));
+
+        mockMvc.perform(multipart("/governanca/{id}/evidencias", id)
+                        .file(new MockMultipartFile("arquivo", "xss.html", "text/html", "<script>alert(1)</script>".getBytes())))
+                .andExpect(redirectedUrl("/governanca"))
+                .andExpect(flash().attribute("erro", containsString("Tipo de arquivo não permitido")));
+        assertFalse(Files.exists(Paths.get("target/test-uploads", "tarefa" + id + "_xss.html")));
+
+        mockMvc.perform(post("/governanca/{id}/excluir", id)).andExpect(flash().attributeExists("sucesso"));
     }
 
     @Test

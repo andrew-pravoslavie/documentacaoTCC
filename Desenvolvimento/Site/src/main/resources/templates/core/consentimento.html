@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SecureDesk — Termos e Privacidade</title>
+  <title>SecureDesk - Termos e Privacidade</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/css/legal.css}">
   <style>
@@ -23,15 +23,15 @@
 
   <main class="legal-main">
     <h1>Antes de continuar</h1>
-    <p class="legal-meta">Documentos legais — versão <span th:text="${legalVersao}">0.1</span></p>
+    <p class="legal-meta">Documentos legais - versão <span th:text="${legalVersao}">0.1</span></p>
 
     <div class="consent-error" role="alert" th:if="${erro}" th:text="${erro}">É necessário aceitar os termos.</div>
 
     <div class="consent-card">
-      <p>Olá, <strong th:text="${usuarioNome}">Usuário</strong>. Para usar o SecureDesk precisamos do seu aceite dos documentos abaixo. Leia-os com calma — eles abrem em outra aba:</p>
+      <p>Olá, <strong th:text="${usuarioNome}">Usuário</strong>. Para usar o SecureDesk precisamos do seu aceite dos documentos abaixo. Leia-os com calma, eles abrem em outra aba:</p>
       <ul>
-        <li><a th:href="@{/termos}" target="_blank" rel="noopener">Termos de Uso</a> — o que a plataforma faz, o que não faz e as regras de utilização.</li>
-        <li><a th:href="@{/privacidade}" target="_blank" rel="noopener">Política de Privacidade</a> — tratamos apenas seu nome, sobrenome e e-mail para identificar você e manter a sua conta.</li>
+        <li><a th:href="@{/termos}" target="_blank" rel="noopener">Termos de Uso</a>: o que a plataforma faz, o que não faz e as regras de utilização.</li>
+        <li><a th:href="@{/privacidade}" target="_blank" rel="noopener">Política de Privacidade</a>: tratamos apenas seu nome, sobrenome e e-mail para identificar você e manter a sua conta.</li>
       </ul>
       <p>Ao aceitar, registramos a versão dos documentos, a data, a hora e o endereço IP deste acesso, como comprovação do seu consentimento (LGPD, art. 8º, § 2º).</p>
 
@@ -45,7 +45,7 @@
         </div>
       </form>
       <form th:action="@{/logout}" method="post" style="margin-top: 12px;">
-        <button type="submit" class="consent-btn">Não aceito — sair</button>
+        <button type="submit" class="consent-btn">Não aceito, sair</button>
       </form>
     </div>
   </main>

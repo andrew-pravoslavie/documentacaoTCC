@@ -33,19 +33,6 @@ public class AtivoController {
         this.empresaAtual = empresaAtual;
     }
 
-    /** Isolamento multiempresa (RN04): toda rota com {id} só alcança recursos da empresa da sessão. */
-    @ModelAttribute
-    public void exigirRecursoDaEmpresa(@PathVariable(name = "id", required = false) Long id) {
-        if (id == null) {
-            return;
-        }
-        try {
-            empresaAtual.exigir(ativoInputBoundary.buscarPorId(id).empresaId());
-        } catch (NoSuchElementException ex) {
-            // Inexistente: o próprio handler devolve a mensagem de "não encontrado".
-        }
-    }
-
     @GetMapping
     public String listar(Model model) {
         if (!model.containsAttribute("ativoForm")) {
@@ -65,7 +52,7 @@ public class AtivoController {
     @GetMapping("/{id}/editar")
     public String exibirFormularioEdicao(@PathVariable Long id, Model model, RedirectAttributes redirectAttributes) {
         try {
-            AtivoResponseModel ativo = ativoInputBoundary.buscarPorId(id);
+            AtivoResponseModel ativo = ativoInputBoundary.buscarPorId(id, empresaAtual.id());
             model.addAttribute("ativoForm", AtivoRequestModel.fromResponse(ativo));
             popularModelInventario(model, id);
             return "ativo/ativos";
@@ -109,7 +96,8 @@ public class AtivoController {
         }
 
         try {
-            AtivoResponseModel atualizado = ativoInputBoundary.atualizar(id, ativoForm.comEmpresa(empresaAtual.id()));
+            Long empresaId = empresaAtual.id();
+            AtivoResponseModel atualizado = ativoInputBoundary.atualizar(id, empresaId, ativoForm.comEmpresa(empresaId));
             redirectAttributes.addFlashAttribute("sucesso",
                     String.format("Ativo '%s' atualizado com sucesso!", atualizado.nome()));
             return "redirect:/ativos";
@@ -123,7 +111,7 @@ public class AtivoController {
     @PostMapping("/{id}/inativar")
     public String inativar(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         try {
-            ativoInputBoundary.inativar(id);
+            ativoInputBoundary.inativar(id, empresaAtual.id());
             redirectAttributes.addFlashAttribute("sucesso", "Ativo inativado com sucesso! Cota liberada no parque.");
         } catch (NoSuchElementException ex) {
             redirectAttributes.addFlashAttribute("erro", ex.getMessage());
@@ -134,7 +122,7 @@ public class AtivoController {
     @PostMapping("/{id}/excluir")
     public String excluir(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         try {
-            ativoInputBoundary.excluir(id);
+            ativoInputBoundary.excluir(id, empresaAtual.id());
             redirectAttributes.addFlashAttribute("sucesso", "Ativo removido do inventário com sucesso!");
         } catch (NoSuchElementException ex) {
             redirectAttributes.addFlashAttribute("erro", ex.getMessage());
@@ -149,12 +137,7 @@ public class AtivoController {
         int cotaDisponivel = Math.max(0, limiteAtivos - totalAtivos);
 
         model.addAttribute("ativos", ativos);
-        model.addAttribute("tiposAtivo", new TipoAtivo[]{
-                TipoAtivo.ENDPOINTS,
-                TipoAtivo.SERVIDORES_LOCAIS,
-                TipoAtivo.ATIVOS_REDE,
-                TipoAtivo.MOBILE_E_NUVEM
-        });
+        model.addAttribute("tiposAtivo", TipoAtivo.values());
         model.addAttribute("ativoEmEdicaoId", ativoEmEdicaoId);
         model.addAttribute("totalAtivos", totalAtivos);
         model.addAttribute("limiteAtivos", limiteAtivos);

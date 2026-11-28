@@ -90,7 +90,7 @@ Para cada questão respondida cujo nível selecionado seja inferior ao alvo (`mi
 
 No domínio Java (`br.edu.securedesk.entity.governanca`), a priorização utiliza os seguintes Enums:
 - **`NivelImpacto`**: `BAIXO` (1), `MEDIO` (2), `ALTO` (3)
-- **`CustoMitigacao`**: `BAIXO` (1 — rápida implementação / baixo custo), `MEDIO` (2), `ALTO` (3 — alta complexidade / investimento)
+- **`CustoMitigacao`**: `BAIXO` (1, rápida implementação / baixo custo), `MEDIO` (2), `ALTO` (3, alta complexidade / investimento)
 - **`Prioridade`**: `BAIXA`, `MEDIA`, `ALTA`, `CRITICA`
 
 #### Regra de Priorização (Quick Wins para PMEs):
@@ -146,8 +146,8 @@ Tabela de Decisão Direta (`NivelImpacto × CustoMitigacao` para `MIL_0` / `MIL_
 
 ## 5. Referências
 
-- **C2M2 — Cybersecurity Capability Maturity Model v2.1** (U.S. Department of Energy — DOE).
-- **NIST Cybersecurity Framework (CSF) 2.0** — Funções Govern (GV), Identify (ID), Protect (PR), Detect (DE), Respond (RS) e Recover (RC).
-- **ABNT NBR ISO/IEC 27001 e 27002** — Controles de referência para o patamar alvo MIL 2.
-- **PLANO_DESENVOLVIMENTO.md** — Item 1.4 / OED 1.
+- **C2M2: Cybersecurity Capability Maturity Model v2.1** (U.S. Department of Energy - DOE).
+- **NIST Cybersecurity Framework (CSF) 2.0**: Funções Govern (GV), Identify (ID), Protect (PR), Detect (DE), Respond (RS) e Recover (RC).
+- **ABNT NBR ISO/IEC 27001 e 27002**: Controles de referência para o patamar alvo MIL 2.
+- **PLANO_DESENVOLVIMENTO.md**: Item 1.4 / OED 1.
 

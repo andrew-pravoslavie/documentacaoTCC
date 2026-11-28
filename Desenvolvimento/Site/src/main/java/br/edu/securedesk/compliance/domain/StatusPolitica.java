@@ -6,7 +6,6 @@ package br.edu.securedesk.compliance.domain;
 public enum StatusPolitica {
     EM_ELABORACAO("Em Elaboração"),
     PENDENTE_REVISAO("Pendente de Revisão"),
-    REVISAO_PENDENTE("Revisão Pendente"),
     EM_DIA("Em dia / Vigente"),
     VENCIDA("Vencida");
 
@@ -21,6 +20,6 @@ public enum StatusPolitica {
     }
 
     public boolean isPendenteRevisao() {
-        return this == PENDENTE_REVISAO || this == REVISAO_PENDENTE;
+        return this == PENDENTE_REVISAO;
     }
 }

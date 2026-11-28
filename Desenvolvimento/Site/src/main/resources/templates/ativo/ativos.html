@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SecureDesk — Inventário de Ativos de TI</title>
+  <title>SecureDesk - Inventário de Ativos de TI</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/css/styles.css}">
   <style>
@@ -176,7 +176,7 @@
               <select id="tipo" class="form-select" th:field="*{tipo}">
                 <option th:each="itemTipo : ${tiposAtivo}"
                         th:value="${itemTipo}"
-                        th:text="${itemTipo.name() + ' — ' + itemTipo.descricao}">
+                        th:text="${itemTipo.name() + ' - ' + itemTipo.descricao}">
                   ENDPOINTS
                 </option>
               </select>
@@ -256,8 +256,8 @@
                 <td>
                   <strong th:text="${item.quantidade}">1</strong>
                 </td>
-                <td th:text="${item.localizacao != null and !item.localizacao.isEmpty() ? item.localizacao : '—'}">Sede</td>
-                <td th:text="${item.responsavel != null and !item.responsavel.isEmpty() ? item.responsavel : '—'}">TI</td>
+                <td th:text="${item.localizacao != null and !item.localizacao.isEmpty() ? item.localizacao : '-'}">Sede</td>
+                <td th:text="${item.responsavel != null and !item.responsavel.isEmpty() ? item.responsavel : '-'}">TI</td>
                 <td>
                   <span th:if="${item.ativo}" class="badge badge-green">Ativo</span>
                   <span th:unless="${item.ativo}" class="badge badge-gray">Inativo</span>

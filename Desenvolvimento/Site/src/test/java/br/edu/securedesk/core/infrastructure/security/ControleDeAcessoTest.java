@@ -1,11 +1,15 @@
 package br.edu.securedesk.core.infrastructure.security;
 
 import br.edu.securedesk.ativo.infrastructure.persistence.JpaAtivoRepository;
+import br.edu.securedesk.compliance.infrastructure.persistence.JpaHistoricoRevisaoRepository;
+import br.edu.securedesk.compliance.infrastructure.persistence.JpaPoliticaRepository;
 import br.edu.securedesk.core.domain.PerfilUsuario;
 import br.edu.securedesk.core.infrastructure.DataInitializer;
 import br.edu.securedesk.core.infrastructure.persistence.JpaEmpresaRepository;
 import br.edu.securedesk.core.infrastructure.persistence.JpaUsuarioRepository;
 import br.edu.securedesk.core.infrastructure.persistence.UsuarioDataMapper;
+import br.edu.securedesk.governanca.infrastructure.persistence.JpaEvidenciaRepository;
+import br.edu.securedesk.governanca.infrastructure.persistence.JpaTarefaRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -14,8 +18,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.mock.web.MockHttpSession;
+import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Comparator;
+import java.util.stream.Stream;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
@@ -23,15 +36,17 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.formLogin;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /**
  * Controle de acesso com a exigência de sessão LIGADA (como em dev/prod): perfis (RF02), proteção CSRF,
  * isolamento multiempresa (RN04), consentimento LGPD no primeiro acesso (RN05) e encerramento de sessão
- * de contas inativadas.
+ * de contas inativadas ou com perfil alterado.
  */
 @SpringBootTest(properties = "securedesk.security.exigir-autenticacao=true")
+@TestPropertySource(properties = "securedesk.uploads.dir=target/test-uploads-acesso")
 @AutoConfigureMockMvc
 class ControleDeAcessoTest {
 
@@ -46,19 +61,42 @@ class ControleDeAcessoTest {
     @Autowired
     private JpaAtivoRepository jpaAtivoRepository;
     @Autowired
+    private JpaTarefaRepository jpaTarefaRepository;
+    @Autowired
+    private JpaEvidenciaRepository jpaEvidenciaRepository;
+    @Autowired
+    private JpaPoliticaRepository jpaPoliticaRepository;
+    @Autowired
+    private JpaHistoricoRevisaoRepository jpaHistoricoRevisaoRepository;
+    @Autowired
     private DataInitializer dataInitializer;
 
     @BeforeEach
-    void setUp() {
+    void setUp() throws IOException {
         limpar();
         dataInitializer.garantirUsuariosPadrao();
     }
 
     @AfterEach
-    void limpar() {
+    void limpar() throws IOException {
+        jpaEvidenciaRepository.deleteAll();
+        jpaTarefaRepository.deleteAll();
+        jpaHistoricoRevisaoRepository.deleteAll();
+        jpaPoliticaRepository.deleteAll();
         jpaAtivoRepository.deleteAll();
         jpaEmpresaRepository.deleteAll();
         jpaUsuarioRepository.deleteAll();
+        Path uploads = Paths.get("target/test-uploads-acesso");
+        if (Files.exists(uploads)) {
+            try (Stream<Path> caminhos = Files.walk(uploads)) {
+                caminhos.sorted(Comparator.reverseOrder()).forEach(p -> {
+                    try {
+                        Files.deleteIfExists(p);
+                    } catch (IOException ignored) {
+                    }
+                });
+            }
+        }
     }
 
     private MockHttpSession login(String email, String senha) throws Exception {
@@ -148,8 +186,20 @@ class ControleDeAcessoTest {
                 .andExpect(flash().attribute("erro", containsString("própria conta")));
         mockMvc.perform(post("/configuracoes/usuarios/" + idAdmin + "/status").session(sessao))
                 .andExpect(flash().attribute("erro", containsString("própria conta")));
+        mockMvc.perform(post("/configuracoes/usuarios/" + idAdmin).session(sessao)
+                        .param("nome", "SecureDesk").param("sobrenome", "User")
+                        .param("email", DataInitializer.EMAIL_ADMIN)
+                        .param("perfil", "VISUALIZADOR").param("ativo", "true"))
+                .andExpect(flash().attribute("erro", containsString("própria conta")));
+        mockMvc.perform(post("/configuracoes/usuarios/" + idAdmin).session(sessao)
+                        .param("nome", "SecureDesk").param("sobrenome", "User")
+                        .param("email", DataInitializer.EMAIL_ADMIN)
+                        .param("perfil", "ADMINISTRADOR").param("ativo", "false"))
+                .andExpect(flash().attribute("erro", containsString("própria conta")));
 
-        assertTrue(jpaUsuarioRepository.findById(idAdmin).orElseThrow().isAtivo());
+        UsuarioDataMapper adminAtual = jpaUsuarioRepository.findById(idAdmin).orElseThrow();
+        assertTrue(adminAtual.isAtivo());
+        assertEquals(PerfilUsuario.ADMINISTRADOR, adminAtual.getPerfil());
     }
 
     @Test
@@ -218,6 +268,49 @@ class ControleDeAcessoTest {
         mockMvc.perform(get("/configuracoes").session(sessaoB))
                 .andExpect(content().string(not(containsString(DataInitializer.EMAIL_ADMIN))))
                 .andExpect(content().string(not(containsString("admin@alfa.com.br"))));
+
+        // Governança (tarefas e evidências): B recebe 404 ao tentar alterar, baixar ou excluir recursos de A.
+        mockMvc.perform(post("/governanca").session(sessaoA)
+                        .param("titulo", "Ativar MFA Alfa")
+                        .param("funcaoNistSigla", "PR")
+                        .param("prioridade", "ALTA")
+                        .param("status", "BACKLOG"))
+                .andExpect(flash().attributeExists("sucesso"));
+        Long idTarefaA = jpaTarefaRepository.findAll().getFirst().getId();
+        MockMultipartFile arquivoA = new MockMultipartFile("arquivo", "evidencia-alfa.pdf", "application/pdf", "pdf".getBytes());
+        mockMvc.perform(multipart("/governanca/" + idTarefaA + "/evidencias").file(arquivoA).session(sessaoA))
+                .andExpect(flash().attributeExists("sucesso"));
+        Long idEvidenciaA = jpaEvidenciaRepository.findAll().getFirst().getId();
+        assertEquals("Admin Padaria Alfa", jpaEvidenciaRepository.findById(idEvidenciaA).orElseThrow().getAutorUpload());
+
+        mockMvc.perform(get("/governanca/" + idTarefaA + "/editar").session(sessaoB)).andExpect(status().isNotFound());
+        mockMvc.perform(post("/governanca/" + idTarefaA + "/status").param("status", "CONCLUIDO").session(sessaoB))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(multipart("/governanca/" + idTarefaA + "/evidencias")
+                        .file(new MockMultipartFile("arquivo", "invasor.pdf", "application/pdf", "x".getBytes()))
+                        .session(sessaoB))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(get("/governanca/" + idTarefaA + "/evidencias/" + idEvidenciaA).session(sessaoB))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(post("/governanca/" + idTarefaA + "/excluir").session(sessaoB)).andExpect(status().isNotFound());
+        mockMvc.perform(get("/governanca/" + idTarefaA + "/evidencias/" + idEvidenciaA).session(sessaoA))
+                .andExpect(status().isOk());
+
+        // Compliance (políticas): A adota com nome dinâmico e B recebe 404 ao acessar ou excluir.
+        mockMvc.perform(post("/compliance/templates/PSI/adotar").session(sessaoA))
+                .andExpect(flash().attributeExists("sucesso"));
+        Long idPoliticaA = jpaPoliticaRepository.findAll().getFirst().getId();
+        assertEquals("Admin Padaria Alfa",
+                jpaHistoricoRevisaoRepository.findByPoliticaEmpresaIdOrderByDataRevisaoAscIdAsc(idPoliticaA)
+                        .getFirst().getRevisorNome());
+
+        mockMvc.perform(get("/compliance/" + idPoliticaA).session(sessaoB)).andExpect(status().isNotFound());
+        mockMvc.perform(get("/compliance/" + idPoliticaA + "/editar").session(sessaoB)).andExpect(status().isNotFound());
+        mockMvc.perform(post("/compliance/" + idPoliticaA + "/revisar").session(sessaoB)
+                        .param("titulo", "Sequestrada").param("conteudoCustomizado", "Alterada"))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(post("/compliance/" + idPoliticaA + "/excluir").session(sessaoB)).andExpect(status().isNotFound());
+        assertTrue(jpaPoliticaRepository.findById(idPoliticaA).isPresent());
     }
 
     @Test
@@ -233,7 +326,9 @@ class ControleDeAcessoTest {
                         .param("nome", "Júlia").param("sobrenome", "Reis").param("email", "julia@gama.com.br")
                         .param("senha", SENHA).param("perfil", "EDITOR"))
                 .andExpect(flash().attributeExists("sucesso"));
-        assertNull(jpaUsuarioRepository.findByEmailIgnoreCase("julia@gama.com.br").orElseThrow().getVersaoTermosAceita());
+        UsuarioDataMapper juliaCriada = jpaUsuarioRepository.findByEmailIgnoreCase("julia@gama.com.br").orElseThrow();
+        assertNull(juliaCriada.getVersaoTermosAceita());
+        assertFalse(juliaCriada.isConsentimentoLgpdAceito());
 
         // Primeiro acesso da Júlia: qualquer tela interna leva ao consentimento.
         MockHttpSession sessaoJulia = login("julia@gama.com.br", SENHA);
@@ -277,5 +372,21 @@ class ControleDeAcessoTest {
 
         mockMvc.perform(get("/dashboard").session(sessaoEditor)).andExpect(redirectedUrl("/login?error=inativo"));
         assertTrue(sessaoEditor.isInvalid());
+    }
+
+    @Test
+    @DisplayName("Usuário com perfil rebaixado perde a sessão imediatamente na requisição seguinte")
+    void sessaoDeContaComPerfilAlteradoEhEncerrada() throws Exception {
+        MockHttpSession sessaoEditor = login(DataInitializer.EMAIL_EDITOR, DataInitializer.SENHA_DEMO);
+        mockMvc.perform(get("/dashboard").session(sessaoEditor)).andExpect(status().isOk());
+
+        UsuarioDataMapper editor = jpaUsuarioRepository.findByEmailIgnoreCase(DataInitializer.EMAIL_EDITOR).orElseThrow();
+        editor.setPerfil(PerfilUsuario.VISUALIZADOR);
+        jpaUsuarioRepository.save(editor);
+
+        mockMvc.perform(novoAtivo("Tentativa apos rebaixamento").session(sessaoEditor))
+                .andExpect(redirectedUrl("/login?error=permissao"));
+        assertTrue(sessaoEditor.isInvalid());
+        assertEquals(0, jpaAtivoRepository.count());
     }
 }

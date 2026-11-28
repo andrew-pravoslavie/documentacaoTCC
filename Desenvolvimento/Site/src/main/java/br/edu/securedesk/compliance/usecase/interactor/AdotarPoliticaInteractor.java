@@ -7,6 +7,7 @@ import br.edu.securedesk.compliance.usecase.boundary.input.PoliticaInputBoundary
 import br.edu.securedesk.compliance.usecase.boundary.output.PoliticaGateway;
 import br.edu.securedesk.compliance.usecase.model.PoliticaRequestModel;
 import br.edu.securedesk.compliance.usecase.model.PoliticaResponseModel;
+import br.edu.securedesk.core.domain.AcessoEmpresaNegadoException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -74,8 +75,9 @@ public class AdotarPoliticaInteractor implements PoliticaInputBoundary {
 
     @Override
     @Transactional
-    public PoliticaResponseModel adotarTemplatePadrao(String codigoTemplate, Long empresaId) {
+    public PoliticaResponseModel adotarTemplatePadrao(String codigoTemplate, Long empresaId, String revisorNome) {
         String codigo = codigoTemplate != null ? codigoTemplate.trim().toUpperCase() : "PSI";
+        String revisor = (revisorNome != null && !revisorNome.isBlank()) ? revisorNome.trim() : "SecureDesk User";
         PoliticaRequestModel templateReq = switch (codigo) {
             case "ACESSO" -> new PoliticaRequestModel(
                     "Política de Controle de Acesso e Credenciais",
@@ -85,7 +87,7 @@ public class AdotarPoliticaInteractor implements PoliticaInputBoundary {
                     "1. OBJETIVO\nDefinir regras de menor privilégio, autenticação multifator (MFA) e revisão periódica de acessos nos ativos da PME.\n\n2. DIRETRIZES\n- Todo acesso administrativo requer MFA.\n- Contas de ex-colaboradores devem ser revogadas imediatamente.",
                     StatusPolitica.EM_DIA,
                     6,
-                    "Gabriel Andrew",
+                    revisor,
                     "Adoção do Template Oficial de Controle de Acesso (OED 2)",
                     empresaId
             );
@@ -97,7 +99,7 @@ public class AdotarPoliticaInteractor implements PoliticaInputBoundary {
                     "1. OBJETIVO\nEstabelecer a estratégia de Backup 3-2-1 para proteger dados críticos da PME contra ransomware e desastres.\n\n2. DIRETRIZES\n- Manter 3 cópias dos dados, em 2 mídias distintas, sendo 1 cópia offsite/nuvem imutável.\n- Realizar teste trimestral de restauração.",
                     StatusPolitica.EM_DIA,
                     6,
-                    "Gabriel Andrew",
+                    revisor,
                     "Adoção do Template Oficial de Backup 3-2-1 (OED 2)",
                     empresaId
             );
@@ -109,7 +111,7 @@ public class AdotarPoliticaInteractor implements PoliticaInputBoundary {
                     "1. OBJETIVO\nInstituir as diretrizes corporativas de Segurança da Informação e Proteção de Dados (LGPD) da PME.\n\n2. DIRETRIZES\n- Proteger a confidencialidade, integridade e disponibilidade dos ativos.\n- Cumprir o patamar mínimo recomendado MIL 2.",
                     StatusPolitica.EM_DIA,
                     6,
-                    "Gabriel Andrew",
+                    revisor,
                     "Adoção do Template Oficial de PSI (OED 2)",
                     empresaId
             );
@@ -129,18 +131,16 @@ public class AdotarPoliticaInteractor implements PoliticaInputBoundary {
 
     @Override
     @Transactional(readOnly = true)
-    public PoliticaResponseModel buscarPorId(Long id) {
-        PoliticaEmpresa politica = politicaGateway.buscarPorId(id)
-                .orElseThrow(() -> new NoSuchElementException("Política não encontrada com id: " + id));
+    public PoliticaResponseModel buscarPorId(Long id, Long empresaId) {
+        PoliticaEmpresa politica = buscarDaEmpresa(id, empresaId);
         politica.avaliarVencimento();
         return PoliticaResponseModel.fromDomain(politica);
     }
 
     @Override
     @Transactional
-    public PoliticaResponseModel revisarEAtualizar(Long id, PoliticaRequestModel request) {
-        PoliticaEmpresa existente = politicaGateway.buscarPorId(id)
-                .orElseThrow(() -> new NoSuchElementException("Política não encontrada com id: " + id));
+    public PoliticaResponseModel revisarEAtualizar(Long id, Long empresaId, PoliticaRequestModel request) {
+        PoliticaEmpresa existente = buscarDaEmpresa(id, empresaId);
 
         existente.setTitulo(request.titulo());
         if (request.normaReferencia() != null && !request.normaReferencia().isBlank()) {
@@ -175,10 +175,17 @@ public class AdotarPoliticaInteractor implements PoliticaInputBoundary {
 
     @Override
     @Transactional
-    public void revogarOuExcluir(Long id) {
-        if (politicaGateway.buscarPorId(id).isEmpty()) {
-            throw new NoSuchElementException("Política não encontrada com id: " + id);
-        }
+    public void revogarOuExcluir(Long id, Long empresaId) {
+        buscarDaEmpresa(id, empresaId);
         politicaGateway.removerPorId(id);
+    }
+
+    private PoliticaEmpresa buscarDaEmpresa(Long id, Long empresaId) {
+        PoliticaEmpresa existente = politicaGateway.buscarPorId(id)
+                .orElseThrow(() -> new NoSuchElementException("Política não encontrada com id: " + id));
+        if (empresaId == null || !empresaId.equals(existente.getEmpresaId())) {
+            throw new AcessoEmpresaNegadoException();
+        }
+        return existente;
     }
 }

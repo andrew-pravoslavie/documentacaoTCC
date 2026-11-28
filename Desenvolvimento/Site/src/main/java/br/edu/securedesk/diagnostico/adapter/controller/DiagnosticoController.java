@@ -154,7 +154,7 @@ public class DiagnosticoController {
         for (int i = 0; i < historico.size(); i++) {
             DiagnosticoResponseModel d = historico.get(i);
             boolean atual = i == historico.size() - 1;
-            String rotulo = atual ? "Atual" : (d.dataConclusao() != null ? d.dataConclusao().format(DATA_CURTA) : "—");
+            String rotulo = atual ? "Atual" : (d.dataConclusao() != null ? d.dataConclusao().format(DATA_CURTA) : "-");
             pontos.add(new PontoHistorico(rotulo, String.format(Locale.ROOT, "%.1f%%", d.scoreGlobal()),
                     (int) Math.round(d.scoreGlobal()), atual));
         }

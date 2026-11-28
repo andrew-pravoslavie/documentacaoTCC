@@ -1,15 +1,21 @@
 package br.edu.securedesk.governanca.adapter.storage;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.MalformedURLException;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Locale;
+import java.util.NoSuchElementException;
+import java.util.Set;
 
 /**
  * Armazenamento em disco dos arquivos de evidência enviados nas tarefas de remediação.
@@ -20,6 +26,10 @@ import java.nio.file.Paths;
 public class EvidenciaFileStorage {
 
     private static final int TAMANHO_MAXIMO_NOME = 180;
+    private static final Set<String> EXTENSOES_PERMITIDAS = Set.of(
+            ".pdf", ".png", ".jpg", ".jpeg", ".webp",
+            ".txt", ".csv", ".doc", ".docx", ".xls", ".xlsx"
+    );
 
     private final Path diretorioBase;
 
@@ -30,7 +40,7 @@ public class EvidenciaFileStorage {
     /**
      * Grava o arquivo e devolve o nome definitivo (sanitizado e prefixado com a tarefa).
      *
-     * @throws IllegalArgumentException se o arquivo for vazio ou já existir evidência de mesmo nome na tarefa
+     * @throws IllegalArgumentException se o arquivo for vazio, tiver extensão não permitida ou já existir evidência de mesmo nome na tarefa
      * @throws IllegalStateException    se houver falha de E/S
      */
     public String armazenar(Long tarefaId, MultipartFile arquivo) {
@@ -38,6 +48,7 @@ public class EvidenciaFileStorage {
             throw new IllegalArgumentException("Selecione um arquivo para anexar como evidência.");
         }
         String nome = nomeDefinitivo(tarefaId, arquivo.getOriginalFilename());
+        validarExtensao(nome);
         try {
             Files.createDirectories(diretorioBase);
             try (InputStream in = arquivo.getInputStream()) {
@@ -52,11 +63,35 @@ public class EvidenciaFileStorage {
         }
     }
 
+    public Resource carregar(String nomeArquivo) {
+        if (nomeArquivo == null || nomeArquivo.isBlank()) {
+            throw new NoSuchElementException("Arquivo de evidência não encontrado no servidor.");
+        }
+        Path caminho = resolver(nomeArquivo);
+        if (!Files.isRegularFile(caminho)) {
+            throw new NoSuchElementException("Arquivo de evidência não encontrado no servidor.");
+        }
+        try {
+            return new UrlResource(caminho.toUri());
+        } catch (MalformedURLException ex) {
+            throw new IllegalStateException("Não foi possível carregar o arquivo de evidência.", ex);
+        }
+    }
+
     public void remover(String nomeArquivo) {
         try {
             Files.deleteIfExists(resolver(nomeArquivo));
         } catch (IOException | IllegalArgumentException ignored) {
             // Remoção física é best-effort: o registro no banco já foi tratado pelo caso de uso.
+        }
+    }
+
+    private static void validarExtensao(String nomeArquivo) {
+        int ponto = nomeArquivo.lastIndexOf('.');
+        String extensao = ponto >= 0 ? nomeArquivo.substring(ponto).toLowerCase(Locale.ROOT) : "";
+        if (!EXTENSOES_PERMITIDAS.contains(extensao)) {
+            throw new IllegalArgumentException(
+                    "Tipo de arquivo não permitido. Formatos aceitos: PDF, PNG, JPG, WEBP, TXT, CSV, DOC, DOCX, XLS e XLSX.");
         }
     }
 

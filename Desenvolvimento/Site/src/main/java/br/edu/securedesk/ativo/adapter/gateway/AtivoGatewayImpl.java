@@ -4,6 +4,7 @@ import br.edu.securedesk.ativo.domain.Ativo;
 import br.edu.securedesk.ativo.infrastructure.persistence.AtivoDataMapper;
 import br.edu.securedesk.ativo.infrastructure.persistence.JpaAtivoRepository;
 import br.edu.securedesk.ativo.usecase.boundary.output.AtivoGateway;
+import br.edu.securedesk.core.infrastructure.persistence.JpaEmpresaRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -17,9 +18,11 @@ import java.util.Optional;
 public class AtivoGatewayImpl implements AtivoGateway {
 
     private final JpaAtivoRepository jpaAtivoRepository;
+    private final JpaEmpresaRepository jpaEmpresaRepository;
 
-    public AtivoGatewayImpl(JpaAtivoRepository jpaAtivoRepository) {
+    public AtivoGatewayImpl(JpaAtivoRepository jpaAtivoRepository, JpaEmpresaRepository jpaEmpresaRepository) {
         this.jpaAtivoRepository = jpaAtivoRepository;
+        this.jpaEmpresaRepository = jpaEmpresaRepository;
     }
 
     @Override
@@ -55,6 +58,13 @@ public class AtivoGatewayImpl implements AtivoGateway {
     @Override
     public void removerPorId(Long id) {
         jpaAtivoRepository.deleteById(id);
+    }
+
+    @Override
+    public void travarEmpresa(Long empresaId) {
+        if (empresaId != null) {
+            jpaEmpresaRepository.buscarPorIdComLock(empresaId);
+        }
     }
 
     public static Ativo toDomain(AtivoDataMapper mapper) {

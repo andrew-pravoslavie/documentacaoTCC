@@ -1,10 +1,12 @@
 package br.edu.securedesk.compliance.adapter.controller;
 
+import br.edu.securedesk.core.domain.Usuario;
 import br.edu.securedesk.core.infrastructure.security.EmpresaAtual;
 import br.edu.securedesk.compliance.domain.StatusPolitica;
 import br.edu.securedesk.compliance.usecase.boundary.input.PoliticaInputBoundary;
 import br.edu.securedesk.compliance.usecase.model.PoliticaRequestModel;
 import br.edu.securedesk.compliance.usecase.model.PoliticaResponseModel;
+import br.edu.securedesk.diagnostico.domain.FuncaoNist;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -54,19 +56,6 @@ public class ComplianceController {
         this.empresaAtual = empresaAtual;
     }
 
-    /** Isolamento multiempresa (RN04): toda rota com {id} só alcança recursos da empresa da sessão. */
-    @ModelAttribute
-    public void exigirRecursoDaEmpresa(@PathVariable(name = "id", required = false) Long id) {
-        if (id == null) {
-            return;
-        }
-        try {
-            empresaAtual.exigir(politicaInputBoundary.buscarPorId(id).empresaId());
-        } catch (NoSuchElementException ex) {
-            // Inexistente: o próprio handler devolve a mensagem de "não encontrado".
-        }
-    }
-
     /** Template oficial do OED 2 disponível para adoção; {@code adotado} indica se a PME já o possui. */
     public record TemplateOpcao(String codigo, String titulo, String descricao,
                                 List<String> normas, String funcaoSigla, String icone, boolean adotado) {
@@ -84,15 +73,11 @@ public class ComplianceController {
     public record PoliticaCard(PoliticaResponseModel politica, String icone, long diasParaRevisao) {
     }
 
-    /** Opção do seletor de função NIST CSF 2.0 no formulário de política. */
-    public record FuncaoNistOpcao(String sigla, String nome) {
-    }
-
     @GetMapping
     public String listar(Model model) {
         boolean formularioReapresentado = model.containsAttribute("politicaForm");
         if (!formularioReapresentado) {
-            model.addAttribute("politicaForm", PoliticaRequestModel.padrao(empresaAtual.id()));
+            model.addAttribute("politicaForm", PoliticaRequestModel.padrao(empresaAtual.id(), nomeUsuarioAtual()));
         }
         popularModelCompliance(model, null, null);
         model.addAttribute("modalPoliticaAberto", formularioReapresentado);
@@ -102,8 +87,8 @@ public class ComplianceController {
     @GetMapping("/{id}")
     public String exibirHistorico(@PathVariable Long id, Model model, RedirectAttributes redirectAttributes) {
         try {
-            PoliticaResponseModel detalhe = politicaInputBoundary.buscarPorId(id);
-            model.addAttribute("politicaForm", PoliticaRequestModel.padrao(empresaAtual.id()));
+            PoliticaResponseModel detalhe = politicaInputBoundary.buscarPorId(id, empresaAtual.id());
+            model.addAttribute("politicaForm", PoliticaRequestModel.padrao(empresaAtual.id(), nomeUsuarioAtual()));
             popularModelCompliance(model, null, detalhe);
             return "compliance/compliance";
         } catch (NoSuchElementException ex) {
@@ -115,8 +100,8 @@ public class ComplianceController {
     @GetMapping("/{id}/editar")
     public String exibirFormularioRevisao(@PathVariable Long id, Model model, RedirectAttributes redirectAttributes) {
         try {
-            PoliticaResponseModel politica = politicaInputBoundary.buscarPorId(id);
-            model.addAttribute("politicaForm", PoliticaRequestModel.fromResponse(politica));
+            PoliticaResponseModel politica = politicaInputBoundary.buscarPorId(id, empresaAtual.id());
+            model.addAttribute("politicaForm", PoliticaRequestModel.fromResponse(politica, nomeUsuarioAtual()));
             popularModelCompliance(model, id, null);
             return "compliance/compliance";
         } catch (NoSuchElementException ex) {
@@ -139,7 +124,9 @@ public class ComplianceController {
                     "O template " + codigoNormalizado + " já foi adotado. Use \"Revisar\" para atualizar a política existente.");
             return "redirect:/compliance";
         }
-        PoliticaResponseModel adotada = politicaInputBoundary.adotarTemplatePadrao(codigoNormalizado, empresaAtual.id());
+        String revisor = empresaAtual.usuario().map(Usuario::getNomeCompleto).orElse("SecureDesk User");
+        PoliticaResponseModel adotada = politicaInputBoundary.adotarTemplatePadrao(
+                codigoNormalizado, empresaAtual.id(), revisor);
         redirectAttributes.addFlashAttribute("sucesso",
                 String.format("Template '%s' adotado (versão %s). Customize o conteúdo para a realidade da PME.",
                         adotada.titulo(), adotada.versaoAtual()));
@@ -179,7 +166,8 @@ public class ComplianceController {
             return "compliance/compliance";
         }
         try {
-            PoliticaResponseModel revisada = politicaInputBoundary.revisarEAtualizar(id, comEmpresaPadrao(politicaForm));
+            PoliticaResponseModel revisada = politicaInputBoundary.revisarEAtualizar(
+                    id, empresaAtual.id(), comEmpresaPadrao(politicaForm));
             redirectAttributes.addFlashAttribute("sucesso",
                     String.format("Política '%s' revisada: nova versão %s registrada no histórico.",
                             revisada.titulo(), revisada.versaoAtual()));
@@ -192,7 +180,7 @@ public class ComplianceController {
     @PostMapping("/{id}/excluir")
     public String excluir(@PathVariable Long id, RedirectAttributes redirectAttributes) {
         try {
-            politicaInputBoundary.revogarOuExcluir(id);
+            politicaInputBoundary.revogarOuExcluir(id, empresaAtual.id());
             redirectAttributes.addFlashAttribute("sucesso", "Política e histórico de revisões removidos com sucesso!");
         } catch (NoSuchElementException ex) {
             redirectAttributes.addFlashAttribute("erro", ex.getMessage());
@@ -225,13 +213,7 @@ public class ComplianceController {
         model.addAttribute("politicasPendentes", politicas.stream().filter(p -> p.status().isPendenteRevisao()).count());
         model.addAttribute("politicasVencidas", politicas.stream().filter(p -> p.status() == StatusPolitica.VENCIDA).count());
 
-        model.addAttribute("funcoesNist", List.of(
-                new FuncaoNistOpcao("GV", "Governar"),
-                new FuncaoNistOpcao("ID", "Identificar"),
-                new FuncaoNistOpcao("PR", "Proteger"),
-                new FuncaoNistOpcao("DE", "Detectar"),
-                new FuncaoNistOpcao("RS", "Responder"),
-                new FuncaoNistOpcao("RC", "Recuperar")));
+        model.addAttribute("funcoesNist", FuncaoNist.values());
         model.addAttribute("statusCriacao", List.of(StatusPolitica.EM_ELABORACAO, StatusPolitica.EM_DIA));
         model.addAttribute("politicaEmEdicaoId", politicaEmEdicaoId);
         model.addAttribute("modalPoliticaAberto", politicaEmEdicaoId != null);
@@ -256,5 +238,9 @@ public class ComplianceController {
         return new PoliticaRequestModel(f.titulo(), f.codigoTemplateOrigem(), f.normaReferencia(),
                 f.funcaoNistSigla(), f.conteudoCustomizado(), f.status(), f.periodicidadeMesesRevisao(),
                 f.revisorNome(), f.observacoesRevisao(), empresaAtual.id());
+    }
+
+    private String nomeUsuarioAtual() {
+        return empresaAtual.usuario().map(Usuario::getNomeCompleto).orElse("SecureDesk User");
     }
 }

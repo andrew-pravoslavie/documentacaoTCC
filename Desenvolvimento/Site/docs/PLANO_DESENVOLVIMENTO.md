@@ -30,12 +30,12 @@
 | Banco | ✅ MySQL/MariaDB em `dev`/`prod`; H2 em memória nos testes. Modelo físico documentado em `DER.md`, seção 0. |
 | Questionário e templates | ✅ 30 questões NIST × MIL em catálogo no código; 3 templates oficiais de política; 9 modelos `.docx`/`.xlsx` para download. |
 | Motor de score / gaps | ✅ Regra cumulativa C2M2, score percentual, priorização Impacto × Custo, radar e conversão de gaps em tarefas. Os 8 casos `UT-SCORE` passam. |
-| Segurança e LGPD | ✅ Login local (BCrypt) e Google; perfis com regras por rota; CSRF; isolamento por empresa; registro de versão, data e IP do aceite dos termos; documentos legais em minuta. |
-| Testes | ✅ 122 testes automatizados (`./mvnw test`), unitários e de integração. |
+| Segurança e LGPD | ✅ Login local (BCrypt); perfis com regras por rota; CSRF; isolamento por empresa; registro de versão, data e IP do aceite dos termos; documentos legais em minuta. |
+| Testes | ✅ 115 testes automatizados (`./mvnw test`), unitários e de integração. |
 | Validação em campo | ❌ Ainda não realizada (estudo de caso do TG2). |
 
 ### Problemas de higiene e consistência
-> **Situação em 16/11/2026:** itens 1 a 4 resolvidos na Fase 0; itens 5, 6 e 7 resolvidos na implementação (4 categorias de ativo no formulário, MIL cumulativo por função e trava de 100 ativos — ver `DER.md`, seção 0.1). O vínculo entre questão e categoria de ativo (parte do item 7) continua em aberto. A lista original segue abaixo como registro.
+> **Situação em 16/11/2026:** itens 1 a 4 resolvidos na Fase 0; itens 5, 6 e 7 resolvidos na implementação (4 categorias de ativo no formulário, MIL cumulativo por função e trava de 100 ativos - ver `DER.md`, seção 0.1). O vínculo entre questão e categoria de ativo (parte do item 7) continua em aberto. A lista original segue abaixo como registro.
 
 1. A pasta `target/` e a `.idea/` estão **versionadas no git** (dá conflito a cada build).
 2. Tem um projeto duplicado/legado em `Desenvolvimento/06 - Desenvolvimento/microsec`.
@@ -73,12 +73,12 @@ flowchart LR
 ### Fase 1: Especificação do sistema (entregável do TG1)
 | # | Artefato | Origem / responsável sugerido |
 |---|---|---|
-| 1.1 | ✅ **Documento de Requisitos** (`docs/REQUISITOS.md` — RF/RNF, regras de negócio, casos de uso) | Concluído v1 por Argon (Supervisor) + pronto para revisão humana |
-| 1.2 | ✅ **DER / modelo relacional** (`docs/DER.md` — Mermaid `erDiagram` + relatório de inconsistências) | Concluído por Flash 1 (ajustes no código aguardam decisões da seção 3) |
-| 1.3 | ✅ **Questionário de diagnóstico** (OED 3): `docs/QUESTIONARIO_DIAGNOSTICO.md` (30 questões — 5 por função GV/ID/PR/DE/RS/RC, 4 opções MIL 0..3, mapeadas ao NIST CSF 2.0 + ISO 27002:2022 + metadados de Gap) | Concluído por Flash 1 (pronto para revisão do Grupo e geração de `data.sql`) |
+| 1.1 | ✅ **Documento de Requisitos** (`docs/REQUISITOS.md` - RF/RNF, regras de negócio, casos de uso) | Concluído v1 por Argon (Supervisor) + pronto para revisão humana |
+| 1.2 | ✅ **DER / modelo relacional** (`docs/DER.md` - Mermaid `erDiagram` + relatório de inconsistências) | Concluído por Flash 1 (ajustes no código aguardam decisões da seção 3) |
+| 1.3 | ✅ **Questionário de diagnóstico** (OED 3): `docs/QUESTIONARIO_DIAGNOSTICO.md` (30 questões - 5 por função GV/ID/PR/DE/RS/RC, 4 opções MIL 0..3, mapeadas ao NIST CSF 2.0 + ISO 27002:2022 + metadados de Gap) | Concluído por Flash 1 (pronto para revisão do Grupo e geração de `data.sql`) |
 | 1.4 | ✅ **Fórmula do score validada em planilha** (OED 1): `docs/ESPECIFICACAO_SCORE_C2M2.md` (regra cumulativa por função, MIL global, score %, fórmulas de planilha e 8 casos de teste) | Concluído por GPT-OSS 120B + revisado por Argon (pronto para validação com Gabriel) |
 | 1.5 | ✅ **Templates de políticas** PSI, Controle de Acesso e Backup (OED 2): `docs/TEMPLATES_POLITICAS.md` (com placeholders padronizados e mapeamento ISO 27001/27002 + LGPD) | Concluído por GPT-OSS 120B (pronto para revisão do Lucas) |
-| 1.6 | ✅ **Plano de testes** (`docs/PLANO_TESTES.md` — unitários do motor de score e trava de 100 ativos, integração/segurança e UAT na empresa parceira) | Concluído por Flash 2 |
+| 1.6 | ✅ **Plano de testes** (`docs/PLANO_TESTES.md` - unitários do motor de score e trava de 100 ativos, integração/segurança e UAT na empresa parceira) | Concluído por Flash 2 |
 | 1.7 | ✅ **Mapeamento LGPD** (OEM 6a): `docs/MAPEAMENTO_LGPD.md` (papéis Controlador/Operador, RoPA das 17 tabelas, princípios Art. 6º e fluxo `TermoConsentimentoLgpd`) | Concluído por Argon (Supervisor) + pronto para revisão do Grupo |
 
 ### Fase 2: Protótipo navegável (substitui o Figma)
@@ -86,7 +86,7 @@ flowchart LR
 - [x] Revisar a landing (`index.html`), que funciona como **site institucional**, e o fluxo login → onboarding → diagnóstico → radar.
 - [x] Extrair os fragmentos Thymeleaf repetidos (sidebar e header aparecem em todas as telas).
 
-### Fase 3: Núcleo Funcional em Clean Architecture (Opção A — Estrita e Manutenível)
+### Fase 3: Núcleo Funcional em Clean Architecture (Opção A - Estrita e Manutenível)
 
 A implementação segue estritamente a **Clean Architecture (Robert C. Martin / Baeldung)**, garantindo independência total de frameworks no núcleo de negócio, testabilidade pura e alta manutenibilidade.
 
@@ -176,27 +176,27 @@ br.edu.securedesk/
 #### 3.2 Implementação dos 4 CRUDs Funcionais Completos + Motor de Diagnóstico
 Ordem de implementação ponta a ponta (Domain $\rightarrow$ UseCase $\rightarrow$ Gateway $\rightarrow$ Controller $\rightarrow$ Thymeleaf Binding $\rightarrow$ Testes):
 
-1. **CRUD 1 — Gestão do Inventário de Ativos de TI (`AtivoTI`) [Prioridade Inicial]**
+1. **CRUD 1 - Gestão do Inventário de Ativos de TI (`AtivoTI`) [Prioridade Inicial]**
    - **Regra Central (`RN01`):** Trava estrita de **no máximo 100 ativos gerenciados** ($\sum \text{quantidade} \le 100$). Qualquer inclusão ou alteração que exceda 100 unidades é rejeitada no caso de uso.
    - **Operações:** Cadastrar ativo, Listar/Filtrar por categoria (`ENDPOINTS`, `SERVIDORES`, `REDE`, `NUVEM_MOVEL`), Atualizar dados/quantidade com revalidação da trava, Excluir/Inativar liberando cota.
    - **Entregáveis:** `Ativo`, `CadastrarAtivoInputBoundary`, `AtivoGateway`, `AtivoController`, binding em `ativos.html`, testes unitários de trava.
 
-2. **CRUD 2 — Gestão de Usuários da PME (`Usuario`)**
+2. **CRUD 2 - Gestão de Usuários da PME (`Usuario`)**
    - **Regras Centrais (`RN04`, `RN05`, `RNF01`):** Isolamento multi-tenant por empresa, criptografia de senhas com BCrypt, perfis de acesso (`ADMINISTRADOR`, `EDITOR`, `VISUALIZADOR`) e rastreabilidade de consentimento LGPD.
    - **Operações:** Cadastrar usuário vinculado à empresa, Listar colaboradores, Atualizar perfil/dados, Desativar/Ativar conta.
    - **Entregáveis:** `Usuario`, `UsuarioGateway`, `UsuarioController`, telas de gestão de usuários em `configuracoes.html`.
 
-3. **CRUD 3 — Governança Operacional: Tarefas de Remediação & Evidências (`TarefaRemediacao`)**
+3. **CRUD 3 - Governança Operacional: Tarefas de Remediação & Evidências (`TarefaRemediacao`)**
    - **Regras Centrais:** Vínculo a `Gap` e às funções NIST, ciclo de transição de status no Kanban (`BACKLOG` $\rightarrow$ `EM_ANDAMENTO` $\rightarrow$ `CONCLUIDO`).
    - **Operações:** Criar tarefa (manual ou originada de gap), Listar colunas do Kanban, Atualizar status/responsável/prazo, Concluir/Cancelar, Anexar registro de evidência comprobatória (`Evidencia`).
    - **Entregáveis:** `TarefaRemediacao`, `TarefaGateway`, `GovernancaController`, binding real no `governanca.html`.
 
-4. **CRUD 4 — Compliance: Gestão e Customização de Políticas (`PoliticaEmpresa`)**
+4. **CRUD 4 - Compliance: Gestão e Customização de Políticas (`PoliticaEmpresa`)**
    - **Regras Centrais:** Formalização documental para atingir o nível **MIL 2** do C2M2; adoção a partir de templates oficiais (PSI, Controle de Acesso, Backup 3-2-1); controle de ciclo de vida (`EM_ELABORACAO`, `PENDENTE_REVISAO`, `EM_DIA`, `VENCIDA`) e alerta de revisão periódica.
    - **Operações:** Adotar template, Listar políticas da empresa com status, Editar conteúdo customizado, Registrar histórico de versões (`HistoricoRevisaoPolitica`), Revogar/Excluir.
    - **Entregáveis:** `PoliticaEmpresa`, `PoliticaGateway`, `ComplianceController`, binding real no `compliance.html`.
 
-5. **Motor Central — Diagnóstico de Maturidade (Assessment NIST CSF 2.0 × C2M2)**
+5. **Motor Central - Diagnóstico de Maturidade (Assessment NIST CSF 2.0 × C2M2)**
    - **Regras Centrais (`RN02`, `RN03`):** Algoritmo de score cumulativo do C2M2 (degraus MIL 0 a MIL 3 por função), percentual de progresso contínuo, geração automática de `Gap` para respostas abaixo de MIL 2 e matriz de priorização (Impacto × Custo / Quick Wins).
    - **Operações:** Abertura de sessão de diagnóstico, salvamento de respostas parciais por função, finalização com cálculo do motor de score e geração de gaps.
    - **Entregáveis:** `CalcularScoreInteractor`, `DiagnosticoController`, Radar Chart.js no `acompanhamento.html`.
@@ -237,7 +237,7 @@ Substituição progressiva do `PageController` monolítico por controllers coeso
 
 ---
 
-### Fase 3 — situação em 16/11/2026
+### Fase 3 - situação em 16/11/2026
 
 - [x] 3.0 Dependências (validation, security, OAuth2 client, security-test).
 - [x] 3.1 Estrutura em camadas por módulo.
@@ -250,7 +250,6 @@ Substituição progressiva do `PageController` monolítico por controllers coeso
 
 **Necessário para o estudo de caso**
 - [ ] Rodar e homologar contra MySQL/MariaDB real (os testes usam H2) e definir o ambiente de implantação (HTTPS, proxy, backup do banco e da pasta de evidências).
-- [ ] Criar as credenciais do Google Cloud (`GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`) e testar o login com Google de ponta a ponta — ou desativar o botão na implantação.
 - [ ] Definir o e-mail de contato/encarregado (`securedesk.legal.contato-email`) e submeter os Termos de Uso e a Política de Privacidade a revisão.
 - [ ] Executar o teste de aceitação com a empresa parceira (`PLANO_TESTES.md`), incluindo a medição de usabilidade (SUS).
 - [ ] Revisar com o orientador os textos das 30 questões e os pesos de impacto e custo, antes de aplicá-los na empresa.
@@ -275,7 +274,7 @@ Substituição progressiva do `PageController` monolítico por controllers coeso
 
 ## 3. Decisões Arquiteturais e Alinhamentos Consolidados
 
-1. **Estilo Arquitetural (Opção A — Clean Architecture Estrita):**
+1. **Estilo Arquitetural (Opção A: Clean Architecture Estrita):**
    - Decidido: Adotar o modelo clássico do Uncle Bob / Baeldung com separação explícita entre entidades de domínio puras (`domain`) e entidades de persistência (`infrastructure.persistence` com `DataMapper`s).
    - *Como manter simples e de fácil leitura:*
      - Agrupamento vertical por módulo (`core`, `ativo`, `diagnostico`, `governanca`, `compliance`).
@@ -292,7 +291,7 @@ Substituição progressiva do `PageController` monolítico por controllers coeso
    - *Atualização (16/11/2026):* o questionário e os templates oficiais ficaram como **catálogo em código**, sem carga em banco (`DER.md`, seção 0.1).
 6. **Multiempresa (16/11/2026):**
    - Cada conta pertence a uma empresa (`empresa_id`) e só acessa os dados dela. Quem se cadastra informando o nome da empresa funda uma nova empresa e é o seu Administrador.
-   - A empresa de id 1 é a **demonstração**: abriga os usuários semeados e recebe cadastros sem nome de empresa e primeiros logins com Google, para testar os perfis. Em produção isso é desligado por `securedesk.registro.permitir-empresa-demo=false`.
+   - A empresa de id 1 é a **demonstração**: abriga os usuários semeados e recebe cadastros sem nome de empresa, para testar os perfis. Em produção isso é desligado por `securedesk.registro.permitir-empresa-demo=false`.
 7. **Perfis de acesso (16/11/2026):**
    - Visualizador apenas consulta; Editor altera ativos, diagnóstico, tarefas e políticas; Administrador também gerencia usuários e dados da empresa.
 
@@ -313,23 +312,23 @@ Substituição progressiva do `PageController` monolítico por controllers coeso
 
 | Data | Item | Responsável | Resultado |
 |---|---|---|---|
-| 19/10/2026 | Fase 0 — `.gitignore` criado em `Desenvolvimento/Site/.gitignore` + `git rm -r --cached target/ .idea/ .vscode/` | Argon (Supervisor) | Concluído; pastas removidas do índice git |
-| 19/10/2026 | Fase 0 — Perfis `dev` (H2 em memória) e `prod` (MySQL/MariaDB) em `application.properties` + dependência H2 no `pom.xml` | Argon (Supervisor) | Concluído e validado com `./mvnw -q test` (exit 0, 17 tabelas criadas no H2) |
-| 19/10/2026 | Fase 0 — Remoção de `Desenvolvimento/06 - Desenvolvimento/microsec` e padronização de nome para `securedesk` (`pom.xml` e `SecureDeskApplicationTests`) | Argon (Supervisor) | Concluído |
-| 19/10/2026 | Seção 4 — Definição dos prompts de papel (roles) de `Flash 1`, `Flash 2` e `GPT-OSS 120B` via `maestri role write` | Argon (Supervisor) | Concluído |
-| 19/10/2026 | Fase 1 (Item 1.1) — Rascunho completo do Documento de Requisitos (`docs/REQUISITOS.md`) com RF01–RF19, RN01–RN06, RNF01–RNF06, Casos de Uso e Matriz OEM/OED | Argon (Supervisor) | Concluído |
-| 19/10/2026 | Fase 1 (Item 1.2) — Geração do DER em Mermaid (`docs/DER.md`) cobrindo as 17 tabelas + Dicionário de Dados + 8 Inconsistências Código × Monografia | Flash 1 | Concluído |
-| 19/10/2026 | Fase 1 (Item 1.4) — Especificação do Algoritmo de Score Cumulativo C2M2 × NIST CSF 2.0 (`docs/ESPECIFICACAO_SCORE_C2M2.md`) + Fórmulas de Planilha OED 1 + 8 Casos de Teste | GPT-OSS 120B + Argon | Concluído |
-| 19/10/2026 | Fase 2 — Protótipo Navegável completo: `PageController` (8 rotas GET + POST `/login`), fragmentos Thymeleaf (`fragments/layout.html`), dados dinâmicos no `Model` e `PageControllerTest` | Flash 2 | Concluído e validado com `./mvnw -q test` (10/10 testes passando) |
-| 20/10/2026 | Fase 1 (Item 1.7 / OEM 6a) — Mapeamento de Conformidade LGPD (`docs/MAPEAMENTO_LGPD.md`) com RoPA das 17 tabelas, princípios Art. 6º e fluxo de consentimento/anonimização | Argon (Supervisor) | Concluído |
-| 20/10/2026 | Fase 1 (Item 1.5 / OED 2) — Templates Base Editáveis de Políticas: PSI, Controle de Acesso e Backup 3-2-1 (`docs/TEMPLATES_POLITICAS.md`) | GPT-OSS 120B | Concluído |
-| 20/10/2026 | Fase 1 (Item 1.6 / OEM 7a) — Plano de Testes de Software (`docs/PLANO_TESTES.md` — Unitários, Integração/Segurança e UAT com métricas SUS) | Flash 2 | Concluído |
-| 20/10/2026 | Fase 1 (Item 1.3 / OED 3) — Instrumento Completo de Diagnóstico (`docs/QUESTIONARIO_DIAGNOSTICO.md` — 30 questões, 120 opções MIL 0..3, mapeamento NIST CSF 2.0 + ISO 27002:2022 + metadados de Gap) | Flash 1 | Concluído |
-| 25/10/2026 | Repositório — Reorganização estrutural unificada (`Monografia/` e `Desenvolvimento/Site/`), limpeza de índice e sincronização completa com o GitHub (`origin/main`) | Argon | Concluído e sincronizado |
+| 19/10/2026 | Fase 0 - `.gitignore` criado em `Desenvolvimento/Site/.gitignore` + `git rm -r --cached target/ .idea/ .vscode/` | Argon (Supervisor) | Concluído; pastas removidas do índice git |
+| 19/10/2026 | Fase 0 - Perfis `dev` (H2 em memória) e `prod` (MySQL/MariaDB) em `application.properties` + dependência H2 no `pom.xml` | Argon (Supervisor) | Concluído e validado com `./mvnw -q test` (exit 0, 17 tabelas criadas no H2) |
+| 19/10/2026 | Fase 0 - Remoção de `Desenvolvimento/06 - Desenvolvimento/microsec` e padronização de nome para `securedesk` (`pom.xml` e `SecureDeskApplicationTests`) | Argon (Supervisor) | Concluído |
+| 19/10/2026 | Seção 4 - Definição dos prompts de papel (roles) de `Flash 1`, `Flash 2` e `GPT-OSS 120B` via `maestri role write` | Argon (Supervisor) | Concluído |
+| 19/10/2026 | Fase 1 (Item 1.1) - Rascunho completo do Documento de Requisitos (`docs/REQUISITOS.md`) com RF01–RF19, RN01–RN06, RNF01–RNF06, Casos de Uso e Matriz OEM/OED | Argon (Supervisor) | Concluído |
+| 19/10/2026 | Fase 1 (Item 1.2) - Geração do DER em Mermaid (`docs/DER.md`) cobrindo as 17 tabelas + Dicionário de Dados + 8 Inconsistências Código × Monografia | Flash 1 | Concluído |
+| 19/10/2026 | Fase 1 (Item 1.4) - Especificação do Algoritmo de Score Cumulativo C2M2 × NIST CSF 2.0 (`docs/ESPECIFICACAO_SCORE_C2M2.md`) + Fórmulas de Planilha OED 1 + 8 Casos de Teste | GPT-OSS 120B + Argon | Concluído |
+| 19/10/2026 | Fase 2 - Protótipo Navegável completo: `PageController` (8 rotas GET + POST `/login`), fragmentos Thymeleaf (`fragments/layout.html`), dados dinâmicos no `Model` e `PageControllerTest` | Flash 2 | Concluído e validado com `./mvnw -q test` (10/10 testes passando) |
+| 20/10/2026 | Fase 1 (Item 1.7 / OEM 6a) - Mapeamento de Conformidade LGPD (`docs/MAPEAMENTO_LGPD.md`) com RoPA das 17 tabelas, princípios Art. 6º e fluxo de consentimento/anonimização | Argon (Supervisor) | Concluído |
+| 20/10/2026 | Fase 1 (Item 1.5 / OED 2) - Templates Base Editáveis de Políticas: PSI, Controle de Acesso e Backup 3-2-1 (`docs/TEMPLATES_POLITICAS.md`) | GPT-OSS 120B | Concluído |
+| 20/10/2026 | Fase 1 (Item 1.6 / OEM 7a) - Plano de Testes de Software (`docs/PLANO_TESTES.md` - Unitários, Integração/Segurança e UAT com métricas SUS) | Flash 2 | Concluído |
+| 20/10/2026 | Fase 1 (Item 1.3 / OED 3) - Instrumento Completo de Diagnóstico (`docs/QUESTIONARIO_DIAGNOSTICO.md` - 30 questões, 120 opções MIL 0..3, mapeamento NIST CSF 2.0 + ISO 27002:2022 + metadados de Gap) | Flash 1 | Concluído |
+| 25/10/2026 | Repositório - Reorganização estrutural unificada (`Monografia/` e `Desenvolvimento/Site/`), limpeza de índice e sincronização completa com o GitHub (`origin/main`) | Argon | Concluído e sincronizado |
 
-| 21/10/2026 | Fase 3 — Especificação da Clean Architecture Estrita (Opção A), definição detalhada dos 4 CRUDs, 9 Controllers especializados, estratégia de dependências e seed manual posterior | Alinhamento Geral | Concluído e documentado em `docs/PLANO_DESENVOLVIMENTO.md` |
-| 31/10/2026 | Persistência Real (MySQL / MariaDB) — Configuração unificada via `jdbc:mysql://` (`com.mysql.cj.jdbc.Driver` + `MySQLDialect`) no perfil `dev`/`prod` e isolamento da suíte de testes em H2 (`src/test/resources/application.properties`) | Argon (Supervisor) | Concluído e validado no MariaDB (Arch Linux) e H2 (Testes) |
-| 16/11/2026 | Fase 3 — Motor de diagnóstico NIST × C2M2 (catálogo das 30 questões, regra cumulativa, radar dinâmico, gaps → Kanban), autenticação local e Google, auto-cadastro, perfil da empresa, correções de CSS | Claude Code | Concluído; commit `e860de7` |
+| 21/10/2026 | Fase 3 - Especificação da Clean Architecture Estrita (Opção A), definição detalhada dos 4 CRUDs, 9 Controllers especializados, estratégia de dependências e seed manual posterior | Alinhamento Geral | Concluído e documentado em `docs/PLANO_DESENVOLVIMENTO.md` |
+| 31/10/2026 | Persistência Real (MySQL / MariaDB) - Configuração unificada via `jdbc:mysql://` (`com.mysql.cj.jdbc.Driver` + `MySQLDialect`) no perfil `dev`/`prod` e isolamento da suíte de testes em H2 (`src/test/resources/application.properties`) | Argon (Supervisor) | Concluído e validado no MariaDB (Arch Linux) e H2 (Testes) |
+| 16/11/2026 | Fase 3 - Motor de diagnóstico NIST × C2M2 (catálogo das 30 questões, regra cumulativa, radar dinâmico, gaps → Kanban), autenticação local e Google, auto-cadastro, perfil da empresa, correções de CSS | Claude Code | Concluído; commit `e860de7` |
 | 16/11/2026 | Termos de Uso e Política de Privacidade (`/termos`, `/privacidade`), 9 modelos `.docx`/`.xlsx` para download (`docs/templates-base/gerar_templates.py`) e modo escuro | Claude Code | Concluído; documentos legais em minuta, sem revisão jurídica |
-| 16/11/2026 | Segurança — perfis com regras por rota, CSRF ativo, isolamento por empresa, consentimento LGPD com versão/data/IP e tela de aceite no primeiro acesso; dashboard com contadores e atividade reais; remoção do pacote legado `entity` | Claude Code | Concluído; 122 testes passando |
-| 16/11/2026 | Documentação — `MAPEAMENTO_LGPD.md` v2 e `DER.md` (seção 0) alinhados ao código; este plano atualizado; plano de escrita e levantamento de fontes da monografia | Claude Code | Concluído; fontes conferidas só pelo resumo, a fichar |
+| 16/11/2026 | Segurança - perfis com regras por rota, CSRF ativo, isolamento por empresa, consentimento LGPD com versão/data/IP e tela de aceite no primeiro acesso; dashboard com contadores e atividade reais; remoção do pacote legado `entity` | Claude Code | Concluído; 122 testes passando |
+| 16/11/2026 | Documentação - `MAPEAMENTO_LGPD.md` v2 e `DER.md` (seção 0) alinhados ao código; este plano atualizado; plano de escrita e levantamento de fontes da monografia | Claude Code | Concluído; fontes conferidas só pelo resumo, a fichar |

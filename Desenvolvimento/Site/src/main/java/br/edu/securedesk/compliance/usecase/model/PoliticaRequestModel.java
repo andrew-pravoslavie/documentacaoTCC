@@ -49,7 +49,7 @@ public record PoliticaRequestModel(
             periodicidadeMesesRevisao = 6;
         }
         if (revisorNome == null || revisorNome.isBlank()) {
-            revisorNome = "Gabriel Andrew";
+            revisorNome = "SecureDesk User";
         }
         if (empresaId == null) {
             empresaId = 1L;
@@ -57,6 +57,10 @@ public record PoliticaRequestModel(
     }
 
     public static PoliticaRequestModel padrao(Long empresaId) {
+        return padrao(empresaId, "SecureDesk User");
+    }
+
+    public static PoliticaRequestModel padrao(Long empresaId, String revisorPadrao) {
         return new PoliticaRequestModel(
                 "",
                 "PSI",
@@ -65,13 +69,17 @@ public record PoliticaRequestModel(
                 "1. OBJETIVO\nEstabelecer diretrizes de segurança da informação para o pequeno parque tecnológico da PME...",
                 StatusPolitica.EM_ELABORACAO,
                 6,
-                "Gabriel Andrew",
+                revisorPadrao,
                 "Adoção inicial de política",
                 empresaId
         );
     }
 
     public static PoliticaRequestModel fromResponse(PoliticaResponseModel resp) {
+        return fromResponse(resp, "SecureDesk User");
+    }
+
+    public static PoliticaRequestModel fromResponse(PoliticaResponseModel resp, String revisorPadrao) {
         return new PoliticaRequestModel(
                 resp.titulo(),
                 resp.codigoTemplateOrigem(),
@@ -80,7 +88,7 @@ public record PoliticaRequestModel(
                 resp.conteudoCustomizado(),
                 resp.status(),
                 resp.periodicidadeMesesRevisao(),
-                "Gabriel Andrew",
+                revisorPadrao,
                 "",
                 resp.empresaId()
         );

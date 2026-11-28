@@ -16,29 +16,22 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
  * Controller da camada de Interface Adapters para a tela de login e o auto-cadastro.
- * O POST /login (e-mail/senha), o fluxo /oauth2/authorization/google e o /logout são
- * processados pelos filtros do Spring Security, não por este controller.
+ * O POST /login (e-mail/senha) e o /logout são processados pelos filtros do Spring Security,
+ * não por este controller.
  */
 @Controller
 public class AuthController {
 
-    /** Valor placeholder de client-id usado quando GOOGLE_CLIENT_ID não foi definido no ambiente. */
-    private static final String CLIENT_ID_PLACEHOLDER = "google-client-id-dev";
-
     private final RegistroInputBoundary registroInputBoundary;
-    private final boolean googleConfigurado;
     private final boolean permitirEmpresaDemo;
     private final String versaoTermos;
 
     public AuthController(RegistroInputBoundary registroInputBoundary,
-                          @Value("${spring.security.oauth2.client.registration.google.client-id:}") String googleClientId,
                           @Value("${securedesk.registro.permitir-empresa-demo:true}") boolean permitirEmpresaDemo,
                           @Value("${securedesk.legal.versao:0.1}") String versaoTermos) {
         this.registroInputBoundary = registroInputBoundary;
         this.permitirEmpresaDemo = permitirEmpresaDemo;
         this.versaoTermos = versaoTermos;
-        this.googleConfigurado = googleClientId != null && !googleClientId.isBlank()
-                && !CLIENT_ID_PLACEHOLDER.equals(googleClientId);
     }
 
     @GetMapping("/login")
@@ -49,9 +42,6 @@ public class AuthController {
         }
         model.addAttribute("perfisUsuario", PerfilUsuario.values());
         model.addAttribute("permitirEmpresaDemo", permitirEmpresaDemo);
-        // Sem credenciais reais do Google Cloud o botão leva a um aviso amigável em vez de um erro do Google.
-        model.addAttribute("googleLoginUrl",
-                googleConfigurado ? "/oauth2/authorization/google" : "/login?google=indisponivel");
         return "core/login";
     }
 

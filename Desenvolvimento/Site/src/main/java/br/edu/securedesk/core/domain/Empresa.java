@@ -33,7 +33,7 @@ public class Empresa {
             return new Empresa(id, "Minha Empresa", null, null, null, null, null);
         }
         return new Empresa(id, NOME_PADRAO, "12.345.678/0001-90", "Tecnologia", "Pequena Empresa", 12,
-                "Rua das Inovações, 123 — São Paulo, SP");
+                "Rua das Inovações, 123 - São Paulo, SP");
     }
 
     public final void atualizarPerfil(String nome, String cnpj, String setor, String porte,

@@ -69,9 +69,14 @@ class PageControllerTest {
         mockMvc.perform(get("/dashboard"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("core/dashboard"))
-                .andExpect(model().attributeExists("empresaNome", "scoreGlobalFormatado", "totalAtivos", "milMedio"))
+                .andExpect(model().attributeExists("empresaNome", "scoreGlobalFormatado", "totalAtivos", "milMedio", "saudacao"))
                 .andExpect(content().string(containsString("InnovaTech Soluções")))
                 .andExpect(content().string(containsString("</html>")));
+
+        org.junit.jupiter.api.Assertions.assertEquals("Bom dia", PageController.saudacaoPorHora(8));
+        org.junit.jupiter.api.Assertions.assertEquals("Boa tarde", PageController.saudacaoPorHora(15));
+        org.junit.jupiter.api.Assertions.assertEquals("Boa noite", PageController.saudacaoPorHora(21));
+        org.junit.jupiter.api.Assertions.assertEquals("Boa noite", PageController.saudacaoPorHora(2));
     }
 
     @Test

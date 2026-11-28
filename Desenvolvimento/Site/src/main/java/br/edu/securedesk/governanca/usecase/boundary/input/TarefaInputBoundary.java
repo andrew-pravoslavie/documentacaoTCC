@@ -16,13 +16,13 @@ public interface TarefaInputBoundary {
 
     List<TarefaResponseModel> listarPorEmpresa(Long empresaId);
 
-    TarefaResponseModel buscarPorId(Long id);
+    TarefaResponseModel buscarPorId(Long id, Long empresaId);
 
-    TarefaResponseModel atualizar(Long id, TarefaRequestModel request);
+    TarefaResponseModel atualizar(Long id, Long empresaId, TarefaRequestModel request);
 
-    TarefaResponseModel alterarStatus(Long id, StatusTarefa novoStatus);
+    TarefaResponseModel alterarStatus(Long id, Long empresaId, StatusTarefa novoStatus);
 
-    TarefaResponseModel anexarEvidencia(Long tarefaId, EvidenciaRequestModel evidenciaRequest);
+    TarefaResponseModel anexarEvidencia(Long tarefaId, Long empresaId, EvidenciaRequestModel evidenciaRequest);
 
-    void excluir(Long id);
+    void excluir(Long id, Long empresaId);
 }

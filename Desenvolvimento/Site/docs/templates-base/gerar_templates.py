@@ -3,7 +3,7 @@
 
 O conteúdo dos modelos fica neste arquivo (e, no caso do checklist, em docs/QUESTIONARIO_DIAGNOSTICO.md).
 O script monta um HTML por modelo e usa o LibreOffice em modo headless para convertê-lo, gravando o
-resultado em src/main/resources/static/downloads/templates/ — a pasta servida pelo Spring Boot.
+resultado em src/main/resources/static/downloads/templates/ - a pasta servida pelo Spring Boot.
 
 Uso (a partir de Desenvolvimento/Site):
     python3 docs/templates-base/gerar_templates.py
@@ -27,7 +27,7 @@ QUESTIONARIO = RAIZ / "docs/QUESTIONARIO_DIAGNOSTICO.md"
 
 COMO_USAR = (
     "Este é um modelo base do SecureDesk para PMEs com até 100 ativos de TI. Substitua todos os campos "
-    "entre chaves duplas — por exemplo {{NOME_EMPRESA}} — pelos dados da sua empresa, ajuste prazos e "
+    "entre chaves duplas, por exemplo {{NOME_EMPRESA}}, pelos dados da sua empresa, ajuste prazos e "
     "regras à sua realidade, remova este quadro e submeta o documento à aprovação da direção. "
     "Um modelo não adaptado não comprova conformidade com nenhuma norma ou lei."
 )
@@ -68,11 +68,11 @@ DOCUMENTOS = [
                 "- E-mail, internet e sistemas da empresa destinam-se às atividades profissionais.",
             ]),
             ("Papéis e responsabilidades", [
-                "- **{{RESPONSAVEL_SI}}** — responde pela gestão da segurança da informação, pela revisão das "
+                "- **{{RESPONSAVEL_SI}}**: responde pela gestão da segurança da informação, pela revisão das "
                 "políticas e pelo tratamento de incidentes.",
-                "- **Direção** — aprova esta política e provê os recursos necessários.",
-                "- **Gestor de TI** — mantém os recursos de segurança (firewall, antivírus, backups, atualizações).",
-                "- **Colaboradores** — seguem as diretrizes, relatam incidentes e participam dos treinamentos.",
+                "- **Direção**: aprova esta política e provê os recursos necessários.",
+                "- **Gestor de TI**: mantém os recursos de segurança (firewall, antivírus, backups, atualizações).",
+                "- **Colaboradores**: seguem as diretrizes, relatam incidentes e participam dos treinamentos.",
             ]),
             ("Gestão de incidentes", [
                 "1. Reportar imediatamente a {{RESPONSAVEL_SI}} qualquer evento que possa comprometer a segurança.",
@@ -183,8 +183,8 @@ DOCUMENTOS = [
                 "- **RPO (perda máxima de dados):** {{RPO_HORAS}} hora(s) para bases transacionais (sugestão: 1).",
             ]),
             ("Responsabilidades", [
-                "- **{{RESPONSAVEL_SI}}** — define a política, supervisiona as execuções e valida os testes.",
-                "- **Equipe de TI ou prestador** — executa os backups conforme o cronograma e mantém a cópia externa.",
+                "- **{{RESPONSAVEL_SI}}**: define a política, supervisiona as execuções e valida os testes.",
+                "- **Equipe de TI ou prestador**: executa os backups conforme o cronograma e mantém a cópia externa.",
             ]),
             ("Ciclo de revisão", CICLO_REVISAO + [
                 "- A revisão considera novos sistemas, requisitos regulatórios e mudanças de tecnologia.",
@@ -207,7 +207,7 @@ DOCUMENTOS = [
             ]),
             ("Papéis", [
                 "- **Controlador:** {{NOME_EMPRESA}}, CNPJ {{CNPJ}}.",
-                "- **Encarregado (DPO) ou ponto de contato:** {{NOME_ENCARREGADO}} — {{EMAIL_ENCARREGADO}}.",
+                "- **Encarregado (DPO) ou ponto de contato:** {{NOME_ENCARREGADO}} - {{EMAIL_ENCARREGADO}}.",
                 "- **Operadores:** fornecedores que tratam dados em nome da empresa (listar no Anexo I).",
             ]),
             ("Princípios", [
@@ -250,7 +250,7 @@ DOCUMENTOS = [
                 "Todos os colaboradores que lidam com dados pessoais recebem orientação na admissão e reciclagem anual.",
             ]),
             ("Ciclo de revisão", CICLO_REVISAO),
-            ("Anexo I — Operadores e compartilhamentos", [
+            ("Anexo I - Operadores e compartilhamentos", [
                 "Liste aqui cada fornecedor que trata dados pessoais em nome da empresa, os dados envolvidos e a finalidade.",
             ]),
         ],
@@ -271,7 +271,7 @@ DOCUMENTOS = [
                 "em que alguém clicou, perda ou roubo de equipamento, vazamento de dados, indisponibilidade de sistema crítico.",
             ]),
             ("Equipe de resposta e contatos", [
-                "- **Coordenador da resposta:** {{RESPONSAVEL_SI}} — {{TELEFONE_RESPONSAVEL}}.",
+                "- **Coordenador da resposta:** {{RESPONSAVEL_SI}} - {{TELEFONE_RESPONSAVEL}}.",
                 "- **Suporte de TI / prestador:** {{CONTATO_TI}}.",
                 "- **Direção:** {{CONTATO_DIRECAO}}.",
                 "- **Encarregado de dados (LGPD):** {{NOME_ENCARREGADO}}.",
@@ -282,34 +282,34 @@ DOCUMENTOS = [
                 "- **Média:** afeta um setor ou sistema importante, sem evidência de vazamento.",
                 "- **Baixa:** evento isolado, contido e sem impacto na operação.",
             ]),
-            ("Etapa 1 — Identificação e registro", [
+            ("Etapa 1 - Identificação e registro", [
                 "1. Quem perceber o problema avisa {{RESPONSAVEL_SI}} imediatamente pelo canal {{CANAL_REPORTE}}.",
                 "2. Registrar data, hora, quem identificou, equipamentos e sistemas afetados e o que foi observado.",
                 "3. Classificar a severidade.",
             ]),
-            ("Etapa 2 — Contenção", [
+            ("Etapa 2 - Contenção", [
                 "1. Isolar o equipamento da rede (desconectar cabo e Wi-Fi) **sem desligá-lo**, para preservar evidências.",
                 "2. Bloquear ou trocar as senhas das contas envolvidas e encerrar as sessões ativas.",
                 "3. Suspender acessos de terceiros relacionados ao incidente.",
             ]),
-            ("Etapa 3 — Erradicação", [
+            ("Etapa 3 - Erradicação", [
                 "1. Identificar a causa (arquivo malicioso, senha vazada, falha não corrigida).",
                 "2. Remover a ameaça; em caso de dúvida, reinstalar o equipamento a partir de imagem confiável.",
                 "3. Aplicar as correções e atualizações pendentes.",
             ]),
-            ("Etapa 4 — Recuperação", [
+            ("Etapa 4 - Recuperação", [
                 "1. Restaurar dados e sistemas a partir de backups verificados (ver Política de Backup).",
                 "2. Monitorar o ambiente de perto nos dias seguintes.",
                 "3. Liberar o retorno à operação normal somente após validação de {{RESPONSAVEL_SI}}.",
             ]),
-            ("Etapa 5 — Comunicação", [
+            ("Etapa 5 - Comunicação", [
                 "- A direção é informada de todo incidente de severidade média ou alta.",
                 "- Havendo dados pessoais envolvidos e risco ou dano relevante aos titulares, comunicar a ANPD e os "
                 "titulares no prazo regulamentar (art. 48 da LGPD), com apoio de {{NOME_ENCARREGADO}}.",
                 "- Avaliar o registro de boletim de ocorrência e o aviso a clientes, parceiros e seguradora.",
                 "- Somente a direção ou quem ela designar fala em nome da empresa.",
             ]),
-            ("Etapa 6 — Lições aprendidas", [
+            ("Etapa 6 - Lições aprendidas", [
                 "1. Em até 10 dias úteis, reunir os envolvidos e registrar o que ocorreu, o que funcionou e o que precisa mudar.",
                 "2. Transformar as melhorias em tarefas com responsável e prazo.",
                 "3. Arquivar o relatório do incidente como evidência.",
@@ -373,7 +373,7 @@ DOCUMENTOS = [
 # Uma planilha é (título, [linhas de instrução], cabeçalho, linhas). Células iniciadas por "=" viram fórmulas.
 
 INVENTARIO = (
-    "Inventário de Ativos de TI — {{NOME_EMPRESA}}",
+    "Inventário de Ativos de TI - {{NOME_EMPRESA}}",
     [
         "Como usar: registre um ativo (ou grupo de ativos idênticos) por linha. O SecureDesk admite até 100 ativos por empresa.",
         "Tipo: Endpoints · Servidores Locais · Ativos de Rede · Mobile e Nuvem · Outro. "
@@ -384,7 +384,7 @@ INVENTARIO = (
      "Criticidade", "Sistema / versão", "Guarda dados pessoais? (S/N)", "Coberto por backup? (S/N)",
      "Fim de suporte / garantia", "Observações"],
     [
-        ["A-001", "Notebooks administrativos", "Endpoints", "Notebook 14\" i5 16 GB", "8", "Escritório — administrativo",
+        ["A-001", "Notebooks administrativos", "Endpoints", "Notebook 14\" i5 16 GB", "8", "Escritório - administrativo",
          "Coordenação administrativa", "Média", "Windows 11 Pro", "S", "S", "", "Exemplo"],
         ["A-002", "Servidor de arquivos", "Servidores Locais", "NAS 4 baias", "1", "Sala de TI", "Gestor de TI",
          "Alta", "Firmware do fabricante", "S", "S", "", "Exemplo"],
@@ -396,7 +396,7 @@ INVENTARIO = (
 )
 
 RISCOS = (
-    "Análise de Riscos — {{NOME_EMPRESA}}",
+    "Análise de Riscos - {{NOME_EMPRESA}}",
     [
         "Como usar: descreva um risco por linha. Probabilidade e Impacto: 1 = Baixo, 2 = Médio, 3 = Alto. "
         "O Nível de risco (Probabilidade × Impacto) é calculado automaticamente.",
@@ -429,7 +429,7 @@ def checklist():
     linhas = []
     for bloco in re.split(r"\n#### ", fonte)[1:]:
         bloco = bloco.split("\n### ")[0].split("\n## ")[0]
-        codigo, titulo = re.match(r"`([A-Z]{2}-\d\d)` — (.+)", bloco).groups()
+        codigo, titulo = re.match(r"`([A-Z]{2}-\d\d)` - (.+)", bloco).groups()
         enunciado = re.search(r"\*\*Enunciado:\*\*\s*(.+)", bloco).group(1).strip()
         referencia = re.search(r"\*\*Referência Normativa:\*\*\s*(.+)", bloco).group(1).replace("`", "").strip()
         opcoes = [re.search(r"\*\*`MIL_%d`[^*]*\*\*\s*(.+)" % k, bloco).group(1).strip() for k in range(4)]
@@ -442,17 +442,17 @@ def checklist():
     if len(linhas) != 30:
         sys.exit(f"Esperadas 30 questões no questionário, encontradas {len(linhas)}.")
     return (
-        "Checklist de Autoavaliação NIST CSF 2.0 × C2M2 — {{NOME_EMPRESA}}",
+        "Checklist de Autoavaliação NIST CSF 2.0 × C2M2 - {{NOME_EMPRESA}}",
         [
             "Como usar: para cada prática, leia as quatro descrições e informe na coluna \"Nível atual\" o número (0 a 3) "
             "que melhor representa a empresa hoje. O patamar alvo recomendado para PMEs é o MIL 2.",
-            "Regra cumulativa do C2M2: o nível de uma função é o MENOR nível entre as suas 5 práticas — uma única prática em "
+            "Regra cumulativa do C2M2: o nível de uma função é o MENOR nível entre as suas 5 práticas - uma única prática em "
             "MIL 0 mantém a função inteira em MIL 0.",
             "Índice de prioridade = Impacto × (2 − Nível atual) ÷ Custo. Quanto maior, mais urgente; zero ou negativo indica "
             "prática no alvo ou acima dele; nível em branco conta como 0. O diagnóstico online do SecureDesk faz esse cálculo e gera o radar automaticamente.",
         ],
-        ["Código", "Função", "Prática", "Pergunta", "MIL 0 — Inexistente", "MIL 1 — Inicial", "MIL 2 — Padronizado (alvo)",
-         "MIL 3 — Otimizado", "Nível atual (0-3)", "Impacto (1-3)", "Custo (1-3)", "Índice de prioridade",
+        ["Código", "Função", "Prática", "Pergunta", "MIL 0 - Inexistente", "MIL 1 - Inicial", "MIL 2 - Padronizado (alvo)",
+         "MIL 3 - Otimizado", "Nível atual (0-3)", "Impacto (1-3)", "Custo (1-3)", "Índice de prioridade",
          "Recomendação se abaixo do MIL 2", "Evidência / observação", "Referência normativa"],
         linhas,
     )
@@ -529,7 +529,7 @@ def html_documento(doc):
 <tr><td>1.0</td><td>{inline('{{DATA_VIGENCIA}}')}</td><td>{inline('{{RESPONSAVEL_SI}}')}</td><td>Versão inicial, adaptada do modelo base SecureDesk.</td></tr>
 <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
 </table>
-<p class="mapa">Modelo base SecureDesk — elaborado a partir do NIST CSF 2.0, da ABNT NBR ISO/IEC 27001 e 27002 e da LGPD.
+<p class="mapa">Modelo base SecureDesk - elaborado a partir do NIST CSF 2.0, da ABNT NBR ISO/IEC 27001 e 27002 e da LGPD.
 Documento orientativo: revise-o com um profissional habilitado antes da adoção.</p>
 </body></html>"""
 

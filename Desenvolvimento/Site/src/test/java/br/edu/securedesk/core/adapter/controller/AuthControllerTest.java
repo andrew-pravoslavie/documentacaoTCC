@@ -19,7 +19,6 @@ import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.formLogin;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.oidcLogin;
 import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.authenticated;
 import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.unauthenticated;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -29,7 +28,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * Testes de integração da autenticação real (Spring Security) com a exigência de sessão LIGADA,
  * como em dev/prod: proteção das rotas, login local, auto-cadastro de múltiplos perfis,
- * bloqueio de usuário inativo, sessão no layout, logout e login com Google (OIDC simulado).
+ * bloqueio de usuário inativo, sessão no layout e logout.
  */
 @SpringBootTest(properties = "securedesk.security.exigir-autenticacao=true")
 @AutoConfigureMockMvc
@@ -91,7 +90,7 @@ class AuthControllerTest {
     }
 
     @Test
-    @DisplayName("GET /login exibe formulários de login e registro conectados e o botão do Google no fluxo OAuth2")
+    @DisplayName("GET /login exibe formulários de login e registro conectados")
     void deveExibirTelaDeLoginConectada() throws Exception {
         mockMvc.perform(get("/login"))
                 .andExpect(status().isOk())
@@ -101,8 +100,7 @@ class AuthControllerTest {
                 .andExpect(content().string(containsString("action=\"/registro\"")))
                 .andExpect(content().string(containsString("name=\"confirmarSenha\"")))
                 .andExpect(content().string(containsString("name=\"consentimentoLgpd\"")))
-                .andExpect(content().string(containsString("value=\"VISUALIZADOR\"")))
-                .andExpect(content().string(containsString("href=\"/oauth2/authorization/google\"")));
+                .andExpect(content().string(containsString("value=\"VISUALIZADOR\"")));
 
         mockMvc.perform(get("/login").param("error", "true"))
                 .andExpect(content().string(containsString("E-mail ou senha inválidos")));
@@ -112,15 +110,6 @@ class AuthControllerTest {
                 .andExpect(content().string(containsString("Você saiu da plataforma")));
         mockMvc.perform(get("/login").param("registrado", "true"))
                 .andExpect(content().string(containsString("Conta criada com sucesso")));
-    }
-
-    @Test
-    @DisplayName("GET /oauth2/authorization/google inicia o fluxo OAuth2 redirecionando para o Google")
-    void deveIniciarFluxoGoogle() throws Exception {
-        mockMvc.perform(get("/oauth2/authorization/google"))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(header().string("Location", containsString("accounts.google.com")))
-                .andExpect(header().string("Location", containsString("scope=openid")));
     }
 
     @Test
@@ -243,12 +232,12 @@ class AuthControllerTest {
                 .andExpect(content().string(containsString("Marina Costa")))
                 .andExpect(content().string(containsString("action=\"/logout\"")))
                 .andExpect(content().string(containsString("Trocar de usuário")))
-                .andExpect(content().string(not(containsString("Gabriel Andrew"))));
+                .andExpect(content().string(not(containsString("SecureDesk User"))));
 
         // Outra sessão, outro usuário: cada um vê os próprios dados.
         MockHttpSession sessaoAdmin = login(DataInitializer.EMAIL_ADMIN, DataInitializer.SENHA_DEMO);
         mockMvc.perform(get("/configuracoes").session(sessaoAdmin))
-                .andExpect(model().attribute("usuarioNome", "Gabriel Andrew"))
+                .andExpect(model().attribute("usuarioNome", "SecureDesk User"))
                 .andExpect(model().attribute("usuarioPerfil", "Administrador"));
 
         mockMvc.perform(post("/logout").session(sessao))
@@ -256,16 +245,5 @@ class AuthControllerTest {
                 .andExpect(redirectedUrl("/login?logout=true"));
         assertTrue(sessao.isInvalid());
         mockMvc.perform(get("/dashboard").session(sessaoAdmin)).andExpect(status().isOk());
-    }
-
-    @Test
-    @DisplayName("Sessão autenticada pelo Google (OIDC simulado) acessa as telas e o layout mostra o usuário vinculado ao e-mail")
-    void deveAceitarSessaoGoogleOidc() throws Exception {
-        mockMvc.perform(get("/dashboard")
-                        .with(oidcLogin().idToken(token -> token.claim("email", DataInitializer.EMAIL_EDITOR))))
-                .andExpect(status().isOk())
-                .andExpect(model().attribute("usuarioAutenticado", true))
-                .andExpect(model().attribute("usuarioNome", "Editor Demo"))
-                .andExpect(model().attribute("usuarioPerfil", "Editor"));
     }
 }

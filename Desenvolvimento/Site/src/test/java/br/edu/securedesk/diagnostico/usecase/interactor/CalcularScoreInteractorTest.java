@@ -48,7 +48,7 @@ class CalcularScoreInteractorTest {
     }
 
     @Test
-    @DisplayName("UT-SCORE-01: empresa iniciada — tudo em MIL 0 resulta em MIL 0 e 0% em todas as funções")
+    @DisplayName("UT-SCORE-01: empresa iniciada, tudo em MIL 0 resulta em MIL 0 e 0% em todas as funções")
     void utScore01_empresaIniciadaMil0() {
         DiagnosticoResult resultado = interactor.calcular(todasAsFuncoesEm(0));
 
@@ -62,7 +62,7 @@ class CalcularScoreInteractorTest {
     }
 
     @Test
-    @DisplayName("UT-SCORE-02: MIL 1 completo — tudo em MIL 1 resulta em MIL 1 e 33,33%")
+    @DisplayName("UT-SCORE-02: MIL 1 completo, tudo em MIL 1 resulta em MIL 1 e 33,33%")
     void utScore02_nivelMil1Completo() {
         DiagnosticoResult resultado = interactor.calcular(todasAsFuncoesEm(1));
 
@@ -75,7 +75,7 @@ class CalcularScoreInteractorTest {
     }
 
     @Test
-    @DisplayName("UT-SCORE-03: buraco cumulativo — [3,3,3,3,0] em PR trava a função em MIL 0 com 80% de progresso")
+    @DisplayName("UT-SCORE-03: buraco cumulativo, [3,3,3,3,0] em PR trava a função em MIL 0 com 80% de progresso")
     void utScore03_buracoCumulativoTravaEmMil0() {
         DiagnosticoResult resultado = interactor.calcular(funcao(FuncaoNist.PR, 3, 3, 3, 3, 0));
 
@@ -87,7 +87,7 @@ class CalcularScoreInteractorTest {
     }
 
     @Test
-    @DisplayName("UT-SCORE-04: buraco no MIL 2 — [2,2,2,2,1] em ID fecha apenas o MIL 1 com 60%")
+    @DisplayName("UT-SCORE-04: buraco no MIL 2, [2,2,2,2,1] em ID fecha apenas o MIL 1 com 60%")
     void utScore04_buracoNoMil2() {
         DiagnosticoResult resultado = interactor.calcular(funcao(FuncaoNist.ID, 2, 2, 2, 2, 1));
 
@@ -97,7 +97,7 @@ class CalcularScoreInteractorTest {
     }
 
     @Test
-    @DisplayName("UT-SCORE-05: patamar alvo — tudo em MIL 2 resulta em MIL 2, 66,67% e nenhum Gap")
+    @DisplayName("UT-SCORE-05: patamar alvo, tudo em MIL 2 resulta em MIL 2, 66,67% e nenhum Gap")
     void utScore05_patamarAlvoMil2() {
         DiagnosticoResult resultado = interactor.calcular(todasAsFuncoesEm(2));
 
@@ -111,7 +111,7 @@ class CalcularScoreInteractorTest {
     }
 
     @Test
-    @DisplayName("UT-SCORE-06: excelência — tudo em MIL 3 resulta em MIL 3 e 100%")
+    @DisplayName("UT-SCORE-06: excelência, tudo em MIL 3 resulta em MIL 3 e 100%")
     void utScore06_excelenciaMil3() {
         DiagnosticoResult resultado = interactor.calcular(todasAsFuncoesEm(3));
 
@@ -125,7 +125,7 @@ class CalcularScoreInteractorTest {
     }
 
     @Test
-    @DisplayName("UT-SCORE-07: desbalanceamento realista de PME — GV=1, ID=2, PR=1, DE=0, RS=0, RC=1")
+    @DisplayName("UT-SCORE-07: desbalanceamento realista de PME (GV=1, ID=2, PR=1, DE=0, RS=0, RC=1)")
     void utScore07_desbalanceamentoRealistaDePme() {
         Map<FuncaoNist, Integer> niveis = Map.of(
                 FuncaoNist.GV, 1, FuncaoNist.ID, 2, FuncaoNist.PR, 1,
@@ -145,7 +145,7 @@ class CalcularScoreInteractorTest {
     }
 
     @Test
-    @DisplayName("UT-SCORE-08: priorização de Gaps — Quick Win (ALTO × BAIXO) é CRITICA; BAIXO × ALTO é BAIXA")
+    @DisplayName("UT-SCORE-08: priorização de Gaps, Quick Win (ALTO × BAIXO) é CRITICA; BAIXO × ALTO é BAIXA")
     void utScore08_geracaoEPriorizacaoDeGaps() {
         QuestaoDiagnostico questaoA = QuestaoDiagnostico.simples("PR-01", FuncaoNist.PR, NivelImpacto.ALTO, CustoMitigacao.BAIXO);
         QuestaoDiagnostico questaoB = QuestaoDiagnostico.simples("PR-02", FuncaoNist.PR, NivelImpacto.BAIXO, CustoMitigacao.ALTO);

@@ -52,7 +52,11 @@ public record TarefaRequestModel(
     }
 
     public static TarefaRequestModel padrao(Long empresaId) {
-        return new TarefaRequestModel("", "", "PR", "Gabriel Andrew",
+        return padrao(empresaId, "SecureDesk User");
+    }
+
+    public static TarefaRequestModel padrao(Long empresaId, String responsavelPadrao) {
+        return new TarefaRequestModel("", "", "PR", responsavelPadrao,
                 StatusTarefa.BACKLOG, Prioridade.ALTA, LocalDate.now().plusDays(15), null, empresaId);
     }
 

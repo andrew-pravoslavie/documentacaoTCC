@@ -27,7 +27,7 @@ public record EvidenciaRequestModel(
             tamanhoBytes = 102400L;
         }
         if (autorUpload == null || autorUpload.isBlank()) {
-            autorUpload = "Gabriel Andrew";
+            autorUpload = "SecureDesk User";
         }
     }
 

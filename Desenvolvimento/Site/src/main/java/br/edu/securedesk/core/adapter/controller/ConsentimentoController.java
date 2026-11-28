@@ -13,8 +13,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
  * Tela de consentimento (RN05): o usuário autenticado que ainda não aceitou a versão vigente dos Termos de Uso
- * e da Política de Privacidade — conta criada pelo administrador, pelo login com Google ou anterior a uma nova
- * versão dos documentos — é trazido para cá pelo {@code ConsentimentoInterceptor} antes de usar a plataforma.
+ * e da Política de Privacidade (conta criada pelo administrador ou anterior a uma nova
+ * versão dos documentos) é trazido para cá pelo {@code ConsentimentoInterceptor} antes de usar a plataforma.
  */
 @Controller
 public class ConsentimentoController {

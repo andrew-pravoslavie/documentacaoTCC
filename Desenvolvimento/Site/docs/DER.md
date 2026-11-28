@@ -1,8 +1,8 @@
-# Diagrama Entidade-Relacionamento (DER) e Dicionário de Dados — SecureDesk
+# Diagrama Entidade-Relacionamento (DER) e Dicionário de Dados - SecureDesk
 
 > [!NOTE]
-> **Projeto:** SecureDesk — Framework Simplificado de Cibersegurança e Maturidade (NIST CSF 2.0 × C2M2) para Pequenos Parques Tecnológicos (≤ 100 ativos)  
-> **Curso:** Tecnologia em Análise e Desenvolvimento de Sistemas — FATEC Zona Leste (2026–2027)  
+> **Projeto:** SecureDesk - Framework Simplificado de Cibersegurança e Maturidade (NIST CSF 2.0 × C2M2) para Pequenos Parques Tecnológicos (≤ 100 ativos)  
+> **Curso:** Tecnologia em Análise e Desenvolvimento de Sistemas - FATEC Zona Leste (2026–2027)  
 > **Artefato do TG1:** Item 1.2 do `PLANO_DESENVOLVIMENTO.md` / Entregável OEM 7a (Modelagem do BD Relacional)  
 > **Versão:** 1.0 (Baseada nas 30 classes JPA/Enums existentes em `br.edu.securedesk.entity.*`)  
 > **Status:** Especificação Relacional Consolidada & Relatório de Inconsistências
@@ -10,7 +10,7 @@
 ---
 
 > [!IMPORTANT]
-> **Atualização de 16/11/2026 — modelo conceitual × modelo implementado.** As seções 1 a 5 descrevem o **modelo conceitual do TG1** (17 tabelas, pacote `br.edu.securedesk.entity`). Na implementação em Clean Architecture cada módulo passou a ter suas próprias classes de persistência (`*DataMapper`), com um modelo físico mais enxuto, e o pacote `entity` — que não era usado por nenhum caso de uso e só criava tabelas vazias — **foi removido do código**. O modelo que o sistema realmente cria e usa está na **seção 0**; as seções seguintes ficam como registro do projeto conceitual e das decisões tomadas a partir dele.
+> **Atualização de 16/11/2026 - modelo conceitual × modelo implementado.** As seções 1 a 5 descrevem o **modelo conceitual do TG1** (17 tabelas, pacote `br.edu.securedesk.entity`). Na implementação em Clean Architecture cada módulo passou a ter suas próprias classes de persistência (`*DataMapper`), com um modelo físico mais enxuto, e o pacote `entity` - que não era usado por nenhum caso de uso e só criava tabelas vazias - **foi removido do código**. O modelo que o sistema realmente cria e usa está na **seção 0**; as seções seguintes ficam como registro do projeto conceitual e das decisões tomadas a partir dele.
 
 ---
 
@@ -492,7 +492,7 @@ Esta seção documenta em profundidade as divergências conceituais, estruturais
 - **Análise do Problema:** O código separou `MOVEL` e `NUVEM` em duas instâncias independentes e incluiu `OUTRO`. Se a banca confrontar o inventário gerado pelo sistema com o Capítulo 2 da monografia, haverá incongruência taxonômica.
 - **Opções de Ajuste:**
   - **Opção 1A (Alinhar o código à Monografia):** Refatorar o enum para 4 itens: `ENDPOINT`, `SERVIDOR_STORAGE`, `REDE_PERIMETRO`, `MOVEL_NUVEM`.
-  - **Opção 1B (Atualizar a Monografia — Recomendada tecnicamente):** Ajustar o texto do Capítulo 2 da Monografia para consagrar 5 categorias (ou 6 com "Outro"), argumentando que a administração técnica e os riscos de segurança de dispositivos portáteis (MDM, perda/furto físico) são substancialmente distintos de serviços em nuvem (configurações de locatário, MFA, OAuth, vazamento de chaves API).
+  - **Opção 1B (Atualizar a Monografia: Recomendada tecnicamente):** Ajustar o texto do Capítulo 2 da Monografia para consagrar 5 categorias (ou 6 com "Outro"), argumentando que a administração técnica e os riscos de segurança de dispositivos portáteis (MDM, perda/furto físico) são substancialmente distintos de serviços em nuvem (configurações de locatário, MFA, OAuth, vazamento de chaves API).
   - **Opção 1C (Taxonomia Hierárquica):** Manter as 4 macrocategorias conceituais na monografia e modelar `TipoAtivo` como subclasse ou acrescentar o campo `macroCategoria` no enum Java.
 
 ---
@@ -507,7 +507,7 @@ Esta seção documenta em profundidade as divergências conceituais, estruturais
 - **Opções de Ajuste:**
   - **Opção 2A (Cumulativo Estrito C2M2):** Mudar `milMedio` para `milAlcancado` (tipo `Integer` ou Enum `NivelMil`). O valor por função e global será sempre um número inteiro discreto (0, 1, 2 ou 3). Para exibir a progressão no radar sem degraus bruscos, utiliza-se exclusivamente a coluna `score_percentual` (0 a 100%).
   - **Opção 2B (Score Contínuo Híbrido com Defesa Metodológica):** Manter o valor numérico contínuo (ex.: `milCalculado = 1.75`), mas renomear o campo para `indiceMaturidade` ou `scoreMilContinuo`, justificando expressamente no Capítulo 4 da monografia que o SecureDesk adota uma variação matemática que premia a conformidade parcial em PMEs.
-  - **Opção 2C (Dois Indicadores Separados — Recomendada):** Manter na tabela tanto o `milFormal` (inteiro 0..3, regra cumulativa estrita C2M2) quanto o `scorePercentual` (0..100%, proporcionalidade de práticas).
+  - **Opção 2C (Dois Indicadores Separados: Recomendada):** Manter na tabela tanto o `milFormal` (inteiro 0..3, regra cumulativa estrita C2M2) quanto o `scorePercentual` (0..100%, proporcionalidade de práticas).
 
 ---
 
@@ -517,7 +517,7 @@ Esta seção documenta em profundidade as divergências conceituais, estruturais
   - `Empresa.qtdDispositivos` é um campo meramente informativo (`Integer`), sem restrição `@Max(100)`;
   - `tb_ativo_ti` permite inserção irrestrita de registros via FK `empresa_id`. Não há trigger de banco de dados, nem validação na entidade ou constraint SQL que impeça o cadastro de 500 ou 1.000 ativos.
 - **Opções de Ajuste:**
-  - **Opção 3A (Validação em Camada de Domínio/Service — Recomendada):** Criar a regra de negócio `RN01` no `AtivoTIService`, verificando `if (ativoTiRepository.countByEmpresaId(empresaId) >= 100) throw new LimiteParqueExcedidoException()`, acompanhada da anotação `@Max(value = 100, message = "O pequeno parque tecnológico é restrito a no máximo 100 ativos gerenciados")` no campo `qtdDispositivos` e no DTO de cadastro da empresa.
+  - **Opção 3A (Validação em Camada de Domínio/Service: Recomendada):** Criar a regra de negócio `RN01` no `AtivoTIService`, verificando `if (ativoTiRepository.countByEmpresaId(empresaId) >= 100) throw new LimiteParqueExcedidoException()`, acompanhada da anotação `@Max(value = 100, message = "O pequeno parque tecnológico é restrito a no máximo 100 ativos gerenciados")` no campo `qtdDispositivos` e no DTO de cadastro da empresa.
   - **Opção 3B (Constraint de Banco via Trigger):** Criar uma trigger SQL `before_insert_tb_ativo_ti` que faça o `SIGNAL SQLSTATE '45000'` caso `COUNT(*) >= 100`.
 
 ---
@@ -538,7 +538,7 @@ Esta seção documenta em profundidade as divergências conceituais, estruturais
 - **Na Proposta (OED 2 e OED 3):** O projeto promete que as perguntas e os templates estarão mapeados aos controles normativos da ABNT NBR ISO/IEC 27001 e ISO/IEC 27002.
 - **No Código Java:**
   - A tabela `tb_template_politica` possui a coluna `norma_referencia` (`VARCHAR(80)`);
-  - A tabela `tb_questao_diagnostico` **não possui nenhum campo** para armazenar o código do controle ISO de referência (ex.: "Controle 5.15 — Controle de Acesso", "Controle 8.13 — Backup de Informações").
+  - A tabela `tb_questao_diagnostico` **não possui nenhum campo** para armazenar o código do controle ISO de referência (ex.: "Controle 5.15: Controle de Acesso", "Controle 8.13 - Backup de Informações").
 - **Opções de Ajuste:**
   - Incluir a coluna `controle_iso_referencia VARCHAR(100)` em `tb_questao_diagnostico`. Isso enriquecerá o relatório de maturidade e facilitará o trabalho de auditoria e validação na monografia (Capítulo 4).
 
@@ -559,7 +559,7 @@ Esta seção documenta em profundidade as divergências conceituais, estruturais
 ---
 
 ### Inconsistência 8: Escopo dos Módulos 3 e 4 (Governança e Compliance)
-- **No Plano de Desenvolvimento (`PLANO_DESENVOLVIMENTO.md`, Decisão 3.1):** Os módulos de *Governança Operacional* (Kanban e Evidências — tabelas `tb_gap`, `tb_tarefa_remediacao`, `tb_evidencia`) e *Compliance* (Políticas e Notificações — tabelas `tb_template_politica`, `tb_politica_empresa`, `tb_historico_revisao_politica`, `tb_notificacao`) foram propostos originalmente para o TCC 2 e ainda constam como *"pendentes de alinhamento com o orientador e grupo"*.
+- **No Plano de Desenvolvimento (`PLANO_DESENVOLVIMENTO.md`, Decisão 3.1):** Os módulos de *Governança Operacional* (Kanban e Evidências, tabelas `tb_gap`, `tb_tarefa_remediacao`, `tb_evidencia`) e *Compliance* (Políticas e Notificações, tabelas `tb_template_politica`, `tb_politica_empresa`, `tb_historico_revisao_politica`, `tb_notificacao`) foram propostos originalmente para o TCC 2 e ainda constam como *"pendentes de alinhamento com o orientador e grupo"*.
 - **No DER:** O modelo relacional inclui todas as 17 tabelas. Isso é positivo e estratégico, pois fornece uma arquitetura escalável e completa desde o TG1, permitindo que os Módulos 1 e 2 funcionem como o núcleo prático da banca e os Módulos 3 e 4 fiquem formalmente especificados para a fase subsequente.
 
 ---

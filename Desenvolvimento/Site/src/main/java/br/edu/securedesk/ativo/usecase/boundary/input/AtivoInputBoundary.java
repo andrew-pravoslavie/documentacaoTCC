@@ -14,13 +14,13 @@ public interface AtivoInputBoundary {
 
     List<AtivoResponseModel> listarPorEmpresa(Long empresaId);
 
-    AtivoResponseModel buscarPorId(Long id);
+    AtivoResponseModel buscarPorId(Long id, Long empresaId);
 
-    AtivoResponseModel atualizar(Long id, AtivoRequestModel request);
+    AtivoResponseModel atualizar(Long id, Long empresaId, AtivoRequestModel request);
 
-    void inativar(Long id);
+    void inativar(Long id, Long empresaId);
 
-    void excluir(Long id);
+    void excluir(Long id, Long empresaId);
 
     int consultarTotalAtivosPorEmpresa(Long empresaId);
 }

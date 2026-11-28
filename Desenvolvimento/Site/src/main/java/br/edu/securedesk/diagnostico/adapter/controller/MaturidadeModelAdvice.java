@@ -1,19 +1,21 @@
 package br.edu.securedesk.diagnostico.adapter.controller;
 
+import br.edu.securedesk.controller.PageController;
 import br.edu.securedesk.core.infrastructure.security.EmpresaAtual;
 import br.edu.securedesk.diagnostico.adapter.controller.PainelMaturidadeViewModel.FuncaoView;
 import br.edu.securedesk.diagnostico.usecase.boundary.input.DiagnosticoInputBoundary;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
 /**
- * Popula globalmente os indicadores de maturidade (NIST CSF 2.0 × C2M2) em todas as páginas Thymeleaf:
- * scores reais do último diagnóstico concluído da empresa ou, enquanto não houver um, os valores demonstrativos.
+ * Popula os indicadores de maturidade (NIST CSF 2.0 × C2M2) nas páginas que exibem o painel
+ * (GET /dashboard e GET /acompanhamento): scores reais do último diagnóstico concluído da empresa
+ * ou, enquanto não houver um, os valores demonstrativos.
  */
-@ControllerAdvice
+@ControllerAdvice(assignableTypes = { PageController.class, DiagnosticoController.class })
 public class MaturidadeModelAdvice {
-
 
     private final DiagnosticoInputBoundary diagnosticoInputBoundary;
     private final EmpresaAtual empresaAtual;
@@ -24,7 +26,22 @@ public class MaturidadeModelAdvice {
     }
 
     @ModelAttribute
-    public void popularIndicadoresMaturidade(Model model) {
+    public void popularIndicadoresMaturidade(Model model, HttpServletRequest request) {
+        if (!"GET".equalsIgnoreCase(request.getMethod())) {
+            return;
+        }
+        String uri = request.getRequestURI();
+        if (uri == null) {
+            return;
+        }
+        String contextPath = request.getContextPath();
+        if (contextPath != null && !contextPath.isEmpty() && uri.startsWith(contextPath)) {
+            uri = uri.substring(contextPath.length());
+        }
+        if (!"/dashboard".equals(uri) && !"/acompanhamento".equals(uri)) {
+            return;
+        }
+
         PainelMaturidadeViewModel painel = diagnosticoInputBoundary.buscarUltimoConcluido(empresaAtual.id())
                 .map(PainelMaturidadeViewModel::de)
                 .orElseGet(PainelMaturidadeViewModel::demonstrativo);

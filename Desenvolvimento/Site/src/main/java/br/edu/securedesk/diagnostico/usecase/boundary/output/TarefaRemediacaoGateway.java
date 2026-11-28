@@ -2,15 +2,18 @@ package br.edu.securedesk.diagnostico.usecase.boundary.output;
 
 import br.edu.securedesk.diagnostico.domain.Gap;
 
+import java.util.List;
+
 /**
  * Output Boundary que converte Gaps do diagnóstico em tarefas do Kanban de Governança.
  */
 public interface TarefaRemediacaoGateway {
 
     /**
-     * Cria a tarefa de remediação do Gap, a menos que já exista uma tarefa em aberto para a mesma questão.
+     * Cria tarefas de remediação em lote para os Gaps informados, ignorando os que já possuem
+     * tarefa em aberto para a mesma questão.
      *
-     * @return true se uma nova tarefa foi criada
+     * @return quantidade de novas tarefas criadas
      */
-    boolean criarTarefaParaGap(Long empresaId, Gap gap);
+    int criarTarefasParaGaps(Long empresaId, List<Gap> gaps);
 }

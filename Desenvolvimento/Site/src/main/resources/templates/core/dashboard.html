@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SecureDesk — Dashboard</title>
+  <title>SecureDesk - Dashboard</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/css/styles.css}">
   <style>
@@ -133,7 +133,7 @@
 
       <!-- Welcome Banner -->
       <div class="welcome-banner animate-fade">
-        <h2>Bom dia, <span th:text="${usuarioNome != null ? usuarioNome : 'Gabriel'}">Gabriel</span> 👋</h2>
+        <h2><span th:text="${saudacao != null ? saudacao : 'Olá'}">Olá</span>, <span th:text="${usuarioNome != null ? usuarioNome : 'SecureDesk User'}">SecureDesk User</span> 👋</h2>
         <p><span th:text="${empresaNome != null ? empresaNome : 'A InnovaTech Soluções'}">A InnovaTech Soluções</span> está com <strong style="color:#fff"><span th:text="${totalGaps != null ? totalGaps : '5'}">5</span> gaps</strong> abaixo do MIL 2. Ativos monitorados: <strong style="color:#fff"><span th:text="${totalAtivos != null ? totalAtivos : '0'}">0</span>/<span th:text="${limiteAtivos != null ? limiteAtivos : '100'}">100</span></strong>. Veja o que priorizar hoje.</p>
         <div class="banner-actions">
           <a th:href="@{/governanca}" class="banner-btn white">

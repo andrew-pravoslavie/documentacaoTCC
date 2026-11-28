@@ -1,5 +1,6 @@
 package br.edu.securedesk.core.usecase.interactor;
 
+import br.edu.securedesk.core.domain.AcessoEmpresaNegadoException;
 import br.edu.securedesk.core.domain.Usuario;
 import br.edu.securedesk.core.usecase.boundary.input.UsuarioInputBoundary;
 import br.edu.securedesk.core.usecase.boundary.output.UsuarioGateway;
@@ -39,13 +40,13 @@ public class UsuarioInteractor implements UsuarioInputBoundary {
         if (usuarioGateway.existePorEmail(emailNormalizado)) {
             throw new IllegalArgumentException("Já existe um usuário cadastrado com o e-mail: " + emailNormalizado);
         }
-        if (request.senha() == null || request.senha().isBlank() || request.senha().length() < 6) {
-            throw new IllegalArgumentException("A senha deve ter pelo menos 6 caracteres.");
+        if (request.senha() == null || request.senha().isBlank() || request.senha().length() < 8) {
+            throw new IllegalArgumentException("A senha deve ter pelo menos 8 caracteres.");
         }
 
         String senhaHash = passwordEncoder.encode(request.senha());
         boolean ativo = request.ativo() == null || request.ativo();
-        boolean lgpdAceito = request.consentimentoLgpd() == null || request.consentimentoLgpd();
+        boolean lgpdAceito = Boolean.TRUE.equals(request.consentimentoLgpd());
 
         Usuario novo = new Usuario(
                 null,
@@ -75,10 +76,8 @@ public class UsuarioInteractor implements UsuarioInputBoundary {
 
     @Override
     @Transactional(readOnly = true)
-    public UsuarioResponseModel buscarPorId(Long id) {
-        Usuario u = usuarioGateway.buscarPorId(id)
-                .orElseThrow(() -> new NoSuchElementException("Usuário não encontrado com id: " + id));
-        return UsuarioResponseModel.fromDomain(u);
+    public UsuarioResponseModel buscarPorId(Long id, Long empresaId) {
+        return UsuarioResponseModel.fromDomain(buscarDaEmpresa(id, empresaId));
     }
 
     @Override
@@ -89,9 +88,8 @@ public class UsuarioInteractor implements UsuarioInputBoundary {
 
     @Override
     @Transactional
-    public UsuarioResponseModel atualizar(Long id, UsuarioRequestModel request) {
-        Usuario existente = usuarioGateway.buscarPorId(id)
-                .orElseThrow(() -> new NoSuchElementException("Usuário não encontrado com id: " + id));
+    public UsuarioResponseModel atualizar(Long id, Long empresaId, UsuarioRequestModel request) {
+        Usuario existente = buscarDaEmpresa(id, empresaId);
 
         String emailNormalizado = request.email() != null ? request.email().trim().toLowerCase() : existente.getEmail();
         Optional<Usuario> usuarioComMesmoEmail = usuarioGateway.buscarPorEmail(emailNormalizado);
@@ -99,17 +97,22 @@ public class UsuarioInteractor implements UsuarioInputBoundary {
             throw new IllegalArgumentException("Este e-mail já está em uso por outro colaborador.");
         }
 
-        String senhaHash = (request.senha() != null && !request.senha().isBlank())
-                ? passwordEncoder.encode(request.senha())
-                : existente.getSenhaHash();
+        String senhaHash;
+        if (request.senha() != null && !request.senha().isBlank()) {
+            if (request.senha().length() < 8) {
+                throw new IllegalArgumentException("A senha deve ter pelo menos 8 caracteres.");
+            }
+            senhaHash = passwordEncoder.encode(request.senha());
+        } else {
+            senhaHash = existente.getSenhaHash();
+        }
 
         boolean ativo = request.ativo() != null ? request.ativo() : existente.isAtivo();
         boolean lgpdAceito = request.consentimentoLgpd() != null ? request.consentimentoLgpd() : existente.isConsentimentoLgpdAceito();
-        Long empresaId = request.empresaId() != null ? request.empresaId() : existente.getEmpresaId();
 
         Usuario atualizado = new Usuario(
                 existente.getId(),
-                empresaId,
+                existente.getEmpresaId(),
                 request.nome(),
                 request.sobrenome(),
                 emailNormalizado,
@@ -128,9 +131,8 @@ public class UsuarioInteractor implements UsuarioInputBoundary {
 
     @Override
     @Transactional
-    public UsuarioResponseModel alternarStatusAtivo(Long id) {
-        Usuario existente = usuarioGateway.buscarPorId(id)
-                .orElseThrow(() -> new NoSuchElementException("Usuário não encontrado com id: " + id));
+    public UsuarioResponseModel alternarStatusAtivo(Long id, Long empresaId) {
+        Usuario existente = buscarDaEmpresa(id, empresaId);
         if (existente.isAtivo()) {
             existente.desativar();
         } else {
@@ -150,10 +152,17 @@ public class UsuarioInteractor implements UsuarioInputBoundary {
 
     @Override
     @Transactional
-    public void excluir(Long id) {
-        if (usuarioGateway.buscarPorId(id).isEmpty()) {
-            throw new NoSuchElementException("Usuário não encontrado com id: " + id);
-        }
+    public void excluir(Long id, Long empresaId) {
+        buscarDaEmpresa(id, empresaId);
         usuarioGateway.removerPorId(id);
+    }
+
+    private Usuario buscarDaEmpresa(Long id, Long empresaId) {
+        Usuario existente = usuarioGateway.buscarPorId(id)
+                .orElseThrow(() -> new NoSuchElementException("Usuário não encontrado com id: " + id));
+        if (empresaId == null || !existente.getEmpresaId().equals(empresaId)) {
+            throw new AcessoEmpresaNegadoException();
+        }
+        return existente;
     }
 }

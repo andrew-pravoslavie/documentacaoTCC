@@ -13,8 +13,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 /**
- * Configuração do Spring Security: login por formulário (e-mail/senha em tb_usuario_clean),
- * login com Google (OAuth2 / OpenID Connect) e logout.
+ * Configuração do Spring Security: login por formulário (e-mail/senha em tb_usuario_clean) e logout.
  *
  * <p>Com {@code securedesk.security.exigir-autenticacao=true} (padrão) só a landing page, a tela de login,
  * o auto-cadastro, os documentos legais e os recursos estáticos são públicos, e as demais rotas seguem os
@@ -34,17 +33,14 @@ public class SecurityConfig {
 
     private static final String[] ROTAS_PUBLICAS = {
             "/", "/login", "/registro", "/termos", "/privacidade", "/error",
-            "/css/**", "/js/**", "/images/**", "/favicon.ico",
-            "/oauth2/**", "/login/oauth2/**"
+            "/css/**", "/js/**", "/images/**", "/favicon.ico"
     };
 
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             @Value("${securedesk.security.exigir-autenticacao:true}") boolean exigirAutenticacao,
-            LoginFailureHandler loginFailureHandler,
-            CustomOAuth2UserService customOAuth2UserService,
-            CustomOidcUserService customOidcUserService) throws Exception {
+            LoginFailureHandler loginFailureHandler) throws Exception {
         http
             .authorizeHttpRequests(auth -> {
                 auth.requestMatchers(ROTAS_PUBLICAS).permitAll();
@@ -71,15 +67,6 @@ public class SecurityConfig {
                 .defaultSuccessUrl("/dashboard", true)
                 .failureHandler(loginFailureHandler)
                 .permitAll()
-            )
-            .oauth2Login(oauth -> oauth
-                .loginPage("/login")
-                .defaultSuccessUrl("/dashboard", true)
-                .failureHandler(loginFailureHandler)
-                .userInfoEndpoint(userInfo -> userInfo
-                    .userService(customOAuth2UserService)
-                    .oidcUserService(customOidcUserService)
-                )
             )
             .logout(logout -> logout
                 .logoutUrl("/logout")

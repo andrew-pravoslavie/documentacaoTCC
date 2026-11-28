@@ -80,8 +80,8 @@ public class TarefaRemediacao {
         if (novoStatus == null) {
             throw new IllegalArgumentException("O novo status não pode ser nulo.");
         }
-        if (this.status == StatusTarefa.CANCELADA && novoStatus != StatusTarefa.BACKLOG && novoStatus != StatusTarefa.PENDENTE) {
-            throw new IllegalStateException("Uma tarefa cancelada só pode ser reaberta para BACKLOG/PENDENTE.");
+        if (this.status == StatusTarefa.CANCELADA && novoStatus != StatusTarefa.BACKLOG) {
+            throw new IllegalStateException("Uma tarefa cancelada só pode ser reaberta para BACKLOG.");
         }
         this.status = novoStatus;
         if (novoStatus.isConcluido()) {
@@ -89,18 +89,6 @@ public class TarefaRemediacao {
         } else {
             this.dataConclusao = null;
         }
-    }
-
-    public void iniciarAndamento() {
-        transicionarPara(StatusTarefa.EM_ANDAMENTO);
-    }
-
-    public void concluir() {
-        transicionarPara(StatusTarefa.CONCLUIDO);
-    }
-
-    public void cancelar() {
-        transicionarPara(StatusTarefa.CANCELADA);
     }
 
     public void adicionarEvidencia(Evidencia evidencia) {

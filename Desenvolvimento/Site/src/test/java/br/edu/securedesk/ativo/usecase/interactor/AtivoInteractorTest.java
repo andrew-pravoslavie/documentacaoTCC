@@ -6,6 +6,7 @@ import br.edu.securedesk.ativo.domain.TipoAtivo;
 import br.edu.securedesk.ativo.usecase.boundary.output.AtivoGateway;
 import br.edu.securedesk.ativo.usecase.model.AtivoRequestModel;
 import br.edu.securedesk.ativo.usecase.model.AtivoResponseModel;
+import br.edu.securedesk.core.domain.AcessoEmpresaNegadoException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -95,7 +96,7 @@ class AtivoInteractorTest {
         gateway.seedAtivos(80, true, 1L);
         Ativo existing = gateway.salvar(new Ativo(null, "A", TipoAtivo.ENDPOINTS, "d", 10, "l", "r", true, 1L));
         // atualizar para quantidade 20 -> total 100
-        AtivoResponseModel resp = interactor.atualizar(existing.getId(), req("A", 20, true, 1L));
+        AtivoResponseModel resp = interactor.atualizar(existing.getId(), 1L, req("A", 20, true, 1L));
         assertEquals(20, resp.quantidade());
         assertEquals(100, gateway.somarQuantidadeAtivosPorEmpresa(1L));
     }
@@ -108,7 +109,7 @@ class AtivoInteractorTest {
         // mudar para 21 -> 101 ativos ativos
         LimiteAtivosExcedidoException ex = assertThrows(
                 LimiteAtivosExcedidoException.class,
-                () -> interactor.atualizar(existing.getId(), req("A", 21, true, 1L))
+                () -> interactor.atualizar(existing.getId(), 1L, req("A", 21, true, 1L))
         );
         assertEquals(100 - 10, ex.quantidadeAtual()); // base without this record: 90
         assertEquals(21, ex.quantidadeASomar());
@@ -121,7 +122,7 @@ class AtivoInteractorTest {
         gateway.seedAtivos(90, true, 1L);
         Ativo ativo = gateway.salvar(new Ativo(null, "B", TipoAtivo.ENDPOINTS, "d", 10, "l", "r", true, 1L));
         // inativar
-        interactor.inativar(ativo.getId());
+        interactor.inativar(ativo.getId(), 1L);
         assertEquals(90, gateway.somarQuantidadeAtivosPorEmpresa(1L));
         // agora novo cadastro de 10 ativos deve ser permitido
         AtivoResponseModel resp = interactor.cadastrar(req("Novo", 10, true, 1L));
@@ -138,6 +139,17 @@ class AtivoInteractorTest {
         assertFalse(resp.ativo());
         // total de ativos ativos continua 100
         assertEquals(100, gateway.somarQuantidadeAtivosPorEmpresa(1L));
+    }
+
+    @Test
+    @DisplayName("8) Acesso a ativo de outra empresa lança AcessoEmpresaNegadoException (RN04)")
+    void acessoOutraEmpresaNegado() {
+        Ativo ativoEmpresa1 = gateway.salvar(new Ativo(null, "Servidor", TipoAtivo.ENDPOINTS, "d", 5, "l", "r", true, 1L));
+
+        assertThrows(AcessoEmpresaNegadoException.class, () -> interactor.buscarPorId(ativoEmpresa1.getId(), 2L));
+        assertThrows(AcessoEmpresaNegadoException.class, () -> interactor.atualizar(ativoEmpresa1.getId(), 2L, req("X", 5, true, 2L)));
+        assertThrows(AcessoEmpresaNegadoException.class, () -> interactor.inativar(ativoEmpresa1.getId(), 2L));
+        assertThrows(AcessoEmpresaNegadoException.class, () -> interactor.excluir(ativoEmpresa1.getId(), 2L));
     }
 
     // ---------------------------------------------------------------------

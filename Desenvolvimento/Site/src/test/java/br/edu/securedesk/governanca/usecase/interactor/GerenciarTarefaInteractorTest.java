@@ -1,5 +1,6 @@
 package br.edu.securedesk.governanca.usecase.interactor;
 
+import br.edu.securedesk.core.domain.AcessoEmpresaNegadoException;
 import br.edu.securedesk.governanca.domain.Evidencia;
 import br.edu.securedesk.governanca.domain.Prioridade;
 import br.edu.securedesk.governanca.domain.StatusTarefa;
@@ -61,8 +62,8 @@ class GerenciarTarefaInteractorTest {
     void fluxoKanbanConcluido() {
         TarefaResponseModel created = interactor.criar(req(StatusTarefa.BACKLOG, 1L));
         Long id = created.id();
-        interactor.alterarStatus(id, StatusTarefa.EM_ANDAMENTO);
-        TarefaResponseModel concluida = interactor.alterarStatus(id, StatusTarefa.CONCLUIDO);
+        interactor.alterarStatus(id, 1L, StatusTarefa.EM_ANDAMENTO);
+        TarefaResponseModel concluida = interactor.alterarStatus(id, 1L, StatusTarefa.CONCLUIDO);
         assertTrue(concluida.status().isConcluido());
         assertNotNull(concluida.dataConclusao());
     }
@@ -73,7 +74,7 @@ class GerenciarTarefaInteractorTest {
         TarefaResponseModel created = interactor.criar(req(StatusTarefa.CANCELADA, 1L));
         Long id = created.id();
         IllegalStateException ex = assertThrows(IllegalStateException.class,
-                () -> interactor.alterarStatus(id, StatusTarefa.EM_ANDAMENTO));
+                () -> interactor.alterarStatus(id, 1L, StatusTarefa.EM_ANDAMENTO));
         assertTrue(ex.getMessage().contains("reaberta"));
     }
 
@@ -89,10 +90,25 @@ class GerenciarTarefaInteractorTest {
                 "Relatório da auditoria",
                 "Auditor"
         );
-        TarefaResponseModel after = interactor.anexarEvidencia(id, evReq);
+        TarefaResponseModel after = interactor.anexarEvidencia(id, 1L, evReq);
         assertEquals(1, after.evidencias().size());
         TarefaResponseModel.EvidenciaItemModel ev = after.evidencias().getFirst();
         assertEquals("relatorio.pdf", ev.nomeArquivo());
+    }
+
+    @Test
+    @DisplayName("5) Bloqueia acesso, alteração e exclusão de tarefa pertencente a outra empresa")
+    void bloquearAcessoDeOutraEmpresa() {
+        TarefaResponseModel created = interactor.criar(req(StatusTarefa.BACKLOG, 1L));
+        Long id = created.id();
+        EvidenciaRequestModel evReq = new EvidenciaRequestModel(
+                "relatorio.pdf", "application/pdf", 1024L, "Desc", "Auditor");
+
+        assertThrows(AcessoEmpresaNegadoException.class, () -> interactor.buscarPorId(id, 2L));
+        assertThrows(AcessoEmpresaNegadoException.class, () -> interactor.atualizar(id, 2L, req(StatusTarefa.EM_ANDAMENTO, 2L)));
+        assertThrows(AcessoEmpresaNegadoException.class, () -> interactor.alterarStatus(id, 2L, StatusTarefa.EM_ANDAMENTO));
+        assertThrows(AcessoEmpresaNegadoException.class, () -> interactor.anexarEvidencia(id, 2L, evReq));
+        assertThrows(AcessoEmpresaNegadoException.class, () -> interactor.excluir(id, 2L));
     }
 
     private static class InMemoryTarefaGateway implements TarefaGateway {

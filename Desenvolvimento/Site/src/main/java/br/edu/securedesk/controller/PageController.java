@@ -10,6 +10,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -27,6 +29,7 @@ public class PageController {
 
     private static final int ATIVIDADES_MAX = 6;
     private static final int DIAGNOSTICOS_NA_ATIVIDADE = 3;
+    private static final ZoneId FUSO_BRASIL = ZoneId.of("America/Sao_Paulo");
     private static final DateTimeFormatter DATA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy 'às' HH:mm");
 
     private final TarefaInputBoundary tarefaInputBoundary;
@@ -64,8 +67,19 @@ public class PageController {
                         && !"CANCELADA".equals(t.status().name())).count());
         model.addAttribute("tarefasConcluidas", tarefas.stream().filter(t -> t.status().isConcluido()).count());
         model.addAttribute("tarefasAtrasadas", tarefas.stream().filter(TarefaResponseModel::atrasada).count());
+        model.addAttribute("saudacao", saudacaoPorHora(ZonedDateTime.now(FUSO_BRASIL).getHour()));
         model.addAttribute("atividades", montarAtividades(empresaId, tarefas));
         return "core/dashboard";
+    }
+
+    static String saudacaoPorHora(int hora) {
+        if (hora >= 5 && hora < 12) {
+            return "Bom dia";
+        }
+        if (hora >= 12 && hora < 18) {
+            return "Boa tarde";
+        }
+        return "Boa noite";
     }
 
     private List<Atividade> montarAtividades(Long empresaId, List<TarefaResponseModel> tarefas) {
@@ -83,7 +97,7 @@ public class PageController {
         for (DiagnosticoResponseModel d : diagnosticoInputBoundary.listarHistorico(empresaId, DIAGNOSTICOS_NA_ATIVIDADE)) {
             if (d.dataConclusao() != null) {
                 atividades.add(new Atividade(d.dataConclusao(), String.format(Locale.ROOT,
-                        "Diagnóstico concluído — score global de %.1f%% e %d gap(s)", d.scoreGlobal(), d.totalGaps()),
+                        "Diagnóstico concluído: score global de %.1f%% e %d gap(s)", d.scoreGlobal(), d.totalGaps()),
                         "var(--accent)"));
             }
         }

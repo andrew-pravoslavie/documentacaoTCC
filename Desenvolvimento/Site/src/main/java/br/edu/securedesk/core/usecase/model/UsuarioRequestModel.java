@@ -22,7 +22,7 @@ public record UsuarioRequestModel(
         @Size(max = 120, message = "O e-mail deve ter no máximo 120 caracteres.")
         String email,
 
-        @Size(min = 6, max = 100, message = "A senha deve conter no mínimo 6 caracteres.")
+        @Size(min = 8, max = 100, message = "A senha deve conter no mínimo 8 caracteres.")
         String senha,
 
         @NotNull(message = "O perfil de acesso é obrigatório.")
@@ -46,7 +46,7 @@ public record UsuarioRequestModel(
             ativo = true;
         }
         if (consentimentoLgpd == null) {
-            consentimentoLgpd = true;
+            consentimentoLgpd = false;
         }
         if (empresaId == null) {
             empresaId = 1L;
@@ -59,7 +59,7 @@ public record UsuarioRequestModel(
     }
 
     public static UsuarioRequestModel padrao(Long empresaId) {
-        return new UsuarioRequestModel("", "", "", null, PerfilUsuario.EDITOR, true, true, empresaId);
+        return new UsuarioRequestModel("", "", "", null, PerfilUsuario.EDITOR, true, false, empresaId);
     }
 
     public static UsuarioRequestModel fromResponse(UsuarioResponseModel resp) {

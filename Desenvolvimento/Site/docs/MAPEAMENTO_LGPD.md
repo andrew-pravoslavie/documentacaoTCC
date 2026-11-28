@@ -1,7 +1,7 @@
-# Mapeamento de Conformidade LGPD (Lei nº 13.709/2018) — SecureDesk
+# Mapeamento de Conformidade LGPD (Lei nº 13.709/2018) - SecureDesk
 
 > [!NOTE]
-> **Projeto:** SecureDesk — Plataforma de Diagnóstico e Governança Progressiva de Cibersegurança para Pequenos Parques Tecnológicos (NIST CSF 2.0 × C2M2)  
+> **Projeto:** SecureDesk - Plataforma de Diagnóstico e Governança Progressiva de Cibersegurança para Pequenos Parques Tecnológicos (NIST CSF 2.0 × C2M2)  
 > **Artefato do TG1:** Item 1.7 do `PLANO_DESENVOLVIMENTO.md` / Entregável **OEM 6a** (*"Mapear os requisitos da LGPD aplicáveis ao tratamento de dados dos usuários do sistema e especificar como o sistema os atende"*)  
 > **Versão 2 (16/11/2026):** revisado para descrever **o que está implementado e coberto por testes automatizados**. A versão anterior descrevia o modelo planejado (17 tabelas, `TermoConsentimentoLgpd`, anonimização), que não corresponde mais ao código. O que continua pendente está na seção 6.
 
@@ -27,25 +27,23 @@ Essa mesma divisão é comunicada ao usuário na Política de Privacidade public
 
 ---
 
-## 2. Inventário de Dados Pessoais Tratados (RoPA Simplificado — Art. 37)
+## 2. Inventário de Dados Pessoais Tratados (RoPA Simplificado - Art. 37)
 
 Nenhum **dado pessoal sensível** (Art. 5º, II) é coletado. O modelo implementado tem 8 tabelas principais; as que contêm dados pessoais são:
 
 | Tabela (classe JPA) | Coluna | Categoria | Finalidade (Art. 6º, I) | Base legal (Art. 7º) | Retenção e descarte |
 |---|---|---|---|---|---|
 | `tb_usuario_clean` (`UsuarioDataMapper`) | `nome`, `sobrenome` | Identificação | Exibir quem está na sessão e listar os usuários da empresa. | Execução de contrato (V) | Enquanto a conta existir; eliminados com a exclusão da conta. |
-| `tb_usuario_clean` | `email` (único) | Identificação | Identificador de login (local e Google). | Execução de contrato (V) | Idem. |
-| `tb_usuario_clean` | `senha_hash` | Credencial | Autenticação. Somente o **hash BCrypt**; quem entra só pelo Google recebe um hash de senha aleatória desconhecida. | Legítimo interesse / prevenção à fraude (IX) | Substituído na troca de senha; eliminado com a conta. |
+| `tb_usuario_clean` | `email` (único) | Identificação | Identificador de login. | Execução de contrato (V) | Idem. |
+| `tb_usuario_clean` | `senha_hash` | Credencial | Autenticação. Somente o **hash BCrypt**. | Legítimo interesse / prevenção à fraude (IX) | Substituído na troca de senha; eliminado com a conta. |
 | `tb_usuario_clean` | `perfil`, `ativo`, `empresa_id`, `data_cadastro` | Dados da conta | Controle de acesso por perfil e por empresa. | Execução de contrato (V) | Idem. |
-| `tb_usuario_clean` | `versao_termos_aceita`, `data_aceite_termos`, `ip_aceite_termos`, `consentimento_lgpd_aceito` | Registro de consentimento | Provar o aceite dos Termos de Uso e da Política de Privacidade (ônus do controlador — Art. 8º, § 2º). | Cumprimento de obrigação legal (II) | Enquanto a conta existir; eliminado com ela (ver pendência 6.2). |
-| `tb_ativo_ti` (`AtivoDataMapper`) | `responsavel` | Texto livre — pode conter nome | Indicar o custodiante do ativo (ISO 27002, controle 5.9). | Legítimo interesse do controlador (IX) | Editável e removível por `ADMINISTRADOR` ou `EDITOR`. Os Termos e o modelo de inventário recomendam usar cargo ou setor. |
-| `tb_tarefa_remediacao_clean` (`TarefaDataMapper`) | `responsavel_nome` | Texto livre — pode conter nome | Atribuir a tarefa de remediação (prática atribuída a responsável — C2M2 MIL 2). | Legítimo interesse do controlador (IX) | Idem. |
+| `tb_usuario_clean` | `versao_termos_aceita`, `data_aceite_termos`, `ip_aceite_termos`, `consentimento_lgpd_aceito` | Registro de consentimento | Provar o aceite dos Termos de Uso e da Política de Privacidade (ônus do controlador - Art. 8º, § 2º). | Cumprimento de obrigação legal (II) | Enquanto a conta existir; eliminado com ela (ver pendência 6.2). |
+| `tb_ativo_ti` (`AtivoDataMapper`) | `responsavel` | Texto livre - pode conter nome | Indicar o custodiante do ativo (ISO 27002, controle 5.9). | Legítimo interesse do controlador (IX) | Editável e removível por `ADMINISTRADOR` ou `EDITOR`. Os Termos e o modelo de inventário recomendam usar cargo ou setor. |
+| `tb_tarefa_remediacao_clean` (`TarefaDataMapper`) | `responsavel_nome` | Texto livre - pode conter nome | Atribuir a tarefa de remediação (prática atribuída a responsável - C2M2 MIL 2). | Legítimo interesse do controlador (IX) | Idem. |
 | `tb_evidencia_clean` (`EvidenciaDataMapper`) | `autor_upload`, `nome_arquivo`, `caminho_arquivo` e o **arquivo** em disco | Rastro de auditoria (`autor_upload` existe na tabela, mas hoje não é preenchido); o arquivo pode conter dados pessoais | Comprovar a implementação de controles. | Execução de contrato (V) | Removidos (registro e arquivo) quando a tarefa é excluída. Os Termos pedem para não anexar documentos com dados pessoais de terceiros; a plataforma não inspeciona o conteúdo. |
-| `tb_historico_revisao_clean` (`HistoricoRevisaoDataMapper`) | `revisor_nome` | Texto livre — pode conter nome | Histórico de versões das políticas. | Legítimo interesse do controlador (IX) | Removido com a política. |
+| `tb_historico_revisao_clean` (`HistoricoRevisaoDataMapper`) | `revisor_nome` | Texto livre - pode conter nome | Histórico de versões das políticas. | Legítimo interesse do controlador (IX) | Removido com a política. |
 
-**Dados recebidos de terceiros:** no login com Google (OpenID Connect) a plataforma recebe e-mail, nome, sobrenome e o identificador da conta. Apenas e-mail, nome e sobrenome são gravados.
-
-**Dados técnicos:** cookie de sessão `JSESSIONID` (estritamente necessário) e a preferência de tema, que fica só no navegador (`localStorage`). Não há cookies de rastreamento nem ferramenta de análise de audiência. As páginas carregam a fonte tipográfica do Google Fonts, o que expõe o IP do visitante ao Google — informado na Política de Privacidade.
+**Dados técnicos:** cookie de sessão `JSESSIONID` (estritamente necessário) e a preferência de tema, que fica só no navegador (`localStorage`). Não há cookies de rastreamento nem ferramenta de análise de audiência. As páginas carregam a fonte tipográfica do Google Fonts, o que expõe o IP do visitante ao Google - informado na Política de Privacidade.
 
 ---
 
@@ -57,7 +55,7 @@ Nenhum **dado pessoal sensível** (Art. 5º, II) é coletado. O modelo implement
 | **II. Adequação** | Os campos de responsável existem porque o C2M2 MIL 2 exige práticas atribuídas a responsáveis. | `TarefaDataMapper`, `AtivoDataMapper` |
 | **III. Necessidade** | `Usuario` guarda apenas nome, sobrenome e e-mail. **Não** há CPF, RG, telefone, endereço residencial, data de nascimento ou gênero. | `core.domain.Usuario` |
 | **IV e VI. Livre acesso e transparência** | Termos de Uso e Política de Privacidade públicos, ligados no login, no cadastro e na tela de consentimento; a tela `/configuracoes` mostra os usuários da empresa e seus perfis. | `LegalController`, `ConsentimentoController` |
-| **VII e VIII. Segurança e prevenção** | Hash **BCrypt** (`RNF01`); autenticação obrigatória nas telas internas; **controle de acesso por perfil** (Visualizador só consulta, Editor altera dados operacionais, Administrador gerencia usuários e empresa); **proteção CSRF** em todos os formulários; **isolamento por empresa** (`RN04`) — cada sessão só lê e altera dados do próprio `empresa_id`, e recursos de outra empresa respondem 404; encerramento imediato da sessão de conta inativada ou removida. | `SecurityConfig`, `EmpresaAtual`, `ConsentimentoInterceptor`; testes `ControleDeAcessoTest` e `AuthControllerTest` |
+| **VII e VIII. Segurança e prevenção** | Hash **BCrypt** (`RNF01`); autenticação obrigatória nas telas internas; **controle de acesso por perfil** (Visualizador só consulta, Editor altera dados operacionais, Administrador gerencia usuários e empresa); **proteção CSRF** em todos os formulários; **isolamento por empresa** (`RN04`) - cada sessão só lê e altera dados do próprio `empresa_id`, e recursos de outra empresa respondem 404; encerramento imediato da sessão de conta inativada ou removida. | `SecurityConfig`, `EmpresaAtual`, `ConsentimentoInterceptor`; testes `ControleDeAcessoTest` e `AuthControllerTest` |
 | **X. Responsabilização** | Registro de versão, data, hora e IP do aceite; documentos legais versionados por propriedade (`securedesk.legal.versao`); modelos de políticas para a própria PME. | `Usuario.registrarAceiteTermos`, `/compliance` |
 
 ---
@@ -81,7 +79,7 @@ public void registrarAceiteTermos(String versao, String ipOrigem) {
 ### Fluxo implementado
 
 1. **Auto-cadastro (`POST /registro`):** o aceite é obrigatório (caixa de seleção validada no servidor). Ao criar a conta, grava-se a versão vigente, a data/hora e o IP da requisição.
-2. **Conta criada pelo administrador ou pelo login com Google:** nasce **sem** registro de aceite. No primeiro acesso, o `ConsentimentoInterceptor` redireciona qualquer tela interna para `/consentimento-lgpd`, que apresenta os documentos e só libera a plataforma depois do aceite (ou oferece sair).
+2. **Conta criada pelo administrador:** nasce **sem** registro de aceite. No primeiro acesso, o `ConsentimentoInterceptor` redireciona qualquer tela interna para `/consentimento-lgpd`, que apresenta os documentos e só libera a plataforma depois do aceite (ou oferece sair).
 3. **Nova versão dos documentos:** ao mudar `securedesk.legal.versao`, todos os usuários cujo aceite é de versão anterior passam novamente pela tela de consentimento.
 4. **Edição cadastral:** alterações feitas pelo administrador (nome, e-mail, perfil) não apagam nem refazem o aceite dado pelo titular.
 
@@ -90,7 +88,7 @@ public void registrarAceiteTermos(String versao, String ipOrigem) {
 | Direito | Como é atendido hoje |
 |---|---|
 | Correção (III) | O `ADMINISTRADOR` da empresa corrige nome e e-mail em `/configuracoes`. Não há tela de autoatendimento para o próprio usuário (pendência 6.3). |
-| Eliminação (VI) | O `ADMINISTRADOR` **exclui** a conta; o registro é removido do banco (exclusão física). Como tarefas, evidências e políticas guardam nomes em texto livre e não uma chave para o usuário, a exclusão não quebra o histórico da empresa — por isso a rotina de anonimização prevista na versão anterior não foi necessária. Nomes digitados nesses campos de texto permanecem e devem ser editados pela empresa. |
+| Eliminação (VI) | O `ADMINISTRADOR` **exclui** a conta; o registro é removido do banco (exclusão física). Como tarefas, evidências e políticas guardam nomes em texto livre e não uma chave para o usuário, a exclusão não quebra o histórico da empresa - por isso a rotina de anonimização prevista na versão anterior não foi necessária. Nomes digitados nesses campos de texto permanecem e devem ser editados pela empresa. |
 | Bloqueio | O `ADMINISTRADOR` inativa a conta (`ativo = false`); o login é recusado e sessões abertas são encerradas na requisição seguinte. |
 | Revogação do consentimento (IX) | Não há ação específica na interface: o titular solicita a exclusão ao administrador da empresa ou ao canal de contato (pendência 6.3). |
 | Acesso, portabilidade, informação sobre compartilhamento | Atendidos mediante solicitação ao canal de contato informado na Política de Privacidade; não há exportação automática (pendência 6.3). |
@@ -108,7 +106,7 @@ public void registrarAceiteTermos(String versao, String ipOrigem) {
 | Integridade das requisições | Art. 46 | Token CSRF em todos os formulários | `SecurityConfig` | Implementado e testado |
 | Transparência | Art. 6º, VI; Art. 9º | Termos de Uso e Política de Privacidade públicos e versionados | `LegalController` | Implementado (minuta sem revisão jurídica) |
 | Boas práticas na PME | Art. 50 | Modelos de PSI, Controle de Acesso, Backup, LGPD, Incidentes e Senhas para download | `/compliance` / `RF17` | Implementado (modelos em primeira versão) |
-| Comunicação de incidentes | Art. 48 | Descrita na Política de Privacidade e no modelo de Plano de Resposta a Incidentes | — | Procedimento documental; sem funcionalidade no sistema |
+| Comunicação de incidentes | Art. 48 | Descrita na Política de Privacidade e no modelo de Plano de Resposta a Incidentes | - | Procedimento documental; sem funcionalidade no sistema |
 
 ---
 

@@ -1,5 +1,5 @@
 /*
- * SecureDesk — tema claro/escuro.
+ * SecureDesk - tema claro/escuro.
  * Carregado no <head> (sem defer) para aplicar o tema antes da primeira pintura e evitar o "flash" claro.
  * A preferência fica só no navegador (localStorage); sem escolha explícita, segue o tema do sistema.
  * Qualquer elemento com o atributo data-theme-toggle alterna o tema ao ser clicado.

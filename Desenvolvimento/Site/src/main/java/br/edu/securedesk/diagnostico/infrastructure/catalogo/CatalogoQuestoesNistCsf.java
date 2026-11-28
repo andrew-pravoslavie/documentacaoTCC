@@ -117,7 +117,7 @@ public class CatalogoQuestoesNistCsf implements CatalogoQuestoesGateway {
                 "Arquivos confidenciais ficam misturados com documentos comuns em pastas compartilhadas abertas para qualquer pessoa da empresa acessar.",
                 "Alguns gestores colocam senhas em planilhas ou pastas isoladas, mas não há um mapeamento ou critério padrão de confidencialidade.",
                 "Mapeamento documentado de todos os repositórios de dados confidenciais (financeiro, RH, clientes), com controle estrito de permissões concedidas apenas a quem realmente necessita.",
-                "Classificação automática da informação integrada ao ambiente de arquivos (rotulagem e criptografia automática de documentos sensíveis com controle de vazamento — DLP)."),
+                "Classificação automática da informação integrada ao ambiente de arquivos (rotulagem e criptografia automática de documentos sensíveis com controle de vazamento, DLP)."),
         questao("ID-05", FuncaoNist.ID,
                 "Avaliação Periódica de Vulnerabilidades e Riscos Técnicos",
                 "A empresa realiza revisões periódicas para verificar se há computadores com sistemas antigos sem suporte, roteadores desatualizados ou senhas padrão de fábrica?",

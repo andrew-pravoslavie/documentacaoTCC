@@ -59,7 +59,7 @@ class EmpresaConfigControllerTest {
                         .param("setor", "Comércio")
                         .param("porte", "Microempresa")
                         .param("numeroFuncionarios", "8")
-                        .param("endereco", "Av. Central, 500 — Campinas, SP"))
+                        .param("endereco", "Av. Central, 500 - Campinas, SP"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/configuracoes"))
                 .andExpect(flash().attribute("empresaSucesso", containsString("Padaria Pão Quente ME")));
@@ -70,7 +70,7 @@ class EmpresaConfigControllerTest {
         assertEquals("Comércio", salva.getSetor());
         assertEquals("Microempresa", salva.getPorte());
         assertEquals(8, salva.getNumeroFuncionarios());
-        assertEquals("Av. Central, 500 — Campinas, SP", salva.getEndereco());
+        assertEquals("Av. Central, 500 - Campinas, SP", salva.getEndereco());
 
         mockMvc.perform(get("/configuracoes"))
                 .andExpect(model().attribute("empresaNome", "Padaria Pão Quente ME"))

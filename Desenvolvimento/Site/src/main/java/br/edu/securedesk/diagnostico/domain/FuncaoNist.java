@@ -17,6 +17,10 @@ public enum FuncaoNist {
         this.nome = nome;
     }
 
+    public String getSigla() {
+        return name();
+    }
+
     public String getNome() {
         return nome;
     }

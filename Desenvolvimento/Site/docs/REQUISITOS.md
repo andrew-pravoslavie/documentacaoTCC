@@ -1,8 +1,8 @@
-# Documento de Especificação de Requisitos de Software (ERS) — SecureDesk
+# Documento de Especificação de Requisitos de Software (ERS) - SecureDesk
 
 > [!NOTE]
-> **Projeto:** SecureDesk — Plataforma de Diagnóstico e Governança Progressiva de Cibersegurança para Pequenos Parques Tecnológicos (NIST CSF 2.0 × C2M2)
-> **Curso:** Tecnologia em Análise e Desenvolvimento de Sistemas — FATEC Zona Leste (2026–2027)
+> **Projeto:** SecureDesk - Plataforma de Diagnóstico e Governança Progressiva de Cibersegurança para Pequenos Parques Tecnológicos (NIST CSF 2.0 × C2M2)
+> **Curso:** Tecnologia em Análise e Desenvolvimento de Sistemas - FATEC Zona Leste (2026–2027)
 > **Autores:** Bruno Cavalcante, Gabriel Andrew, Lucas Oliveira, Rafael Melo
 > **Artefato TG1:** OEM 7a / Item 1.1 do `PLANO_DESENVOLVIMENTO.md`
 
@@ -12,12 +12,12 @@
 
 O **SecureDesk** é uma aplicação web projetada para Pequenas e Médias Empresas (PMEs) brasileiras que operam **pequenos parques tecnológicos (até 100 dispositivos gerenciados)**. O sistema operacionaliza um **Framework Híbrido de Cibersegurança** que combina:
 - **Eixo Estrutural (Temático):** As 6 funções do **NIST Cybersecurity Framework (CSF) 2.0**:
-  1. **GV — Govern (Governar)**
-  2. **ID — Identify (Identificar)**
-  3. **PR — Protect (Proteger)**
-  4. **DE — Detect (Detectar)**
-  5. **RS — Respond (Responder)**
-  6. **RC — Recover (Recuperar)**
+  1. **GV - Govern (Governar)**
+  2. **ID - Identify (Identificar)**
+  3. **PR - Protect (Proteger)**
+  4. **DE - Detect (Detectar)**
+  5. **RS - Respond (Responder)**
+  6. **RC - Recover (Recuperar)**
 - **Eixo de Progressão (Maturidade):** Os Níveis Indicadores de Maturidade do **C2M2 (Cybersecurity Capability Maturity Model)** de **MIL 0 a MIL 3**, estabelecendo o **MIL 2** como patamar mínimo recomendado de conformidade e boas práticas (alinhado aos controles essenciais da ABNT NBR ISO/IEC 27001 e 27002).
 
 ### 1.1 Organização Modular e Fases do TCC
@@ -58,7 +58,7 @@ O **SecureDesk** é uma aplicação web projetada para Pequenas e Médias Empres
 |---|---|---|---|---|
 | **RF05** | **CRUD de Ativos de TI:** O sistema deve permitir cadastrar, consultar, atualizar e remover ativos tecnológicos da PME (nome, categoria/tipo, descrição, quantidade, localização, responsável e status ativo). | Essencial | `AtivoTI`, `TipoAtivo` | Núcleo |
 | **RF06** | **Validação do Limite de Pequeno Parque (Trava de 100 Ativos):** O sistema deve validar a soma da quantidade de ativos ativos da empresa e impedir qualquer inclusão ou edição que ultrapasse o limite de **100 dispositivos gerenciados** (`RN01`). | Essencial | `AtivoTI`, `Empresa` | Núcleo |
-| **RF07** | **Classificação por Categoria de Ativo:** Todo ativo deve ser classificado obrigatoriamente nas categorias do parque tecnológico definidas pelo framework (`ENDPOINTS`, `SERVIDORES_LOCAIS`, `ATIVOS_REDE`, `MOBILE_E_NUVEM` — *ver Decisão 3.3*). | Essencial | `TipoAtivo` | Núcleo |
+| **RF07** | **Classificação por Categoria de Ativo:** Todo ativo deve ser classificado obrigatoriamente nas categorias do parque tecnológico definidas pelo framework (`ENDPOINTS`, `SERVIDORES_LOCAIS`, `ATIVOS_REDE`, `MOBILE_E_NUVEM` - *ver Decisão 3.3*). | Essencial | `TipoAtivo` | Núcleo |
 
 ### 3.3 Módulo 1: Diagnóstico de Maturidade (`br.edu.securedesk.entity.diagnostico`)
 
@@ -77,7 +77,7 @@ O **SecureDesk** é uma aplicação web projetada para Pequenas e Médias Empres
 | **RF13** | **Identificação Automática de Gaps:** Para toda questão cujo nível respondido no diagnóstico seja inferior ao patamar recomendado (`MIL 2`), o sistema deve registrar um `Gap` indicando o nível atual, o nível alvo (`MIL_2`), o impacto e o custo estimado de mitigação. | Essencial | `Gap`, `NivelImpacto`, `CustoMitigacao`, `Prioridade` | OED 6 |
 | **RF14** | **Matriz de Priorização (Impacto × Custo de Mitigação):** O sistema deve classificar e exibir os gaps identificados cruzando `NivelImpacto` (`BAIXO`, `MEDIO`, `ALTO`, `CRITICO`) e `CustoMitigacao` (`BAIXO`, `MEDIO`, `ALTO`), destacando os "Quick Wins" (alto impacto de segurança e baixo custo para a PME). | Essencial | `Gap`, `Prioridade` | OED 6 |
 
-### 3.5 Módulo 3: Governança Operacional — Kanban e Evidências (`br.edu.securedesk.entity.governanca`)
+### 3.5 Módulo 3: Governança Operacional - Kanban e Evidências (`br.edu.securedesk.entity.governanca`)
 
 > [!IMPORTANT]
 > Os requisitos do Módulo 3 implementam o OED 7 e estão sujeitos à confirmação de escopo na **Decisão 3.1**.

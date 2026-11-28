@@ -7,7 +7,6 @@ import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -16,7 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.Optional;
 
 /**
- * Resolve o usuário e a empresa (tenant) da sessão atual — base do isolamento multiempresa (RN04).
+ * Resolve o usuário e a empresa (tenant) da sessão atual, base do isolamento multiempresa (RN04).
  * Todos os controllers consultam a empresa por aqui em vez de usar um identificador fixo.
  *
  * <p>Sem sessão (páginas públicas e testes de navegação com a autenticação desligada) vale a
@@ -87,9 +86,6 @@ public class EmpresaAtual {
         Object principal = authentication.getPrincipal();
         if (principal instanceof UserDetails userDetails) {
             return userDetails.getUsername();
-        }
-        if (principal instanceof OAuth2User oauth2User && oauth2User.getAttribute("email") instanceof String email) {
-            return email;
         }
         return authentication.getName();
     }

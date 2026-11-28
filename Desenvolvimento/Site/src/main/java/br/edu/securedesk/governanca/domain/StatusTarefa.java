@@ -5,10 +5,8 @@ package br.edu.securedesk.governanca.domain;
  */
 public enum StatusTarefa {
     BACKLOG("Backlog / Pendente"),
-    PENDENTE("Pendente"),
     EM_ANDAMENTO("Em Andamento"),
     CONCLUIDO("Concluído"),
-    CONCLUIDA("Concluída"),
     CANCELADA("Cancelada");
 
     private final String descricao;
@@ -22,10 +20,10 @@ public enum StatusTarefa {
     }
 
     public boolean isPendenteOuBacklog() {
-        return this == BACKLOG || this == PENDENTE;
+        return this == BACKLOG;
     }
 
     public boolean isConcluido() {
-        return this == CONCLUIDO || this == CONCLUIDA;
+        return this == CONCLUIDO;
     }
 }

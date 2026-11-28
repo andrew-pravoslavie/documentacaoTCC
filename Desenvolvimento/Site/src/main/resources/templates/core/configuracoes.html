@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SecureDesk — Configurações</title>
+  <title>SecureDesk - Configurações</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/css/styles.css}">
   <style>
@@ -238,7 +238,7 @@
                 </div>
                 <div class="form-group" style="grid-column: span 2;">
                   <label class="form-label" for="empresa-endereco">Endereço</label>
-                  <input class="form-input" id="empresa-endereco" name="endereco" th:value="${empresaEndereco}" value="Rua das Inovações, 123 — São Paulo, SP" maxlength="200">
+                  <input class="form-input" id="empresa-endereco" name="endereco" th:value="${empresaEndereco}" value="Rua das Inovações, 123 - São Paulo, SP" maxlength="200">
                 </div>
               </div>
               <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
@@ -303,9 +303,9 @@
 
                   <div class="form-group">
                     <label class="form-label" for="senha">
-                      <span th:text="${usuarioEmEdicaoId != null ? 'Senha (mín. 6 carac. para atualizar)' : 'Senha de Acesso (Mín. 6 caracteres) *'}">Senha de Acesso *</span>
+                      <span th:text="${usuarioEmEdicaoId != null ? 'Senha (mín. 8 carac. para atualizar)' : 'Senha de Acesso (Mín. 8 caracteres) *'}">Senha de Acesso *</span>
                     </label>
-                    <input id="senha" type="password" class="form-input" th:field="*{senha}" placeholder="••••••••">
+                    <input id="senha" type="password" class="form-input" th:field="*{senha}" minlength="8" placeholder="••••••••">
                     <div class="field-error" th:if="${#fields.hasErrors('senha')}" th:errors="*{senha}">Erro na senha</div>
                   </div>
                 </div>
@@ -316,7 +316,7 @@
                     <select id="perfil" class="form-select" th:field="*{perfil}">
                       <option th:each="p : ${perfisUsuario}"
                               th:value="${p}"
-                              th:text="${p.name() + ' — ' + p.descricao}">
+                              th:text="${p.name() + ' - ' + p.descricao}">
                         EDITOR
                       </option>
                     </select>
@@ -353,7 +353,7 @@
                      th:style="'background: ' + (${item.ativo} ? 'linear-gradient(135deg, #2563EB, #0891B2)' : '#94A3B8')"
                      th:text="${item.iniciais != null and !item.iniciais.isEmpty() ? item.iniciais : 'US'}">GA</div>
                 <div class="user-details">
-                  <h5 th:text="${item.nomeCompleto}">Gabriel Andrew</h5>
+                  <h5 th:text="${item.nomeCompleto}">SecureDesk User</h5>
                   <p th:text="${item.email}">admin@innovatech.com.br</p>
                 </div>
                 <span class="badge"
@@ -383,7 +383,7 @@
               <div class="user-row">
                 <div class="user-avatar-lg" style="background: linear-gradient(135deg, #2563EB, #0891B2);" th:text="${usuarioAvatar != null ? usuarioAvatar : 'GA'}">GA</div>
                 <div class="user-details">
-                  <h5 th:text="${usuarioNome != null ? usuarioNome : 'Gabriel Andrew'}">Gabriel Andrew</h5>
+                  <h5 th:text="${usuarioNome != null ? usuarioNome : 'SecureDesk User'}">SecureDesk User</h5>
                   <p th:text="${usuarioEmail != null ? usuarioEmail : 'admin@innovatech.com.br'}">admin@innovatech.com.br</p>
                 </div>
                 <span class="badge badge-blue" th:text="${usuarioPerfil != null ? usuarioPerfil : 'Administrador'}">Administrador</span>

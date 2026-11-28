@@ -8,7 +8,7 @@ import java.util.Objects;
 
 /**
  * Entidade de domínio pura (POJO sem JPA) representando uma Política de Segurança adotada/customizada
- * pela PME (CRUD 4 — formalização documental exigida pelo nível MIL 2 do C2M2).
+ * pela PME (CRUD 4: formalização documental exigida pelo nível MIL 2 do C2M2).
  */
 public class PoliticaEmpresa {
 
@@ -100,6 +100,9 @@ public class PoliticaEmpresa {
     }
 
     public void avaliarVencimento() {
+        if (this.status == StatusPolitica.EM_ELABORACAO) {
+            return;
+        }
         if (proximaRevisao != null && proximaRevisao.isBefore(LocalDate.now())) {
             this.status = StatusPolitica.VENCIDA;
         } else if (proximaRevisao != null && !proximaRevisao.isAfter(LocalDate.now().plusDays(15)) && this.status == StatusPolitica.EM_DIA) {

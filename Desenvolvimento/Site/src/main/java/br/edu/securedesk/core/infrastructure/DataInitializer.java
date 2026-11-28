@@ -50,7 +50,7 @@ public class DataInitializer implements ApplicationRunner {
 
     @Transactional
     public void garantirUsuariosPadrao() {
-        garantir(EMAIL_ADMIN, "Gabriel", "Andrew", PerfilUsuario.ADMINISTRADOR);
+        garantir(EMAIL_ADMIN, "SecureDesk", "User", PerfilUsuario.ADMINISTRADOR);
         garantir(EMAIL_EDITOR, "Editor", "Demo", PerfilUsuario.EDITOR);
         garantir(EMAIL_VISUALIZADOR, "Visualizador", "Demo", PerfilUsuario.VISUALIZADOR);
     }

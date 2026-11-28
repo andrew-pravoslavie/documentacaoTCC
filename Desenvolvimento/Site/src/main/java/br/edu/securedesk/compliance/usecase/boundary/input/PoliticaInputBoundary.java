@@ -12,13 +12,17 @@ public interface PoliticaInputBoundary {
 
     PoliticaResponseModel adotarOuCriar(PoliticaRequestModel request);
 
-    PoliticaResponseModel adotarTemplatePadrao(String codigoTemplate, Long empresaId);
+    PoliticaResponseModel adotarTemplatePadrao(String codigoTemplate, Long empresaId, String revisorNome);
+
+    default PoliticaResponseModel adotarTemplatePadrao(String codigoTemplate, Long empresaId) {
+        return adotarTemplatePadrao(codigoTemplate, empresaId, null);
+    }
 
     List<PoliticaResponseModel> listarPorEmpresa(Long empresaId);
 
-    PoliticaResponseModel buscarPorId(Long id);
+    PoliticaResponseModel buscarPorId(Long id, Long empresaId);
 
-    PoliticaResponseModel revisarEAtualizar(Long id, PoliticaRequestModel request);
+    PoliticaResponseModel revisarEAtualizar(Long id, Long empresaId, PoliticaRequestModel request);
 
-    void revogarOuExcluir(Long id);
+    void revogarOuExcluir(Long id, Long empresaId);
 }

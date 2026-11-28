@@ -72,10 +72,6 @@ public class Usuario {
         this.ativo = true;
     }
 
-    public void registrarConsentimentoLgpd() {
-        this.consentimentoLgpdAceito = true;
-    }
-
     /** Registra o aceite de uma versão dos documentos legais, com data e IP de origem (RN05). */
     public void registrarAceiteTermos(String versao, String ipOrigem) {
         if (versao == null || versao.isBlank()) {

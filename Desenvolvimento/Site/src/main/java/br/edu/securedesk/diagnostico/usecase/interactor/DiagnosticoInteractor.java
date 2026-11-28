@@ -3,7 +3,6 @@ package br.edu.securedesk.diagnostico.usecase.interactor;
 import br.edu.securedesk.diagnostico.domain.Diagnostico;
 import br.edu.securedesk.diagnostico.domain.DiagnosticoResult;
 import br.edu.securedesk.diagnostico.domain.FuncaoNist;
-import br.edu.securedesk.diagnostico.domain.Gap;
 import br.edu.securedesk.diagnostico.domain.NivelMil;
 import br.edu.securedesk.diagnostico.domain.QuestaoDiagnostico;
 import br.edu.securedesk.diagnostico.usecase.boundary.input.DiagnosticoInputBoundary;
@@ -102,11 +101,7 @@ public class DiagnosticoInteractor implements DiagnosticoInputBoundary {
 
         int tarefasGeradas = 0;
         if (gerarTarefas) {
-            for (Gap gap : resultado.gaps()) {
-                if (tarefaRemediacaoGateway.criarTarefaParaGap(empresaId, gap)) {
-                    tarefasGeradas++;
-                }
-            }
+            tarefasGeradas = tarefaRemediacaoGateway.criarTarefasParaGaps(empresaId, resultado.gaps());
         }
         return paraResponse(concluido, resultado, tarefasGeradas);
     }

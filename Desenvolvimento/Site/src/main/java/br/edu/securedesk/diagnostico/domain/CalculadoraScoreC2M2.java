@@ -10,7 +10,7 @@ import java.util.List;
  *
  * <ul>
  *   <li>MIL da função: maior nível k tal que TODAS as questões da função têm resposta ≥ k
- *       (equivale à menor resposta da função — uma única questão em MIL 0 trava a função em MIL 0).</li>
+ *       (equivale à menor resposta da função: uma única questão em MIL 0 trava a função em MIL 0).</li>
  *   <li>Score percentual da função: soma dos níveis respondidos / (3 × nº de questões) × 100.</li>
  *   <li>Score global: média dos scores das 6 funções; MIL global: média dos MILs das 6 funções.</li>
  *   <li>Toda resposta abaixo de MIL 2 gera um Gap priorizado por Impacto × Custo.</li>

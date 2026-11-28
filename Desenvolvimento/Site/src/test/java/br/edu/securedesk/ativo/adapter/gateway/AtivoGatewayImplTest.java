@@ -4,6 +4,7 @@ import br.edu.securedesk.ativo.domain.Ativo;
 import br.edu.securedesk.ativo.domain.TipoAtivo;
 import br.edu.securedesk.ativo.infrastructure.persistence.AtivoDataMapper;
 import br.edu.securedesk.ativo.infrastructure.persistence.JpaAtivoRepository;
+import br.edu.securedesk.core.infrastructure.persistence.JpaEmpresaRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -25,6 +26,9 @@ class AtivoGatewayImplTest {
 
     @Mock
     private JpaAtivoRepository jpaAtivoRepository;
+
+    @Mock
+    private JpaEmpresaRepository jpaEmpresaRepository;
 
     @InjectMocks
     private AtivoGatewayImpl ativoGateway;
@@ -178,5 +182,15 @@ class AtivoGatewayImplTest {
         ativoGateway.removerPorId(1L);
 
         verify(jpaAtivoRepository, times(1)).deleteById(1L);
+    }
+
+    @Test
+    @DisplayName("travarEmpresa deve invocar buscarPorIdComLock no repositório de empresas")
+    void travarEmpresa() {
+        when(jpaEmpresaRepository.buscarPorIdComLock(10L)).thenReturn(Optional.empty());
+
+        ativoGateway.travarEmpresa(10L);
+
+        verify(jpaEmpresaRepository, times(1)).buscarPorIdComLock(10L);
     }
 }

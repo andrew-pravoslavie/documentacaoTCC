@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════
-   SecureDesk — Design System (Tema Claro Profissional)
+   SecureDesk - Design System (Tema Claro Profissional)
    Protótipo TCC · FATEC Zona Leste · 2026
    ═══════════════════════════════════════════════ */
 
@@ -646,7 +646,7 @@ h5 { font-size: 14px; font-weight: 600; }
 .badge-gray { background: #F1F5F9; color: var(--text-secondary); }
 
 /* MIL badges */
-.mil-badge { font-weight: 700; font-size: 11px; padding: 3px 10px; border-radius: var(--radius-full); }
+.mil-badge { font-weight: 700; font-size: 11px; padding: 3px 10px; border-radius: var(--radius-full); white-space: nowrap; flex-shrink: 0; }
 .mil-0 { background: #FEE2E2; color: #DC2626; }
 .mil-1 { background: #FEF3C7; color: #D97706; }
 .mil-2 { background: #DBEAFE; color: #2563EB; }
@@ -1106,7 +1106,7 @@ tbody tr:hover {
 }
 
 /* ═══════════════════════════════════════════════
-   TEMA ESCURO — ativado por <html data-theme="dark"> (static/js/theme.js)
+   TEMA ESCURO - ativado por <html data-theme="dark"> (static/js/theme.js)
    Redefine os tokens; os componentes herdam as cores pelas variáveis.
    ═══════════════════════════════════════════════ */
 [data-theme="dark"] {

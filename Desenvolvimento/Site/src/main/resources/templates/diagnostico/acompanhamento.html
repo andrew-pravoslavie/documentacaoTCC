@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SecureDesk — Acompanhamento</title>
+  <title>SecureDesk - Acompanhamento</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/css/styles.css}">
   <style>
@@ -105,7 +105,7 @@
 
       <div th:if="${sucesso}" class="alert alert-success mb-24" role="status"><div th:text="${sucesso}">Diagnóstico concluído!</div></div>
       <div th:if="${!diagnosticoReal}" class="alert alert-warning mb-24" role="note">
-        <div><strong>Valores demonstrativos.</strong> A empresa ainda não concluiu um diagnóstico — <a th:href="@{/diagnostico}">responda ao questionário</a> para ver os scores reais.</div>
+        <div><strong>Valores demonstrativos.</strong> A empresa ainda não concluiu um diagnóstico; <a th:href="@{/diagnostico}">responda ao questionário</a> para ver os scores reais.</div>
       </div>
 
       <!-- Stats -->
@@ -265,7 +265,7 @@
               <div class="matrix-cell medium">
                 <div>
                   <div style="font-weight: 700; margin-bottom: 2px;">🔵 OPCIONAL</div>
-                  <div style="font-size: 10px;">—</div>
+                  <div style="font-size: 10px;">-</div>
                 </div>
               </div>
             </div>
@@ -281,7 +281,7 @@
                   <div>
                     <div style="font-weight: 700; margin-bottom: 2px;" th:text="${celula.quantidade} + (${celula.quantidade == 1} ? ' gap' : ' gaps')">3 gaps</div>
                     <div style="font-size: 10px;">
-                      <span th:if="${celula.quantidade == 0}">—</span>
+                      <span th:if="${celula.quantidade == 0}">-</span>
                       <th:block th:each="codigo : ${celula.codigos}"><span th:text="${codigo}">GV-01</span><br></th:block>
                       <span th:if="${celula.excedentes > 0}" th:text="'+' + ${celula.excedentes}">+2</span>
                     </div>

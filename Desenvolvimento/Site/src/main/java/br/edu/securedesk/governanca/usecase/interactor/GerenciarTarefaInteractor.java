@@ -1,5 +1,6 @@
 package br.edu.securedesk.governanca.usecase.interactor;
 
+import br.edu.securedesk.core.domain.AcessoEmpresaNegadoException;
 import br.edu.securedesk.governanca.domain.Evidencia;
 import br.edu.securedesk.governanca.domain.StatusTarefa;
 import br.edu.securedesk.governanca.domain.TarefaRemediacao;
@@ -64,17 +65,14 @@ public class GerenciarTarefaInteractor implements TarefaInputBoundary {
 
     @Override
     @Transactional(readOnly = true)
-    public TarefaResponseModel buscarPorId(Long id) {
-        TarefaRemediacao tarefa = tarefaGateway.buscarPorId(id)
-                .orElseThrow(() -> new NoSuchElementException("Tarefa de remediação não encontrada com id: " + id));
-        return TarefaResponseModel.fromDomain(tarefa);
+    public TarefaResponseModel buscarPorId(Long id, Long empresaId) {
+        return TarefaResponseModel.fromDomain(buscarDaEmpresa(id, empresaId));
     }
 
     @Override
     @Transactional
-    public TarefaResponseModel atualizar(Long id, TarefaRequestModel request) {
-        TarefaRemediacao existente = tarefaGateway.buscarPorId(id)
-                .orElseThrow(() -> new NoSuchElementException("Tarefa de remediação não encontrada com id: " + id));
+    public TarefaResponseModel atualizar(Long id, Long empresaId, TarefaRequestModel request) {
+        TarefaRemediacao existente = buscarDaEmpresa(id, empresaId);
 
         StatusTarefa novoStatus = request.status() != null ? request.status() : existente.getStatus();
         existente.setTitulo(request.titulo());
@@ -94,9 +92,8 @@ public class GerenciarTarefaInteractor implements TarefaInputBoundary {
 
     @Override
     @Transactional
-    public TarefaResponseModel alterarStatus(Long id, StatusTarefa novoStatus) {
-        TarefaRemediacao existente = tarefaGateway.buscarPorId(id)
-                .orElseThrow(() -> new NoSuchElementException("Tarefa de remediação não encontrada com id: " + id));
+    public TarefaResponseModel alterarStatus(Long id, Long empresaId, StatusTarefa novoStatus) {
+        TarefaRemediacao existente = buscarDaEmpresa(id, empresaId);
         existente.transicionarPara(novoStatus);
         TarefaRemediacao salva = tarefaGateway.salvar(existente);
         return TarefaResponseModel.fromDomain(salva);
@@ -104,9 +101,8 @@ public class GerenciarTarefaInteractor implements TarefaInputBoundary {
 
     @Override
     @Transactional
-    public TarefaResponseModel anexarEvidencia(Long tarefaId, EvidenciaRequestModel evidenciaRequest) {
-        TarefaRemediacao existente = tarefaGateway.buscarPorId(tarefaId)
-                .orElseThrow(() -> new NoSuchElementException("Tarefa de remediação não encontrada com id: " + tarefaId));
+    public TarefaResponseModel anexarEvidencia(Long tarefaId, Long empresaId, EvidenciaRequestModel evidenciaRequest) {
+        TarefaRemediacao existente = buscarDaEmpresa(tarefaId, empresaId);
 
         Evidencia novaEvidencia = new Evidencia(
                 null,
@@ -127,10 +123,17 @@ public class GerenciarTarefaInteractor implements TarefaInputBoundary {
 
     @Override
     @Transactional
-    public void excluir(Long id) {
-        if (tarefaGateway.buscarPorId(id).isEmpty()) {
-            throw new NoSuchElementException("Tarefa de remediação não encontrada com id: " + id);
-        }
+    public void excluir(Long id, Long empresaId) {
+        buscarDaEmpresa(id, empresaId);
         tarefaGateway.removerPorId(id);
+    }
+
+    private TarefaRemediacao buscarDaEmpresa(Long id, Long empresaId) {
+        TarefaRemediacao existente = tarefaGateway.buscarPorId(id)
+                .orElseThrow(() -> new NoSuchElementException("Tarefa de remediação não encontrada com id: " + id));
+        if (empresaId == null || !empresaId.equals(existente.getEmpresaId())) {
+            throw new AcessoEmpresaNegadoException();
+        }
+        return existente;
     }
 }

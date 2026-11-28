@@ -4,17 +4,22 @@ import br.edu.securedesk.core.domain.Empresa;
 import br.edu.securedesk.core.infrastructure.persistence.EmpresaDataMapper;
 import br.edu.securedesk.core.infrastructure.persistence.JpaEmpresaRepository;
 import br.edu.securedesk.core.usecase.boundary.output.EmpresaGateway;
-import org.springframework.stereotype.Component;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
 /**
  * Implementação do Gateway de persistência do Perfil da Empresa (Clean Architecture).
  */
-@Component
+@Repository
 public class EmpresaGatewayImpl implements EmpresaGateway {
 
     private final JpaEmpresaRepository jpaEmpresaRepository;
+
+    @PersistenceContext
+    private EntityManager entityManager;
 
     public EmpresaGatewayImpl(JpaEmpresaRepository jpaEmpresaRepository) {
         this.jpaEmpresaRepository = jpaEmpresaRepository;
@@ -23,6 +28,21 @@ public class EmpresaGatewayImpl implements EmpresaGateway {
     @Override
     public Empresa salvar(Empresa empresa) {
         return toDomain(jpaEmpresaRepository.save(toDataMapper(empresa)));
+    }
+
+    @Override
+    public Empresa inserir(Empresa empresa) {
+        EmpresaDataMapper mapper = toDataMapper(empresa);
+        try {
+            entityManager.persist(mapper);
+            entityManager.flush();
+            return toDomain(mapper);
+        } catch (RuntimeException ex) {
+            if (entityManager.contains(mapper)) {
+                entityManager.detach(mapper);
+            }
+            throw ex;
+        }
     }
 
     @Override

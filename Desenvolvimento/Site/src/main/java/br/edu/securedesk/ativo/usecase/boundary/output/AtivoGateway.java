@@ -20,4 +20,7 @@ public interface AtivoGateway {
     int somarQuantidadeAtivosPorEmpresa(Long empresaId);
 
     void removerPorId(Long id);
+
+    default void travarEmpresa(Long empresaId) {
+    }
 }
