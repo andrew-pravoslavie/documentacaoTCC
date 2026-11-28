@@ -67,7 +67,7 @@ Estes são os trabalhos mais parecidos com o nosso. A seção de **trabalhos cor
 |---|---|---|---|
 | ⭐ | **BENZ, M.; CHATTERJEE, D.** Calculated risk? A cybersecurity evaluation tool for SMEs. *Business Horizons*, v. 63, n. 4, p. 531–540, 2020. DOI 10.1016/j.bushor.2020.03.010. | Questionário online de 35 questões para PMEs se autoavaliarem nas 5 funções do NIST CSF 1.1. | Usam CSF 1.1 (sem Governar) e não têm escala de maturidade cumulativa. |
 | ⭐ | **BISTARELLI, S.; GEOLI, S.; LUCHINI, C.; MERCANTI, I.** Analysis and Study of a Cybersecurity Maturity Assessment System for SMEs. In: *ITASEC & SERICS 2025*. CEUR Workshop Proceedings, v. 3962, 2025. | Sistema de avaliação de maturidade para PMEs com base no NIST CSF 2.0 e no framework nacional italiano, com ferramenta web. | Contexto italiano; perfis atual/alvo em vez de MIL do C2M2. https://ceur-ws.org/Vol-3962/paper27.pdf |
-| ⭐ | **USP — Escola Politécnica (PCS3860), 2024.** Monografia: *Desenvolvimento de um Guia de Maturidade em Cibersegurança para PMEs com Soluções Open Source*. | Guia + ferramenta web de avaliação baseada no NIST CSF 2.0 para PMEs brasileiras, com plano de ação. | **Trabalho brasileiro mais próximo.** Ler com atenção para deixar claro o que o nosso acrescenta (C2M2/MIL cumulativo, trava de 100 ativos, kanban de remediação, políticas). Conferir autores no PDF. https://pcs.usp.br/pcspf/wp-content/uploads/sites/8/2024/12/Monografia_PCS3860_COOP_2024_Grupo_C23.pdf |
+| ⭐ | **USP — Escola Politécnica (PCS3860), 2024.** Monografia: *Desenvolvimento de um Guia de Maturidade em Cibersegurança para PMEs com Soluções Open Source*. | Guia + ferramenta web de avaliação baseada no NIST CSF 2.0 para PMEs brasileiras, com plano de ação. | **Trabalho brasileiro mais próximo** (autor: Rafael Yuji Yokowo). Ler com atenção para deixar claro o que o nosso acrescenta (C2M2/MIL cumulativo, trava de 100 ativos, kanban de remediação, políticas). Ver pré-fichamento. https://pcs.usp.br/pcspf/wp-content/uploads/sites/8/2024/12/Monografia_PCS3860_COOP_2024_Grupo_C23.pdf |
 | ○ | **ENISA. SME Cyber Resilience Maturity Assessment Model.** jul. 2026 (e a ferramenta de autoavaliação para PMEs de 2023). | Modelo e planilha de autoavaliação de maturidade para PMEs europeias. | Voltado à adequação ao Cyber Resilience Act; útil como comparação de formato. |
 | ○ | **Revista de Gestão e Projetos (Uninove).** Um framework para planejamento e gerenciamento de projetos de cibersegurança em pequenas e médias empresas (SECProject). | Framework brasileiro para planejar segurança econômica em PMEs. | Foco em gestão de projetos, não em diagnóstico de maturidade. https://periodicos.uninove.br/gep/article/view/23083 |
 
@@ -83,6 +83,26 @@ Estes são os trabalhos mais parecidos com o nosso. A seção de **trabalhos cor
 | ○ | **(memória)** BROOKE, J. SUS: a "quick and dirty" usability scale. 1996. | Só no TG2: o `Desenvolvimento/Site/docs/PLANO_TESTES.md` prevê medir usabilidade com SUS. |
 
 ---
+
+## 4.4 Segunda rodada de pesquisa (17/11/2026)
+
+Nesta rodada os documentos públicos foram **baixados e conferidos** (índice em [[LEIA-ME - Índice das Fontes]]), o que gerou dez pré-fichamentos e seis notas temáticas:
+
+| Nota | Serve a qual seção |
+|---|---|
+| [[Modelos de Maturidade e Baselines para PMEs (Comparativo)]] | 2.7 |
+| [[Trabalhos Correlatos (Quadro Comparativo)]] | 2.8 |
+| [[Design Science Research e Construção de Modelos de Maturidade]] | Cap. 3 |
+| [[LGPD e Regulação para Agentes de Pequeno Porte]] | 2.2 e 2.6 |
+| [[Dados e Evidências para Citar]] | Cap. 1 e 2.3 |
+| [[Normas de Apoio às Práticas do Instrumento]] | 4.2 e Apêndice A |
+
+**Correções a esta lista feitas pela conferência:**
+- A monografia da USP é de **Rafael Yuji Yokowo** (2024), Trabalho de Formatura da Escola Politécnica, em inglês, 83 p.
+- A revisão sistemática mais atual sobre PMEs é **Rombaldo Junior, Becker e Johnson (2026)**, *Journal of Cybersecurity* — acrescentada como leitura obrigatória ⭐.
+- Antecedentes brasileiros localizados: **Silva Neto, Alencar e Queiroz (2015)**, SBSI ⭐; **Netto e Silveira (2007)**, JISTEM (não conferido).
+- A **TIC Empresas 2025 não cobre microempresas** (1 a 9 pessoas ocupadas) e o texto do livro quase não detalha segurança por porte; os indicadores do módulo D precisam ser baixados no portal.
+- Novas fontes normativas úteis: NIST SP 800-61r3 (resposta a incidentes), NIST SP 800-63B-4 (senhas), Cyber Essentials v3.3, PPSI 2.0 (SGD/MGI), Essential Eight (Austrália), CMMC 2.0.
 
 ## 5. Lacunas que ainda precisam de busca
 

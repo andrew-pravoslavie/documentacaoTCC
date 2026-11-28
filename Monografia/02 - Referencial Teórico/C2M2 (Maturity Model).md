@@ -11,6 +11,9 @@ Desenvolvido pelo Departamento de Energia dos EUA (DOE) em colaboração com esp
 ---
 
 ## A Escala de Níveis de Indicador de Maturidade (MIL)
+> [!NOTE] Conferência com o texto do C2M2 (17/11/2026)
+> A Tabela 4 do C2M2 v2.1 (p. 25) descreve os níveis assim: **MIL0** — práticas não realizadas; **MIL1** — práticas iniciais realizadas, possivelmente *ad hoc*; **MIL2** — práticas **documentadas** e com **recursos adequados**; **MIL3** — atividades guiadas por **políticas**, com responsabilidade atribuída, pessoal capacitado e **eficácia avaliada e acompanhada**. Os nomes e as descrições da tabela abaixo são interpretação do grupo; ao redigir, citar a formulação do C2M2. Detalhes e citações no pré-fichamento `Fichamentos/Fichamento - C2M2 v2.1 (DOE, 2022)`.
+
 
 | Nível | Nome | Descrição Operacional | Característica em PMEs |
 | :---: | :--- | :--- | :--- |

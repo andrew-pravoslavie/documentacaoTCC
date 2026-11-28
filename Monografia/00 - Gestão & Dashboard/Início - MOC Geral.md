@@ -19,6 +19,10 @@ tags: [dashboard, tcc, moc]
 - [[Cronograma & Entregas TG1]] — Linha do tempo, prazos e entregáveis da Fatec.
 - [[Plano de Escrita da Monografia]] — O que escrever em cada capítulo, com fontes, responsáveis e sequência de trabalho.
 - [[Levantamento de Fontes (nov-2026)]] — Fontes pesquisadas (normas, dados, artigos e trabalhos correlatos) a fichar.
+- [[Dados e Evidências para Citar]] — Números e afirmações já conferidos na fonte, e o que ainda falta localizar.
+- [[Trabalhos Correlatos (Quadro Comparativo)]] · [[Modelos de Maturidade e Baselines para PMEs (Comparativo)]] — Estado da arte e posicionamento do nosso modelo.
+- [[Design Science Research e Construção de Modelos de Maturidade]] · [[LGPD e Regulação para Agentes de Pequeno Porte]] · [[Normas de Apoio às Práticas do Instrumento]] — Notas temáticas de apoio.
+- [[LEIA-ME - Índice das Fontes]] — PDFs das fontes públicas salvos no vault; pré-fichamentos em `02 - Referencial Teórico/Fichamentos`.
 - [[Equipe & Atribuições]] — Divisão de papéis e responsabilidades dos 4 integrantes.
 - [[Atas de Reuniões/Template - Ata de Reunião|Template de Ata de Reunião]] | [[Atas de Reuniões/2026-09-XX - Alinhamento com Orientador|Reunião de Alinhamento]]
 
