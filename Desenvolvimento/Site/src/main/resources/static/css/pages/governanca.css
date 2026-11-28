@@ -1,0 +1,434 @@
+/* ==========================================================================
+   SecureDesk - Governança Operacional (/governanca)
+   Estilos específicos do Kanban de remediação e anexos de evidências.
+   ========================================================================== */
+
+/* Botão compacto de ação nos cards (candidato a styles.css) */
+.btn-xs {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  gap: 4px;
+}
+.btn-xs svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Alertas de flash com ícone alinhado */
+.alert-banner svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.alert-banner.alert-success svg { color: var(--success); }
+.alert-banner.alert-error svg { color: var(--danger); }
+
+/* Destaque numérico quando há atraso */
+.stat-card .stat-value.is-danger {
+  color: var(--danger);
+}
+
+/* Barra de filtros técnica */
+.gov-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.gov-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.gov-filter-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.gov-filters {
+  flex-wrap: wrap;
+}
+.gov-filters .nist-badge {
+  height: 16px;
+  padding: 0 4px;
+  font-size: 10px;
+}
+
+/* Colunas e estado vazio */
+.kanban-empty {
+  padding: 28px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Card de tarefa estilo console GRC / Linear */
+.kanban-card {
+  position: relative;
+  padding: 11px 12px 11px 15px;
+  margin-bottom: 8px;
+  cursor: default;
+}
+.kanban-card .priority-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: var(--radius) 0 0 var(--radius);
+  background: var(--border-strong);
+}
+.kanban-card .priority-bar.p-critica { background: var(--danger); }
+.kanban-card .priority-bar.p-alta { background: var(--warning); }
+.kanban-card .priority-bar.p-media { background: var(--accent); }
+.kanban-card .priority-bar.p-baixa { background: var(--success); }
+
+.kanban-card.concluida {
+  background: var(--surface-alt);
+}
+.kanban-card.concluida .card-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.gov-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.gov-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.evidence-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.evidence-tag .icon {
+  width: 11px;
+  height: 11px;
+}
+
+.kanban-card .card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+  line-height: 1.38;
+}
+.kanban-card .card-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 2px 0 8px;
+  line-height: 1.45;
+}
+
+.kanban-card .card-footer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-light);
+}
+.kanban-card .card-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.kanban-card .card-date .icon {
+  width: 12px;
+  height: 12px;
+  vertical-align: 0;
+}
+.kanban-card .card-date.is-overdue {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.kanban-card .card-assignee {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+/* Ações de movimentação e CRUD */
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.card-actions form {
+  display: inline;
+  margin: 0;
+}
+
+/* Gaveta de evidências por tarefa */
+.card-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 5px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.card-expand-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+  border-color: var(--border-light);
+}
+.card-expand-btn .expand-chevron {
+  display: inline-flex;
+  align-items: center;
+}
+.card-expand-btn .expand-chevron .icon {
+  width: 12px;
+  height: 12px;
+  vertical-align: 0;
+  transition: transform var(--transition);
+}
+.kanban-card.expanded .card-expand-btn .expand-chevron .icon {
+  transform: rotate(90deg);
+}
+.card-expand-btn .expand-count {
+  margin-left: auto;
+  font-size: 10.5px;
+  padding: 0 5px;
+  line-height: 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+}
+
+.card-evidence {
+  display: none;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.kanban-card.expanded .card-evidence {
+  display: block;
+  animation: fadeIn 0.15s ease;
+}
+.card-evidence-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.evidence-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.evidence-file {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  font-size: 11.5px;
+  color: var(--text);
+  transition: border-color var(--transition), background var(--transition);
+}
+.evidence-file:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+.evidence-file .ef-icon {
+  display: inline-flex;
+  color: var(--text-muted);
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+.evidence-file .ef-icon .icon {
+  width: 14px;
+  height: 14px;
+  vertical-align: 0;
+}
+.evidence-file .ef-body {
+  flex: 1;
+  min-width: 0;
+}
+.evidence-file .ef-name {
+  display: block;
+  font-weight: 500;
+  word-break: break-word;
+}
+.evidence-file .ef-desc {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+.evidence-file .ef-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.evidence-file .ef-dl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.evidence-file .ef-dl:hover {
+  background: var(--surface);
+  color: var(--accent);
+  text-decoration: none;
+}
+.evidence-file .ef-dl .icon {
+  width: 13px;
+  height: 13px;
+  vertical-align: 0;
+}
+
+/* Formulário discreto de upload */
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.upload-form input[type="file"] {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  width: 100%;
+}
+.upload-form input[type="file"]::file-selector-button {
+  height: 22px;
+  padding: 0 8px;
+  margin-right: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.upload-form input[type="file"]::file-selector-button:hover {
+  background: var(--surface-hover);
+}
+.upload-form-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.upload-form .form-input {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Lista de tarefas canceladas */
+.cancel-list {
+  margin-top: 24px;
+}
+.cancel-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.cancel-item-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.cancel-item .card-actions {
+  margin-top: 0;
+}
+
+/* Grid auxiliar no modal */
+.gov-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 560px) {
+  .gov-form-row {
+    grid-template-columns: 1fr;
+  }
+}

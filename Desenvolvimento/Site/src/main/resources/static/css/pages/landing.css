@@ -1,0 +1,926 @@
+/* ==========================================================================
+   SecureDesk - Landing Page Institucional / Console GRC (core/index.html)
+   Carregado após styles.css (herda tokens.css, botões, badges NIST/MIL,
+   barras de progresso e utilitários tipográficos). Zero gradientes ou glows.
+   ========================================================================== */
+
+.landing-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ── BARRA SUPERIOR ── */
+.landing-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: var(--topbar-height);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.landing-header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.landing-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.landing-brand:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.landing-brand .brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius);
+  background: var(--sidebar-bg);
+  border: 1px solid var(--sidebar-border);
+  color: var(--sidebar-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.landing-brand .brand-mark svg {
+  width: 15px;
+  height: 15px;
+}
+
+.landing-brand .brand-name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.landing-brand .brand-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--border-strong);
+}
+
+.landing-brand .brand-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.landing-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-left: auto;
+}
+
+.landing-nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+.landing-nav-links a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.landing-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ── HERO ASSIMÉTRICO ── */
+.landing-hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 56px 0 64px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  margin-bottom: 18px;
+}
+
+.hero-copy h1 {
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.hero-lead {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 560px;
+  margin-bottom: 26px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.hero-specs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+.hero-spec-item {
+  padding: 12px 14px;
+  border-right: 1px solid var(--border);
+}
+.hero-spec-item:last-child {
+  border-right: none;
+}
+
+.hero-spec-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 3px;
+}
+
+.hero-spec-label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+/* ── CONSOLE DE TELEMETRIA GRC (DIREITA DO HERO) ── */
+.telemetry-console {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.console-topbar {
+  background: var(--sidebar-bg);
+  border-bottom: 1px solid var(--sidebar-border);
+  color: var(--sidebar-text);
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.console-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sidebar-text-strong);
+}
+
+.console-env {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  color: var(--sidebar-accent);
+  border: 1px solid var(--sidebar-border);
+  background: var(--sidebar-active);
+  border-radius: var(--radius-sm);
+  padding: 2px 7px;
+}
+
+.console-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.console-kpi {
+  padding: 12px 14px;
+  border-right: 1px solid var(--border);
+}
+.console-kpi:last-child {
+  border-right: none;
+}
+
+.console-kpi-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.console-kpi-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.console-kpi-val {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.console-kpi-sub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.console-table-head {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr 1.2fr;
+  gap: 10px;
+  padding: 7px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.console-table-head span:last-child {
+  text-align: right;
+}
+
+.console-rows {
+  background: var(--surface);
+}
+
+.console-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr 1.2fr;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 12.5px;
+}
+.console-row:last-child {
+  border-bottom: none;
+}
+
+.console-fn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--text);
+  min-width: 0;
+}
+
+.console-controls {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.console-metric {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.console-metric .progress-bar {
+  width: 64px;
+  flex-shrink: 0;
+}
+
+.console-pct {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  width: 32px;
+  text-align: right;
+}
+
+.fill-67 { width: 67%; }
+.fill-72 { width: 72%; }
+.fill-54 { width: 54%; }
+.fill-42 { width: 42%; }
+.fill-38 { width: 38%; }
+.fill-75 { width: 75%; }
+
+.console-queue {
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+  padding: 10px 14px;
+}
+
+.console-queue-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.console-queue-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 4px 0;
+}
+.console-queue-item .queue-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+/* ── SEÇÕES GERAIS ── */
+.landing-section {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.landing-section.surface {
+  background: var(--surface);
+}
+
+.landing-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.landing-section-head .head-main {
+  max-width: 680px;
+}
+
+.landing-section-head .eyebrow {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.landing-section-head h2 {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.landing-section-head p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.landing-section-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.landing-section.surface .landing-section-meta {
+  background: var(--surface-alt);
+}
+
+/* ── MÓDULOS OPERACIONAIS (GRADE 2x2 COM BORDAS DE 1PX) ── */
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.module-cell {
+  padding: 24px 26px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.module-cell:nth-child(2n) {
+  border-right: none;
+}
+.module-cell:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+
+.module-cell-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.module-icon-box {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.module-icon-box .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.module-cell h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.module-cell p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.module-specs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+/* ── GRADE DAS 6 FUNÇÕES NIST CSF 2.0 ── */
+.nist-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.nist-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color var(--transition);
+}
+.nist-card:hover {
+  border-color: var(--border-strong);
+}
+
+.nist-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nist-icon-wrap {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+.nist-icon-wrap .icon {
+  width: 16px;
+  height: 16px;
+}
+.nist-card.gv .nist-icon-wrap { color: var(--nist-govern); background: var(--nist-govern-bg); border-color: color-mix(in srgb, var(--nist-govern) 28%, transparent); }
+.nist-card.id .nist-icon-wrap { color: var(--nist-identify); background: var(--nist-identify-bg); border-color: color-mix(in srgb, var(--nist-identify) 28%, transparent); }
+.nist-card.pr .nist-icon-wrap { color: var(--nist-protect); background: var(--nist-protect-bg); border-color: color-mix(in srgb, var(--nist-protect) 28%, transparent); }
+.nist-card.de .nist-icon-wrap { color: var(--nist-detect); background: var(--nist-detect-bg); border-color: color-mix(in srgb, var(--nist-detect) 28%, transparent); }
+.nist-card.rs .nist-icon-wrap { color: var(--nist-respond); background: var(--nist-respond-bg); border-color: color-mix(in srgb, var(--nist-respond) 28%, transparent); }
+.nist-card.rc .nist-icon-wrap { color: var(--nist-recover); background: var(--nist-recover-bg); border-color: color-mix(in srgb, var(--nist-recover) 28%, transparent); }
+
+.nist-card h3 {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.nist-card p {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.nist-card-codes {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  padding-top: 8px;
+  border-top: 1px solid var(--border-light);
+}
+
+/* ── ESCALA DE MATURIDADE C2M2 (MIL 0 A MIL 3) ── */
+.mil-subsection {
+  margin-top: 36px;
+}
+
+.mil-subsection-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.mil-subsection-header h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mil-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.mil-cell {
+  padding: 18px 20px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mil-cell:last-child {
+  border-right: none;
+}
+
+.mil-cell.target {
+  background: var(--accent-subtle);
+}
+
+.mil-cell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mil-score-ref {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.mil-cell h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mil-cell p {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.mil-cell-foot {
+  padding-top: 8px;
+  border-top: 1px solid var(--border-light);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.mil-cell.target .mil-cell-foot {
+  border-top-color: var(--accent-border);
+  color: var(--accent);
+}
+
+/* ── ARQUITETURA INSTITUCIONAL E PROJETO ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+}
+
+.arch-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.arch-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+.arch-item:last-child {
+  border-bottom: none;
+}
+
+.arch-icon {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.arch-icon .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.arch-item h4 {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.arch-item p {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.team-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.team-member {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+}
+
+.team-member-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.team-member-role {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.about-body-copy {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ── FAIXA OPERACIONAL DE ACESSO (CTA SÓBRIO) ── */
+.cta-panel {
+  margin-top: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.cta-panel h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.cta-panel p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  max-width: 620px;
+}
+
+.cta-panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── RODAPÉ INSTITUCIONAL ── */
+.landing-footer {
+  background: var(--surface);
+  padding: 28px 0;
+}
+
+.landing-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.landing-footer-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.landing-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+}
+
+.landing-footer-links a {
+  color: var(--text-secondary);
+}
+.landing-footer-links a:hover {
+  color: var(--text);
+}
+
+/* ── RESPONSIVO ── */
+@media (max-width: 1080px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .nist-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .mil-matrix {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mil-cell:nth-child(2) {
+    border-right: none;
+  }
+  .mil-cell:nth-child(-n+2) {
+    border-bottom: 1px solid var(--border);
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .landing-shell {
+    padding: 0 16px;
+  }
+  .landing-nav-links,
+  .landing-brand .brand-sep,
+  .landing-brand .brand-meta {
+    display: none;
+  }
+  .landing-hero {
+    padding: 36px 0 44px;
+  }
+  .hero-specs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-spec-item:nth-child(2) {
+    border-right: none;
+  }
+  .hero-spec-item:nth-child(-n+2) {
+    border-bottom: 1px solid var(--border);
+  }
+  .console-kpis {
+    grid-template-columns: 1fr;
+  }
+  .console-kpi {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .console-kpi:last-child {
+    border-bottom: none;
+  }
+  .console-table-head,
+  .console-row {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .console-table-head span:nth-child(2),
+  .console-controls {
+    display: none;
+  }
+  .modules-grid {
+    grid-template-columns: 1fr;
+  }
+  .module-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .module-cell:last-child {
+    border-bottom: none;
+  }
+  .nist-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mil-matrix {
+    grid-template-columns: 1fr;
+  }
+  .mil-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .mil-cell:last-child {
+    border-bottom: none;
+  }
+  .team-list {
+    grid-template-columns: 1fr;
+  }
+}

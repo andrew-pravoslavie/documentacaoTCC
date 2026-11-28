@@ -4,788 +4,530 @@
   <meta charset="UTF-8">
   <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SecureDesk - Segurança Digital para Pequenos Parques Tecnológicos</title>
-  <meta name="description" content="Plataforma de governança progressiva de segurança da informação para PMEs com pequenos parques tecnológicos. Baseado no NIST CSF 2.0 e C2M2/MIL.">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      line-height: 1.65;
-      color: #1E293B;
-      background: #FFFFFF;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { text-decoration: none; color: inherit; }
-
-    /* ── NAV ── */
-    .landing-nav {
-      position: fixed; top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 16px 40px;
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(255,255,255,0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(226,232,240,0.7);
-      transition: all 0.3s;
-    }
-
-    .landing-nav .nav-brand {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 700; font-size: 18px; color: #1E3A5F;
-    }
-
-    .landing-nav .nav-brand .icon-box {
-      width: 34px; height: 34px;
-      background: linear-gradient(135deg, #1E3A5F, #0891B2);
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-    }
-
-    .nav-links { display: flex; align-items: center; gap: 32px; }
-    .nav-links a {
-      font-size: 14px; font-weight: 500; color: #475569;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: #1E3A5F; }
-
-    .nav-cta {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 9px 22px;
-      background: #1E3A5F;
-      color: #fff;
-      border-radius: 8px;
-      font-weight: 600; font-size: 13.5px;
-      transition: all 0.2s;
-    }
-    .nav-cta:hover {
-      background: #2563EB;
-      box-shadow: 0 4px 16px rgba(37,99,235,0.35);
-      transform: translateY(-1px);
-      color: #fff;
-    }
-
-    /* ── HERO ── */
-    .hero {
-      padding: 140px 40px 100px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%);
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(circle at 20% 50%, rgba(8,145,178,0.08) 0%, transparent 50%),
-        radial-gradient(circle at 80% 30%, rgba(37,99,235,0.08) 0%, transparent 50%);
-      pointer-events: none;
-    }
-
-    /* Animated grid background */
-    .hero::after {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 70%);
-      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-content { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; }
-
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 16px;
-      background: rgba(37,99,235,0.08);
-      border: 1px solid rgba(37,99,235,0.15);
-      border-radius: 100px;
-      font-size: 12.5px; font-weight: 600; color: #2563EB;
-      margin-bottom: 28px;
-      animation: fadeIn 0.6s ease;
-    }
-
-    .hero-badge .dot {
-      width: 6px; height: 6px;
-      background: #2563EB;
-      border-radius: 50%;
-      animation: pulse 2s ease infinite;
-    }
-
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 52px);
-      font-weight: 800;
-      color: #0F172A;
-      line-height: 1.15;
-      margin-bottom: 20px;
-      letter-spacing: -0.02em;
-      animation: fadeIn 0.6s ease 0.1s both;
-    }
-
-    .hero h1 .gradient-text {
-      background: linear-gradient(135deg, #1E3A5F, #0891B2);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero p {
-      font-size: 17px;
-      color: #475569;
-      max-width: 600px;
-      margin: 0 auto 36px;
-      line-height: 1.7;
-      animation: fadeIn 0.6s ease 0.2s both;
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      animation: fadeIn 0.6s ease 0.3s both;
-    }
-
-    .hero-btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 14px 32px;
-      background: linear-gradient(135deg, #1E3A5F, #2563EB);
-      color: #fff;
-      border-radius: 10px;
-      font-weight: 700; font-size: 15px;
-      transition: all 0.25s;
-      box-shadow: 0 4px 16px rgba(30,58,95,0.25);
-    }
-    .hero-btn-primary:hover {
-      color: #FFFFFF;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(30,58,95,0.35);
-    }
-
-    .hero-btn-secondary {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 14px 28px;
-      background: #fff;
-      color: #1E3A5F;
-      border: 1.5px solid #E2E8F0;
-      border-radius: 10px;
-      font-weight: 600; font-size: 15px;
-      transition: all 0.25s;
-    }
-    .hero-btn-secondary:hover {
-      border-color: #2563EB;
-      color: #2563EB;
-      box-shadow: 0 4px 12px rgba(37,99,235,0.1);
-    }
-
-    .hero-stats {
-      display: flex;
-      justify-content: center;
-      gap: 48px;
-      margin-top: 56px;
-      animation: fadeIn 0.6s ease 0.4s both;
-    }
-
-    .hero-stat .number {
-      font-size: 28px;
-      font-weight: 800;
-      color: #0F172A;
-    }
-    .hero-stat .label {
-      font-size: 13px;
-      color: #64748B;
-      font-weight: 500;
-    }
-
-    /* ── FRAMEWORK SECTION ── */
-    .section {
-      padding: 80px 40px;
-    }
-    .section-alt { background: #F8FAFC; }
-
-    .section-header {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 52px;
-    }
-    .section-header .overline {
-      font-size: 11px; font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #2563EB;
-      margin-bottom: 12px;
-    }
-    .section-header h2 {
-      font-size: clamp(24px, 3.5vw, 34px);
-      font-weight: 700;
-      color: #0F172A;
-      margin-bottom: 14px;
-      letter-spacing: -0.01em;
-    }
-    .section-header p {
-      font-size: 16px;
-      color: #64748B;
-      line-height: 1.7;
-    }
-
-    /* Feature Cards */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .feature-card {
-      background: #fff;
-      border: 1px solid #E2E8F0;
-      border-radius: 14px;
-      padding: 28px 26px;
-      transition: all 0.3s;
-      position: relative;
-      overflow: hidden;
-    }
-    .feature-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 3px;
-      border-radius: 14px 14px 0 0;
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    .feature-card:hover {
-      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-      transform: translateY(-3px);
-      border-color: transparent;
-    }
-    .feature-card:hover::before { opacity: 1; }
-
-    .feature-card.f1::before { background: linear-gradient(90deg, #7C3AED, #A855F7); }
-    .feature-card.f2::before { background: linear-gradient(90deg, #2563EB, #3B82F6); }
-    .feature-card.f3::before { background: linear-gradient(90deg, #059669, #10B981); }
-    .feature-card.f4::before { background: linear-gradient(90deg, #D97706, #F59E0B); }
-
-    .feature-icon {
-      width: 48px; height: 48px;
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 18px;
-    }
-    .feature-card.f1 .feature-icon { background: #F3E8FF; color: #7C3AED; }
-    .feature-card.f2 .feature-icon { background: #DBEAFE; color: #2563EB; }
-    .feature-card.f3 .feature-icon { background: #D1FAE5; color: #059669; }
-    .feature-card.f4 .feature-icon { background: #FEF3C7; color: #D97706; }
-
-    .feature-card .feature-tag {
-      font-size: 10px; font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .feature-card.f1 .feature-tag { color: #7C3AED; }
-    .feature-card.f2 .feature-tag { color: #2563EB; }
-    .feature-card.f3 .feature-tag { color: #059669; }
-    .feature-card.f4 .feature-tag { color: #D97706; }
-
-    .feature-card h3 {
-      font-size: 17px;
-      font-weight: 700;
-      color: #0F172A;
-      margin-bottom: 8px;
-    }
-    .feature-card p {
-      font-size: 14px;
-      color: #64748B;
-      line-height: 1.6;
-    }
-
-    /* ── FRAMEWORK PILLARS ── */
-    .framework-visual {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 12px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .pillar {
-      text-align: center;
-      padding: 24px 10px;
-      border-radius: 12px;
-      border: 1px solid #E2E8F0;
-      background: #fff;
-      transition: all 0.3s;
-    }
-    .pillar:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-    }
-
-    .pillar .pillar-icon {
-      width: 44px; height: 44px;
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 12px;
-      font-size: 20px;
-    }
-
-    .pillar.gv .pillar-icon { background: #F3E8FF; }
-    .pillar.id .pillar-icon { background: #DBEAFE; }
-    .pillar.pr .pillar-icon { background: #D1FAE5; }
-    .pillar.de .pillar-icon { background: #FEF3C7; }
-    .pillar.rs .pillar-icon { background: #FEE2E2; }
-    .pillar.rc .pillar-icon { background: #CCFBF1; }
-
-    .pillar .pillar-code {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-    .pillar.gv .pillar-code { color: #7C3AED; }
-    .pillar.id .pillar-code { color: #2563EB; }
-    .pillar.pr .pillar-code { color: #059669; }
-    .pillar.de .pillar-code { color: #D97706; }
-    .pillar.rs .pillar-code { color: #DC2626; }
-    .pillar.rc .pillar-code { color: #0891B2; }
-
-    .pillar .pillar-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: #1E293B;
-    }
-
-    /* ── MIL LEVELS ── */
-    .mil-levels {
-      display: flex;
-      gap: 16px;
-      max-width: 900px;
-      margin: 40px auto 0;
-      justify-content: center;
-    }
-
-    .mil-level {
-      flex: 1;
-      max-width: 210px;
-      padding: 18px;
-      border-radius: 10px;
-      border: 1px solid #E2E8F0;
-      background: #fff;
-      text-align: center;
-      transition: all 0.3s;
-    }
-    .mil-level:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-
-    .mil-level .level-num {
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-    .mil-level.l0 .level-num { color: #EF4444; }
-    .mil-level.l1 .level-num { color: #F59E0B; }
-    .mil-level.l2 .level-num { color: #2563EB; }
-    .mil-level.l3 .level-num { color: #10B981; }
-
-    .mil-level .level-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #475569;
-      margin-bottom: 6px;
-    }
-    .mil-level .level-desc {
-      font-size: 11.5px;
-      color: #94A3B8;
-      line-height: 1.5;
-    }
-
-    .mil-level.l2 {
-      border-color: #2563EB;
-      background: linear-gradient(180deg, #EFF6FF, #fff);
-    }
-
-    .mil-recommended {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      color: #2563EB;
-      background: #DBEAFE;
-      padding: 2px 8px;
-      border-radius: 100px;
-      margin-top: 8px;
-      letter-spacing: 0.04em;
-    }
-
-    /* ── CTA ── */
-    .cta-section {
-      padding: 80px 40px;
-      text-align: center;
-      background: linear-gradient(135deg, #1E3A5F 0%, #1E40AF 50%, #0891B2 100%);
-      color: #fff;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta-section::before {
-      content: '';
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(circle at 30% 20%, rgba(255,255,255,0.08) 0%, transparent 50%),
-        radial-gradient(circle at 70% 80%, rgba(255,255,255,0.06) 0%, transparent 50%);
-    }
-
-    .cta-content { position: relative; z-index: 1; }
-
-    .cta-section h2 {
-      font-size: clamp(24px, 3.5vw, 36px);
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 14px;
-    }
-    .cta-section p {
-      font-size: 16px;
-      color: rgba(255,255,255,0.8);
-      max-width: 500px;
-      margin: 0 auto 32px;
-    }
-
-    .cta-btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 14px 32px;
-      background: #fff;
-      color: #1E3A5F;
-      border-radius: 10px;
-      font-weight: 700; font-size: 15px;
-      transition: all 0.25s;
-    }
-    .cta-btn:hover {
-      color: #1E3A5F;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(0,0,0,0.2);
-    }
-
-    /* ── FOOTER ── */
-    .landing-footer {
-      padding: 40px;
-      text-align: center;
-      border-top: 1px solid #E2E8F0;
-      background: #F8FAFC;
-    }
-    .landing-footer p {
-      font-size: 13px;
-      color: #94A3B8;
-    }
-    .landing-footer a { color: #2563EB; }
-
-    /* ── BOTÃO DE TEMA ── */
-    .theme-toggle {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 38px; height: 38px; margin-left: 16px; flex-shrink: 0;
-      border: 1.5px solid #E2E8F0; border-radius: 8px;
-      background: #fff; color: #475569; cursor: pointer;
-      transition: all 0.2s;
-    }
-    .theme-toggle:hover { border-color: #2563EB; color: #2563EB; }
-    .theme-toggle:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
-    .theme-toggle .icon-sun { display: none; }
-    .nav-links { margin-left: auto; }
-
-    /* ── TEMA ESCURO (html[data-theme="dark"], ver /js/theme.js) ── */
-    [data-theme="dark"] { color-scheme: dark; }
-    [data-theme="dark"] body { background: #0B1220; color: #E5E7EB; }
-    [data-theme="dark"] .landing-nav { background: rgba(11,18,32,0.85); border-bottom-color: rgba(38,50,68,0.8); }
-    [data-theme="dark"] .landing-nav .nav-brand { color: #E5E7EB; }
-    [data-theme="dark"] .nav-links a { color: #B6C2D1; }
-    [data-theme="dark"] .nav-links a:hover { color: #FFFFFF; }
-    [data-theme="dark"] .nav-links a.nav-cta { background: #2563EB; color: #FFFFFF; }
-    [data-theme="dark"] .nav-links a.nav-cta:hover { background: #1D4ED8; }
-    [data-theme="dark"] .theme-toggle { background: #111827; border-color: #263244; color: #FBBF24; }
-    [data-theme="dark"] .theme-toggle:hover { border-color: #60A5FA; }
-    [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
-    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
-    [data-theme="dark"] .hero { background: linear-gradient(180deg, #111C33 0%, #0B1220 100%); }
-    [data-theme="dark"] .hero-badge { background: rgba(96,165,250,0.12); border-color: rgba(96,165,250,0.25); color: #93C5FD; }
-    [data-theme="dark"] .hero-badge .dot { background: #60A5FA; }
-    [data-theme="dark"] .hero h1,
-    [data-theme="dark"] .hero-stat .number,
-    [data-theme="dark"] .section-header h2,
-    [data-theme="dark"] .feature-card h3,
-    [data-theme="dark"] .pillar .pillar-name { color: #F1F5F9; }
-    [data-theme="dark"] .hero h1 .gradient-text { background: linear-gradient(135deg, #60A5FA, #22D3EE); -webkit-background-clip: text; background-clip: text; }
-    [data-theme="dark"] .hero p,
-    [data-theme="dark"] .hero-stat .label,
-    [data-theme="dark"] .section-header p,
-    [data-theme="dark"] .feature-card p,
-    [data-theme="dark"] .mil-level .level-label { color: #B6C2D1; }
-    [data-theme="dark"] .mil-level .level-desc,
-    [data-theme="dark"] .landing-footer p { color: #8391A7; }
-    [data-theme="dark"] .section-header .overline,
-    [data-theme="dark"] .landing-footer a { color: #60A5FA; }
-    [data-theme="dark"] .hero-btn-secondary { background: #111827; color: #E5E7EB; border-color: #263244; }
-    [data-theme="dark"] .hero-btn-secondary:hover { border-color: #60A5FA; color: #93C5FD; }
-    [data-theme="dark"] .section-alt,
-    [data-theme="dark"] .landing-footer { background: #0F172A; }
-    [data-theme="dark"] .landing-footer { border-top-color: #263244; }
-    [data-theme="dark"] .feature-card,
-    [data-theme="dark"] .pillar,
-    [data-theme="dark"] .mil-level { background: #111827; border-color: #263244; }
-    [data-theme="dark"] .mil-level.l2 { border-color: #3B82F6; background: linear-gradient(180deg, #172554, #111827); }
-    [data-theme="dark"] .mil-recommended { background: #1E3A8A; color: #BFDBFE; }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      .features-grid { grid-template-columns: 1fr; }
-      .framework-visual { grid-template-columns: repeat(3, 1fr); }
-      .mil-levels { flex-wrap: wrap; }
-      .hero-stats { gap: 28px; flex-wrap: wrap; }
-    }
-    @media (max-width: 600px) {
-      .landing-nav { padding: 14px 20px; }
-      .nav-links { display: none; }
-      .hero { padding: 120px 20px 60px; }
-      .section { padding: 50px 20px; }
-      .framework-visual { grid-template-columns: repeat(2, 1fr); }
-      .hero-actions { flex-direction: column; }
-    }
-  </style>
+  <title>SecureDesk - Governança de Segurança da Informação para PMEs</title>
+  <meta name="description" content="Plataforma de governança e maturidade em segurança da informação para PMEs com pequenos parques tecnológicos (até 100 ativos). Baseada no NIST CSF 2.0, C2M2/MIL e LGPD.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <link rel="stylesheet" th:href="@{/css/pages/landing.css}">
 </head>
 <body>
 
-  <!-- NAVIGATION -->
-  <nav class="landing-nav">
-    <a th:href="@{/}" class="nav-brand">
-      <div class="icon-box">
-        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        </svg>
-      </div>
-      SecureDesk
-    </a>
-    <div class="nav-links">
-      <a href="#funcionalidades">Funcionalidades</a>
-      <a href="#framework">Framework</a>
-      <a href="#sobre">Sobre</a>
-      <a th:href="@{/login}" class="nav-cta">
-        Acessar Plataforma
-        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  <!-- BARRA SUPERIOR -->
+  <header class="landing-header">
+    <div class="landing-shell landing-header-inner">
+      <a th:href="@{/}" class="landing-brand">
+        <span class="brand-mark">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M12 8v6"/>
+          </svg>
+        </span>
+        <span class="brand-name">SecureDesk</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-meta">GRC · NIST CSF 2.0</span>
       </a>
-    </div>
-    <!-- Fora de .nav-links para continuar visível no mobile, onde os links são ocultados -->
-    <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Ativar modo escuro" title="Ativar modo escuro">
-      <svg class="icon-moon" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-      <svg class="icon-sun" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-    </button>
-  </nav>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-content">
-      <div class="hero-badge">
-        <span class="dot"></span>
-        Protótipo TCC · FATEC Zona Leste 2026
-      </div>
-      <h1>Governança de <span class="gradient-text">Segurança Digital</span> para Pequenos Parques Tecnológicos</h1>
-      <p>Diagnóstico, acompanhamento e remediação de segurança da informação para PMEs com até 100 dispositivos. Baseado no framework híbrido NIST CSF 2.0 × C2M2/MIL.</p>
-      <div class="hero-actions">
-        <a th:href="@{/login}" class="hero-btn-primary">
-          Começar Diagnóstico Gratuito
-          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <a href="#funcionalidades" class="hero-btn-secondary">
-          Conhecer a Plataforma
+      <nav class="landing-nav-links" aria-label="Seções institucionais">
+        <a href="#funcionalidades">Módulos</a>
+        <a href="#framework">NIST CSF 2.0</a>
+        <a href="#maturidade">Escala C2M2</a>
+        <a href="#sobre">Arquitetura</a>
+      </nav>
+
+      <div class="landing-header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Ativar modo escuro" title="Ativar modo escuro">
+          <svg class="icon-moon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+        <a th:href="@{/login}" class="btn btn-primary">
+          Acessar Plataforma
+          <svg th:replace="~{fragments/icons :: icon('arrow-right')}"></svg>
         </a>
       </div>
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <div class="number">6</div>
-          <div class="label">Funções NIST avaliadas</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO ASSIMÉTRICO: PROPOSTA DE VALOR + CONSOLE DE TELEMETRIA GRC -->
+    <section class="landing-hero">
+      <div class="landing-shell hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="status-dot info"></span>
+            <span>Governança GRC · Pequenos Parques Tecnológicos</span>
+          </div>
+          <h1>Gestão estruturada de maturidade em cibersegurança para PMEs</h1>
+          <p class="hero-lead">
+            Inventário controlado de até 100 ativos de TI, diagnóstico aderente ao NIST CSF 2.0,
+            nivelamento objetivo C2M2 (MIL 0–3), Kanban operacional com evidências e políticas alinhadas à LGPD.
+          </p>
+          <div class="hero-actions">
+            <a th:href="@{/login}" class="btn btn-primary btn-lg">
+              Iniciar Diagnóstico
+              <svg th:replace="~{fragments/icons :: icon('arrow-right')}"></svg>
+            </a>
+            <a href="#funcionalidades" class="btn btn-secondary btn-lg">Conhecer Módulos</a>
+          </div>
+
+          <div class="hero-specs" aria-label="Especificações da plataforma">
+            <div class="hero-spec-item">
+              <div class="hero-spec-value">6</div>
+              <div class="hero-spec-label">Funções NIST CSF 2.0</div>
+            </div>
+            <div class="hero-spec-item">
+              <div class="hero-spec-value">MIL 0–3</div>
+              <div class="hero-spec-label">Escala C2M2 de maturidade</div>
+            </div>
+            <div class="hero-spec-item">
+              <div class="hero-spec-value">100</div>
+              <div class="hero-spec-label">Limite operacional de ativos</div>
+            </div>
+            <div class="hero-spec-item">
+              <div class="hero-spec-value">LGPD</div>
+              <div class="hero-spec-label">Políticas e rastreabilidade</div>
+            </div>
+          </div>
         </div>
-        <div class="hero-stat">
-          <div class="number">4</div>
-          <div class="label">Níveis MIL</div>
+
+        <!-- PAINEL TÉCNICO DE TELEMETRIA GRC -->
+        <aside class="telemetry-console" aria-label="Prévia do console de postura GRC">
+          <div class="console-topbar">
+            <span class="console-title">
+              <span class="status-dot ok"></span>
+              SECUREDESK // POSTURA CONSOLIDADA
+            </span>
+            <span class="console-env">PARQUE 42/100 ATIVOS</span>
+          </div>
+
+          <div class="console-kpis">
+            <div class="console-kpi">
+              <div class="console-kpi-label">Score Global</div>
+              <div class="console-kpi-row">
+                <span class="console-kpi-val">58%</span>
+                <span class="mil-badge mil-2">META MIL 2</span>
+              </div>
+            </div>
+            <div class="console-kpi">
+              <div class="console-kpi-label">Maturidade Média</div>
+              <div class="console-kpi-row">
+                <span class="console-kpi-val">MIL 1.7</span>
+                <span class="console-kpi-sub">C2M2</span>
+              </div>
+            </div>
+            <div class="console-kpi">
+              <div class="console-kpi-label">Gaps Prioritários</div>
+              <div class="console-kpi-row">
+                <span class="console-kpi-val">05</span>
+                <span class="console-kpi-sub">&lt; MIL 2</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="console-table-head">
+            <span>Função NIST</span>
+            <span>Domínios</span>
+            <span>Score / Nível</span>
+          </div>
+
+          <div class="console-rows">
+            <div class="console-row">
+              <div class="console-fn"><span class="nist-badge nist-gv">GV</span> Governar</div>
+              <div class="console-controls">GV.OC · GV.RM</div>
+              <div class="console-metric">
+                <div class="progress-bar"><div class="progress-fill fill-67"></div></div>
+                <span class="console-pct">67%</span>
+                <span class="mil-badge mil-2">MIL 2</span>
+              </div>
+            </div>
+            <div class="console-row">
+              <div class="console-fn"><span class="nist-badge nist-id">ID</span> Identificar</div>
+              <div class="console-controls">ID.AM · ID.RA</div>
+              <div class="console-metric">
+                <div class="progress-bar"><div class="progress-fill fill-72"></div></div>
+                <span class="console-pct">72%</span>
+                <span class="mil-badge mil-2">MIL 2</span>
+              </div>
+            </div>
+            <div class="console-row">
+              <div class="console-fn"><span class="nist-badge nist-pr">PR</span> Proteger</div>
+              <div class="console-controls">PR.AA · PR.DS</div>
+              <div class="console-metric">
+                <div class="progress-bar"><div class="progress-fill orange fill-54"></div></div>
+                <span class="console-pct">54%</span>
+                <span class="mil-badge mil-1">MIL 1</span>
+              </div>
+            </div>
+            <div class="console-row">
+              <div class="console-fn"><span class="nist-badge nist-de">DE</span> Detectar</div>
+              <div class="console-controls">DE.CM · DE.AE</div>
+              <div class="console-metric">
+                <div class="progress-bar"><div class="progress-fill orange fill-42"></div></div>
+                <span class="console-pct">42%</span>
+                <span class="mil-badge mil-1">MIL 1</span>
+              </div>
+            </div>
+            <div class="console-row">
+              <div class="console-fn"><span class="nist-badge nist-rs">RS</span> Responder</div>
+              <div class="console-controls">RS.MA · RS.CO</div>
+              <div class="console-metric">
+                <div class="progress-bar"><div class="progress-fill red fill-38"></div></div>
+                <span class="console-pct">38%</span>
+                <span class="mil-badge mil-0">MIL 0</span>
+              </div>
+            </div>
+            <div class="console-row">
+              <div class="console-fn"><span class="nist-badge nist-rc">RC</span> Recuperar</div>
+              <div class="console-controls">RC.RP · RC.CO</div>
+              <div class="console-metric">
+                <div class="progress-bar"><div class="progress-fill green fill-75"></div></div>
+                <span class="console-pct">75%</span>
+                <span class="mil-badge mil-2">MIL 2</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="console-queue">
+            <div class="console-queue-title">Backlog de remediação prioritária</div>
+            <div class="console-queue-item">
+              <span class="status-bar crit"></span>
+              <span class="code-tag">RS-01</span>
+              <span class="queue-label">Formalizar plano de resposta a incidentes</span>
+              <span class="badge badge-red mono">CRÍTICA</span>
+            </div>
+            <div class="console-queue-item">
+              <span class="status-bar info"></span>
+              <span class="code-tag">PR-04</span>
+              <span class="queue-label">Habilitar MFA em contas administrativas</span>
+              <span class="badge badge-blue mono">EM ANDAMENTO</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MÓDULOS OPERACIONAIS -->
+    <section class="landing-section" id="funcionalidades">
+      <div class="landing-shell">
+        <div class="landing-section-head">
+          <div class="head-main">
+            <span class="eyebrow">Arquitetura Funcional</span>
+            <h2>Quatro módulos integrados de governança operacional</h2>
+            <p>Fluxo contínuo desde o levantamento do parque tecnológico até a comprovação documental de controles e políticas internas.</p>
+          </div>
+          <div class="landing-section-meta">ESCOPO · ATÉ 100 ATIVOS POR EMPRESA</div>
         </div>
-        <div class="hero-stat">
-          <div class="number">100%</div>
-          <div class="label">Alinhado à LGPD</div>
+
+        <div class="modules-grid">
+          <article class="module-cell">
+            <div class="module-cell-top">
+              <span class="module-icon-box">
+                <svg th:replace="~{fragments/icons :: icon('monitor')}"></svg>
+              </span>
+              <span class="code-tag">MOD-01 · INVENTÁRIO</span>
+            </div>
+            <h3>Inventário do Pequeno Parque Tecnológico</h3>
+            <p>Cadastro centralizado de endpoints, servidores, ativos de rede, serviços em nuvem e sistemas corporativos, com controle estrito de capacidade em 100 unidades, criticidade e responsável.</p>
+            <div class="module-specs">
+              <span class="code-tag">ID.AM</span>
+              <span class="code-tag">LIMITE 100/100</span>
+              <span class="code-tag">CRITICIDADE</span>
+            </div>
+          </article>
+
+          <article class="module-cell">
+            <div class="module-cell-top">
+              <span class="module-icon-box">
+                <svg th:replace="~{fragments/icons :: icon('activity')}"></svg>
+              </span>
+              <span class="code-tag">MOD-02 · DIAGNÓSTICO</span>
+            </div>
+            <h3>Diagnóstico e Acompanhamento de Maturidade</h3>
+            <p>Questionário estruturado pelas 6 funções do NIST CSF 2.0 com pontuação C2M2, radar hexagonal comparativo contra a meta MIL 2, matriz de impacto × custo e exportação para impressão.</p>
+            <div class="module-specs">
+              <span class="code-tag">RADAR NIST</span>
+              <span class="code-tag">MIL 0–3</span>
+              <span class="code-tag">RELATÓRIO PDF</span>
+            </div>
+          </article>
+
+          <article class="module-cell">
+            <div class="module-cell-top">
+              <span class="module-icon-box">
+                <svg th:replace="~{fragments/icons :: icon('layers')}"></svg>
+              </span>
+              <span class="code-tag">MOD-03 · GOVERNANÇA</span>
+            </div>
+            <h3>Kanban de Remediação e Evidências</h3>
+            <p>Controles avaliados abaixo de MIL 2 convertem-se em tarefas acionáveis com severidade definida, acompanhamento em três colunas operacionais e anexação de evidências técnicas de até 10 MB.</p>
+            <div class="module-specs">
+              <span class="code-tag">GAP &lt; MIL 2</span>
+              <span class="code-tag">KANBAN</span>
+              <span class="code-tag">EVIDÊNCIAS 10 MB</span>
+            </div>
+          </article>
+
+          <article class="module-cell">
+            <div class="module-cell-top">
+              <span class="module-icon-box">
+                <svg th:replace="~{fragments/icons :: icon('file-text')}"></svg>
+              </span>
+              <span class="code-tag">MOD-04 · COMPLIANCE</span>
+            </div>
+            <h3>Repositório de Políticas e Conformidade LGPD</h3>
+            <p>Adoção e customização de minutas normativas (PSI, Controle de Acesso, Backup, Incidentes, Senhas e LGPD) além de planilhas base em formato editável, com versionamento e histórico de revisão.</p>
+            <div class="module-specs">
+              <span class="code-tag">ISO 27001/27002</span>
+              <span class="code-tag">LGPD</span>
+              <span class="code-tag">VERSIONAMENTO</span>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FUNCIONALIDADES -->
-  <section class="section section-alt" id="funcionalidades">
-    <div class="section-header">
-      <div class="overline">Funcionalidades</div>
-      <h2>Quatro módulos para uma governança completa</h2>
-      <p>Do diagnóstico inicial ao acompanhamento contínuo, tudo que sua empresa precisa para alcançar a maturidade em segurança da informação.</p>
-    </div>
-
-    <div class="features-grid">
-      <div class="feature-card f1">
-        <div class="feature-icon">
-          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+    <!-- FRAMEWORK HÍBRIDO NIST CSF 2.0 + ESCALA C2M2 -->
+    <section class="landing-section surface" id="framework">
+      <div class="landing-shell">
+        <div class="landing-section-head">
+          <div class="head-main">
+            <span class="eyebrow">Modelo de Referência</span>
+            <h2>Framework híbrido NIST CSF 2.0 × C2M2</h2>
+            <p>Cobertura integral das seis funções de cibersegurança do NIST combinada à escala de institucionalização do Cybersecurity Capability Maturity Model.</p>
+          </div>
+          <div class="landing-section-meta">6 FUNÇÕES · 4 NÍVEIS MIL</div>
         </div>
-        <div class="feature-tag">Módulo 1</div>
-        <h3>Diagnóstico</h3>
-        <p>Questionário adaptativo de onboarding categorizado pelas 6 funções do NIST CSF 2.0 e nivelado por MIL. Identifique sua situação inicial em minutos.</p>
-      </div>
 
-      <div class="feature-card f2">
-        <div class="feature-icon">
-          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <div class="nist-grid">
+          <article class="nist-card gv">
+            <div class="nist-card-top">
+              <span class="nist-icon-wrap"><svg th:replace="~{fragments/icons :: icon('landmark')}"></svg></span>
+              <span class="nist-badge nist-gv">GV</span>
+            </div>
+            <h3>Governar</h3>
+            <p>Diretrizes estratégicas, papéis, responsabilidades, políticas corporativas e gestão de riscos.</p>
+            <div class="nist-card-codes">GV.OC · GV.RM · GV.PO</div>
+          </article>
+
+          <article class="nist-card id">
+            <div class="nist-card-top">
+              <span class="nist-icon-wrap"><svg th:replace="~{fragments/icons :: icon('search')}"></svg></span>
+              <span class="nist-badge nist-id">ID</span>
+            </div>
+            <h3>Identificar</h3>
+            <p>Mapeamento de ativos físicos e lógicos, fluxos críticos de negócio e exposição a vulnerabilidades.</p>
+            <div class="nist-card-codes">ID.AM · ID.RA · ID.IM</div>
+          </article>
+
+          <article class="nist-card pr">
+            <div class="nist-card-top">
+              <span class="nist-icon-wrap"><svg th:replace="~{fragments/icons :: icon('shield')}"></svg></span>
+              <span class="nist-badge nist-pr">PR</span>
+            </div>
+            <h3>Proteger</h3>
+            <p>Gestão de credenciais, controle de acesso, proteção de dados, cópias de segurança e endurecimento.</p>
+            <div class="nist-card-codes">PR.AA · PR.DS · PR.PS</div>
+          </article>
+
+          <article class="nist-card de">
+            <div class="nist-card-top">
+              <span class="nist-icon-wrap"><svg th:replace="~{fragments/icons :: icon('bell')}"></svg></span>
+              <span class="nist-badge nist-de">DE</span>
+            </div>
+            <h3>Detectar</h3>
+            <p>Monitoramento de eventos relevantes, trilhas de auditoria e identificação tempestiva de anomalias.</p>
+            <div class="nist-card-codes">DE.CM · DE.AE</div>
+          </article>
+
+          <article class="nist-card rs">
+            <div class="nist-card-top">
+              <span class="nist-icon-wrap"><svg th:replace="~{fragments/icons :: icon('siren')}"></svg></span>
+              <span class="nist-badge nist-rs">RS</span>
+            </div>
+            <h3>Responder</h3>
+            <p>Procedimentos de contenção, acionamento de responsáveis, comunicação à ANPD e registro forense básico.</p>
+            <div class="nist-card-codes">RS.MA · RS.AN · RS.CO</div>
+          </article>
+
+          <article class="nist-card rc">
+            <div class="nist-card-top">
+              <span class="nist-icon-wrap"><svg th:replace="~{fragments/icons :: icon('refresh')}"></svg></span>
+              <span class="nist-badge nist-rc">RC</span>
+            </div>
+            <h3>Recuperar</h3>
+            <p>Restauração validada de operações, testes periódicos de backup e revisão pós-incidente.</p>
+            <div class="nist-card-codes">RC.RP · RC.CO</div>
+          </article>
         </div>
-        <div class="feature-tag">Módulo 2</div>
-        <h3>Acompanhamento</h3>
-        <p>Radar de maturidade por função, score global de risco e matriz de prioridade (impacto × custo de mitigação) para orientar decisões estratégicas.</p>
-      </div>
 
-      <div class="feature-card f3">
-        <div class="feature-icon">
-          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <!-- MATRIZ C2M2 -->
+        <div class="mil-subsection" id="maturidade">
+          <div class="mil-subsection-header">
+            <h3>Escala de Institucionalização C2M2 (Maturity Indicator Levels)</h3>
+            <span class="eyebrow">Limiar recomendado para PMEs: MIL 2</span>
+          </div>
+
+          <div class="mil-matrix">
+            <div class="mil-cell">
+              <div class="mil-cell-head">
+                <span class="mil-badge mil-0">MIL 0</span>
+                <span class="mil-score-ref">PESO 0.0</span>
+              </div>
+              <h4>Não realizado</h4>
+              <p>Controles inexistentes ou não executados no parque avaliado. Aciona geração imediata de tarefa crítica.</p>
+              <div class="mil-cell-foot">STATUS · GAP CRÍTICO</div>
+            </div>
+
+            <div class="mil-cell">
+              <div class="mil-cell-head">
+                <span class="mil-badge mil-1">MIL 1</span>
+                <span class="mil-score-ref">PESO 1.0</span>
+              </div>
+              <h4>Inicial</h4>
+              <p>Práticas executadas de forma reativa ou ad-hoc, sem formalização documental ou atribuição clara.</p>
+              <div class="mil-cell-foot">STATUS · REQUER FORMALIZAÇÃO</div>
+            </div>
+
+            <div class="mil-cell target">
+              <div class="mil-cell-head">
+                <span class="mil-badge mil-2">MIL 2</span>
+                <span class="badge badge-blue badge-dot mono">ALVO PME</span>
+              </div>
+              <h4>Documentado</h4>
+              <p>Práticas formalizadas em política, atribuídas a responsáveis nominais ou setoriais e comprovadas por evidências.</p>
+              <div class="mil-cell-foot">REFERÊNCIA · CONFORMIDADE BASE</div>
+            </div>
+
+            <div class="mil-cell">
+              <div class="mil-cell-head">
+                <span class="mil-badge mil-3">MIL 3</span>
+                <span class="mil-score-ref">PESO 3.0</span>
+              </div>
+              <h4>Otimizado</h4>
+              <p>Controles gerenciados por métricas periódicas, auditados internamente e submetidos a melhoria contínua.</p>
+              <div class="mil-cell-foot">STATUS · GOVERNANÇA AVANÇADA</div>
+            </div>
+          </div>
         </div>
-        <div class="feature-tag">Módulo 3</div>
-        <h3>Governança Operacional</h3>
-        <p>Kanban de remediação de gaps: tudo abaixo do MIL 2 vira tarefa acionável com upload de evidências e controle de progresso.</p>
       </div>
+    </section>
 
-      <div class="feature-card f4">
-        <div class="feature-icon">
-          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+    <!-- ARQUITETURA E CONTEXTO INSTITUCIONAL -->
+    <section class="landing-section" id="sobre">
+      <div class="landing-shell">
+        <div class="landing-section-head">
+          <div class="head-main">
+            <span class="eyebrow">Segurança da Aplicação e Pesquisa</span>
+            <h2>Controles nativos da plataforma e origem acadêmica</h2>
+            <p>Desenvolvido sob Clean Architecture com isolamento lógico por organização, controle estrito de sessão e transparência regulatória.</p>
+          </div>
         </div>
-        <div class="feature-tag">Módulo 4</div>
-        <h3>Compliance e Políticas</h3>
-        <p>Repositório de templates editáveis (PSI, Controle de Acesso, Backup) alinhados à LGPD e ABNT NBR ISO/IEC 27001/27002, com notificações periódicas.</p>
-      </div>
-    </div>
-  </section>
 
-  <!-- FRAMEWORK -->
-  <section class="section" id="framework">
-    <div class="section-header">
-      <div class="overline">Framework Híbrido</div>
-      <h2>NIST CSF 2.0 × C2M2/MIL</h2>
-      <p>Combinamos as 6 funções do NIST Cybersecurity Framework com o modelo de maturidade C2M2 para criar um caminho claro de evolução da segurança.</p>
-    </div>
+        <div class="about-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Garantias Arquiteturais</h3>
+              <span class="code-tag">SPRING SECURITY · CLEAN ARCH</span>
+            </div>
+            <div class="arch-list">
+              <div class="arch-item">
+                <span class="arch-icon"><svg th:replace="~{fragments/icons :: icon('building')}"></svg></span>
+                <div>
+                  <h4>Isolamento Multiempresa</h4>
+                  <p>Segregação estrita por empresa em ativos, diagnósticos, tarefas, evidências e políticas internas.</p>
+                </div>
+              </div>
+              <div class="arch-item">
+                <span class="arch-icon"><svg th:replace="~{fragments/icons :: icon('users')}"></svg></span>
+                <div>
+                  <h4>Controle de Acesso por Perfis (RBAC)</h4>
+                  <p>Três níveis operacionais: Administrador (gestão completa), Editor (operação técnica) e Visualizador (auditoria em leitura).</p>
+                </div>
+              </div>
+              <div class="arch-item">
+                <span class="arch-icon"><svg th:replace="~{fragments/icons :: icon('lock')}"></svg></span>
+                <div>
+                  <h4>Proteção de Credenciais e Sessão</h4>
+                  <p>Senhas armazenadas exclusivamente em hash BCrypt, proteção CSRF em todas as mutações e revogação imediata de sessões inativadas.</p>
+                </div>
+              </div>
+              <div class="arch-item">
+                <span class="arch-icon"><svg th:replace="~{fragments/icons :: icon('scale')}"></svg></span>
+                <div>
+                  <h4>Conformidade LGPD por Padrão</h4>
+                  <p>Minimização de dados cadastrais, ausência de rastreadores de terceiros e registro auditável de aceite dos termos.</p>
+                </div>
+              </div>
+            </div>
+          </div>
 
-    <div class="framework-visual">
-      <div class="pillar gv">
-        <div class="pillar-icon">🏛️</div>
-        <div class="pillar-code">GV</div>
-        <div class="pillar-name">Governar</div>
-      </div>
-      <div class="pillar id">
-        <div class="pillar-icon">🔍</div>
-        <div class="pillar-code">ID</div>
-        <div class="pillar-name">Identificar</div>
-      </div>
-      <div class="pillar pr">
-        <div class="pillar-icon">🛡️</div>
-        <div class="pillar-code">PR</div>
-        <div class="pillar-name">Proteger</div>
-      </div>
-      <div class="pillar de">
-        <div class="pillar-icon">🔔</div>
-        <div class="pillar-code">DE</div>
-        <div class="pillar-name">Detectar</div>
-      </div>
-      <div class="pillar rs">
-        <div class="pillar-icon">⚡</div>
-        <div class="pillar-code">RS</div>
-        <div class="pillar-name">Responder</div>
-      </div>
-      <div class="pillar rc">
-        <div class="pillar-icon">🔄</div>
-        <div class="pillar-code">RC</div>
-        <div class="pillar-name">Recuperar</div>
-      </div>
-    </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Trabalho de Graduação</h3>
+              <span class="code-tag">FATEC ZONA LESTE</span>
+            </div>
+            <div class="card-body">
+              <p class="about-body-copy">
+                O <strong>SecureDesk</strong> é um protótipo funcional desenvolvido no curso superior de Tecnologia em
+                Análise e Desenvolvimento de Sistemas da FATEC Zona Leste (2026–2027), voltado à viabilização prática
+                de governança de segurança da informação em pequenas e médias empresas brasileiras.
+              </p>
 
-    <div class="mil-levels">
-      <div class="mil-level l0">
-        <div class="level-num">MIL 0</div>
-        <div class="level-label">Não realizado</div>
-        <div class="level-desc">Práticas de segurança não realizadas</div>
-      </div>
-      <div class="mil-level l1">
-        <div class="level-num">MIL 1</div>
-        <div class="level-label">Inicial</div>
-        <div class="level-desc">Práticas realizadas de forma informal</div>
-      </div>
-      <div class="mil-level l2">
-        <div class="level-num">MIL 2</div>
-        <div class="level-label">Documentado</div>
-        <div class="level-desc">Práticas documentadas, atribuídas e verificadas</div>
-        <span class="mil-recommended">✓ RECOMENDADO</span>
-      </div>
-      <div class="mil-level l3">
-        <div class="level-num">MIL 3</div>
-        <div class="level-label">Otimizado</div>
-        <div class="level-desc">Práticas gerenciadas, medidas e otimizadas</div>
-      </div>
-    </div>
-  </section>
+              <div class="team-list" aria-label="Equipe de desenvolvimento">
+                <div class="team-member">
+                  <div class="team-member-name">Bruno Calvacante</div>
+                  <div class="team-member-role">ENGENHARIA · ADS</div>
+                </div>
+                <div class="team-member">
+                  <div class="team-member-name">Gabriel Andrew</div>
+                  <div class="team-member-role">ENGENHARIA · ADS</div>
+                </div>
+                <div class="team-member">
+                  <div class="team-member-name">Lucas Oliveira</div>
+                  <div class="team-member-role">ENGENHARIA · ADS</div>
+                </div>
+                <div class="team-member">
+                  <div class="team-member-name">Rafael Melo</div>
+                  <div class="team-member-role">ENGENHARIA · ADS</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-  <!-- ABOUT -->
-  <section class="section section-alt" id="sobre">
-    <div class="section-header">
-      <div class="overline">Sobre o Projeto</div>
-      <h2>Trabalho de Conclusão de Curso</h2>
-      <p>Desenvolvido por alunos de Análise e Desenvolvimento de Sistemas da FATEC Zona Leste, este projeto entrega uma solução prática para a segurança da informação em PMEs brasileiras.</p>
-    </div>
-    <div style="display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; max-width: 700px; margin: 0 auto;">
-      <div style="text-align: center;">
-        <div style="font-size: 14px; font-weight: 700; color: #0F172A;">Bruno Calvacante</div>
-        <div style="font-size: 12px; color: #94A3B8;">Desenvolvedor</div>
+        <!-- PAINEL DE ACESSO SÓBRIO -->
+        <div class="cta-panel">
+          <div>
+            <h3>Inicie a avaliação técnica do seu parque tecnológico</h3>
+            <p>Cadastre o espaço isolado da sua organização ou utilize o ambiente demonstrativo para inspecionar os módulos de diagnóstico, inventário, governança e compliance.</p>
+          </div>
+          <div class="cta-panel-actions">
+            <a th:href="@{/login}" class="btn btn-primary btn-lg">
+              Criar Conta ou Entrar
+              <svg th:replace="~{fragments/icons :: icon('arrow-right')}"></svg>
+            </a>
+            <a th:href="@{/termos}" class="btn btn-secondary btn-lg">Termos de Uso</a>
+          </div>
+        </div>
       </div>
-      <div style="text-align: center;">
-        <div style="font-size: 14px; font-weight: 700; color: #0F172A;">Gabriel Andrew</div>
-        <div style="font-size: 12px; color: #94A3B8;">Desenvolvedor</div>
-      </div>
-      <div style="text-align: center;">
-        <div style="font-size: 14px; font-weight: 700; color: #0F172A;">Lucas Oliveira</div>
-        <div style="font-size: 12px; color: #94A3B8;">Desenvolvedor</div>
-      </div>
-      <div style="text-align: center;">
-        <div style="font-size: 14px; font-weight: 700; color: #0F172A;">Rafael Melo</div>
-        <div style="font-size: 12px; color: #94A3B8;">Desenvolvedor</div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- CTA -->
-  <section class="cta-section">
-    <div class="cta-content">
-      <h2>Pronto para proteger seu parque tecnológico?</h2>
-      <p>Comece agora com um diagnóstico completo e descubra o nível de maturidade da segurança da sua empresa.</p>
-      <a th:href="@{/login}" class="cta-btn">
-        Criar Conta Gratuita
-        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
+  <!-- RODAPÉ INSTITUCIONAL -->
   <footer class="landing-footer">
-    <p>Protótipo TCC · FATEC Zona Leste · Análise e Desenvolvimento de Sistemas · 2026–2027</p>
-    <p style="margin-top: 4px;">Framework Híbrido <a href="#framework">NIST CSF 2.0</a> × <a href="#framework">C2M2/MIL</a></p>
-    <p style="margin-top: 4px;"><a th:href="@{/termos}">Termos de Uso</a> · <a th:href="@{/privacidade}">Política de Privacidade</a></p>
+    <div class="landing-shell landing-footer-inner">
+      <div class="landing-footer-meta">
+        SecureDesk · FATEC Zona Leste · Análise e Desenvolvimento de Sistemas · 2026–2027
+      </div>
+      <nav class="landing-footer-links" aria-label="Links institucionais e regulatórios">
+        <a href="#funcionalidades">Módulos</a>
+        <a href="#framework">NIST CSF 2.0 × C2M2</a>
+        <a th:href="@{/login}">Autenticação</a>
+        <a th:href="@{/termos}">Termos de Uso</a>
+        <a th:href="@{/privacidade}">Política de Privacidade</a>
+      </nav>
+    </div>
   </footer>
 
 </body>

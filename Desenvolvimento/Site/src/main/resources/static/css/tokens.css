@@ -1,0 +1,330 @@
+/* ==========================================================================
+   SecureDesk - Design tokens (claro + escuro) e base tipográfica
+   Importado por styles.css (aplicação) e legal.css (páginas públicas).
+   Princípios: neutros frios, um único acento (azul-petróleo), bordas de 1px,
+   raios secos (3-8px), quase nenhuma sombra, cores semânticas só para status.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Tipografia */
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Estrutura (grafite) */
+  --ink: #0F172A;
+  --ink-2: #1E293B;
+
+  /* Acento único: azul-petróleo */
+  --accent: #1E5A73;          /* texto/links/linhas de acento */
+  --accent-strong: #174A5F;   /* hover */
+  --accent-solid: #1E5A73;    /* fundo de botão primário */
+  --accent-solid-hover: #174A5F;
+  --accent-muted: #5B8DA3;    /* foco / bordas ativas */
+  --accent-subtle: #EDF3F6;   /* superfície de seleção */
+  --accent-border: #C9DCE4;
+  --focus-ring: 0 0 0 3px rgba(30, 90, 115, 0.18);
+
+  /* Aliases legados (templates antigos usam --primary-*) */
+  --primary: var(--ink);
+  --primary-600: var(--accent-strong);
+  --primary-500: var(--accent);
+  --primary-400: var(--accent-muted);
+  --primary-100: #D6E6EC;
+  --primary-50: var(--accent-subtle);
+  --accent-light: var(--accent-muted);
+  --accent-50: var(--accent-subtle);
+
+  /* Semânticas (dessaturadas, AA sobre branco) */
+  --success: #2F7D5B;
+  --success-light: #EAF4EE;
+  --success-border: #C5E0D1;
+  --warning: #9A5B05;
+  --warning-light: #FBF4E4;
+  --warning-border: #EBD6A6;
+  --danger: #B42318;
+  --danger-light: #FBEDEB;
+  --danger-border: #F0C7C2;
+  --info: var(--accent);
+  --info-light: var(--accent-subtle);
+  --info-border: var(--accent-border);
+  --neutral: #64748B;
+  --neutral-light: #F1F3F6;
+
+  /* Superfícies */
+  --bg: #F5F6F8;
+  --surface: #FFFFFF;
+  --surface-alt: #FAFBFC;
+  --surface-hover: #F3F5F7;
+  --surface-sunken: #EFF1F4;
+
+  /* Texto */
+  --text: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-faint: #94A3B8;
+  --text-inverse: #FFFFFF;
+
+  /* Bordas */
+  --border: #E1E5EA;
+  --border-strong: #CBD2DA;
+  --border-light: #EDF0F3;
+
+  /* Sombras (uso mínimo: apenas camadas flutuantes) */
+  --shadow-xs: none;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 8px 24px rgba(15, 23, 42, 0.10);
+  --shadow-xl: 0 16px 40px rgba(15, 23, 42, 0.16);
+
+  /* Raios */
+  --radius-sm: 3px;
+  --radius: 4px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-full: 9999px;
+
+  /* Movimento */
+  --transition: 0.12s ease;
+  --transition-slow: 0.2s ease;
+
+  /* Layout */
+  --sidebar-width: 232px;
+  --topbar-height: 52px;
+
+  /* Sidebar (grafite em ambos os temas) */
+  --sidebar-bg: #0F141A;
+  --sidebar-border: #1F262F;
+  --sidebar-text: #A7B0BC;
+  --sidebar-text-strong: #E8EBEF;
+  --sidebar-muted: #6B7582;
+  --sidebar-hover: #161C23;
+  --sidebar-active: #1B222B;
+  --sidebar-accent: #7DB3C9;
+
+  /* Funções NIST CSF 2.0 (dessaturadas, apenas leitura de dados) */
+  --nist-govern: #5B4E8C;
+  --nist-identify: #36598A;
+  --nist-protect: #2F7D5B;
+  --nist-detect: #9A5B05;
+  --nist-respond: #B42318;
+  --nist-recover: #1F6B73;
+  --nist-govern-bg: #F0EEF6;
+  --nist-identify-bg: #ECF1F7;
+  --nist-protect-bg: #EAF4EE;
+  --nist-detect-bg: #FBF4E4;
+  --nist-respond-bg: #FBEDEB;
+  --nist-recover-bg: #E8F3F4;
+
+  /* Níveis MIL (C2M2) */
+  --mil0: #B42318;
+  --mil1: #9A5B05;
+  --mil2: #36598A;
+  --mil3: #2F7D5B;
+  --mil0-bg: #FBEDEB;
+  --mil1-bg: #FBF4E4;
+  --mil2-bg: #ECF1F7;
+  --mil3-bg: #EAF4EE;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ink: #E6E9ED;
+  --ink-2: #C9CFD6;
+
+  --accent: #7DB3C9;
+  --accent-strong: #A3CADA;
+  --accent-solid: #2A6A84;
+  --accent-solid-hover: #327A97;
+  --accent-muted: #4F8BA3;
+  --accent-subtle: #14222A;
+  --accent-border: #24414E;
+  --focus-ring: 0 0 0 3px rgba(125, 179, 201, 0.22);
+
+  --primary-100: #1B3340;
+
+  --success: #6DBF96;
+  --success-light: #11201A;
+  --success-border: #22412F;
+  --warning: #D9A54A;
+  --warning-light: #221B0E;
+  --warning-border: #4A3A18;
+  --danger: #E8847A;
+  --danger-light: #261413;
+  --danger-border: #4F2420;
+  --neutral: #8B95A2;
+  --neutral-light: #1A1F26;
+
+  --bg: #0B0E12;
+  --surface: #12161B;
+  --surface-alt: #0F1317;
+  --surface-hover: #181D24;
+  --surface-sunken: #0D1014;
+
+  --text: #E6E9ED;
+  --text-secondary: #A7B0BC;
+  --text-muted: #838D9A;
+  --text-faint: #5F6874;
+  --text-inverse: #0B0E12;
+
+  --border: #232A33;
+  --border-strong: #313A45;
+  --border-light: #1B2128;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 16px 40px rgba(0, 0, 0, 0.6);
+
+  --sidebar-bg: #0A0D10;
+  --sidebar-border: #1A2027;
+  --sidebar-hover: #12171C;
+  --sidebar-active: #161C22;
+
+  --nist-govern: #A99BD6;
+  --nist-identify: #8CAAD6;
+  --nist-protect: #6DBF96;
+  --nist-detect: #D9A54A;
+  --nist-respond: #E8847A;
+  --nist-recover: #6FBAC2;
+  --nist-govern-bg: #1B1828;
+  --nist-identify-bg: #141C28;
+  --nist-protect-bg: #11201A;
+  --nist-detect-bg: #221B0E;
+  --nist-respond-bg: #261413;
+  --nist-recover-bg: #102123;
+
+  --mil0: #E8847A;
+  --mil1: #D9A54A;
+  --mil2: #8CAAD6;
+  --mil3: #6DBF96;
+  --mil0-bg: #261413;
+  --mil1-bg: #221B0E;
+  --mil2-bg: #141C28;
+  --mil3-bg: #11201A;
+}
+
+/* ── RESET / BASE ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--accent); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 2px; }
+
+img { max-width: 100%; display: block; }
+ul, ol { list-style: none; }
+code, kbd, samp, pre { font-family: var(--font-mono); font-size: 0.92em; }
+::selection { background: var(--primary-100); color: var(--text); }
+:focus-visible { outline: 2px solid var(--accent-muted); outline-offset: 2px; }
+
+h1, h2, h3, h4, h5, h6 { color: var(--text); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+h1 { font-size: 24px; }
+h2 { font-size: 19px; }
+h3 { font-size: 16px; }
+h4 { font-size: 14px; }
+h5 { font-size: 13px; }
+
+/* ── UTILITÁRIOS TIPOGRÁFICOS ── */
+.mono, .num, .code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: 0;
+}
+.tnum { font-variant-numeric: tabular-nums; }
+.text-muted { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+.eyebrow, .section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── ÍCONES SVG (fragments/icons.html) ── */
+.icon {
+  width: 16px; height: 16px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -3px;
+}
+.icon-sm { width: 14px; height: 14px; }
+.icon-lg { width: 20px; height: 20px; }
+
+/* ── INDICADORES DE STATUS (pontos geométricos) ── */
+.status-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--neutral);
+  flex-shrink: 0;
+}
+.status-dot.ok, .status-dot.success { background: var(--success); }
+.status-dot.warn, .status-dot.warning { background: var(--warning); }
+.status-dot.crit, .status-dot.danger { background: var(--danger); }
+.status-dot.info { background: var(--accent); }
+.status-dot.neutral { background: var(--text-faint); }
+.status-dot.ring { background: transparent; border: 1.5px solid currentColor; }
+
+.status-bar {
+  display: inline-block;
+  width: 3px; height: 14px;
+  border-radius: 1px;
+  background: var(--neutral);
+  flex-shrink: 0;
+}
+.status-bar.ok { background: var(--success); }
+.status-bar.warn { background: var(--warning); }
+.status-bar.crit { background: var(--danger); }
+.status-bar.info { background: var(--accent); }
+
+/* ── ALTERNÂNCIA DE TEMA (theme.js / data-theme-toggle) ── */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px; height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  flex-shrink: 0;
+}
+.theme-toggle svg { width: 16px; height: 16px; stroke-width: 1.75; }
+.theme-toggle:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent-muted); outline-offset: 2px; }
+.theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-faint); background-clip: padding-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

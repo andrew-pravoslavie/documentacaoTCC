@@ -5,118 +5,11 @@
   <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SecureDesk - Dashboard</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/css/styles.css}">
-  <style>
-    /* Dashboard-specific */
-    .welcome-banner {
-      background: linear-gradient(135deg, #1E3A5F, #2563EB);
-      border-radius: var(--radius-lg);
-      padding: 28px 32px;
-      color: #fff;
-      margin-bottom: 24px;
-      position: relative;
-      overflow: hidden;
-    }
-    .welcome-banner::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%);
-    }
-    .welcome-banner h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; color: #fff; position: relative; }
-    .welcome-banner p { font-size: 14px; color: rgba(255,255,255,0.8); position: relative; max-width: 500px; }
-    .welcome-banner .banner-actions { position: relative; margin-top: 16px; display: flex; gap: 10px; }
-    .banner-btn {
-      padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600;
-      border: none; cursor: pointer; font-family: inherit;
-      display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;
-    }
-    .banner-btn.white, .banner-btn.white:hover { color: #1E3A5F; }
-    .banner-btn.white { background: #fff; }
-    .banner-btn.white:hover { background: #F1F5F9; transform: translateY(-1px); }
-    .banner-btn.ghost, .banner-btn.ghost:hover { color: #FFFFFF; }
-    .banner-btn.ghost { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); }
-    .banner-btn.ghost:hover { background: rgba(255,255,255,0.25); }
-
-    .score-ring {
-      display: flex; align-items: center; justify-content: center;
-      position: relative;
-    }
-    .score-ring .ring-value {
-      position: absolute;
-      font-size: 28px; font-weight: 800; color: var(--text);
-    }
-    .score-ring .ring-label {
-      position: absolute;
-      bottom: 28px;
-      font-size: 11px; color: var(--text-muted); font-weight: 500;
-    }
-
-    .activity-item {
-      display: flex; align-items: flex-start; gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border-light);
-    }
-    .activity-item:last-child { border-bottom: none; }
-    .activity-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      margin-top: 6px;
-      flex-shrink: 0;
-    }
-    .activity-item .activity-text { font-size: 13px; color: var(--text); line-height: 1.45; }
-    .activity-item .activity-time { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-
-    .quick-action {
-      display: flex; align-items: center; gap: 14px;
-      padding: 14px 16px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      cursor: pointer;
-      transition: all 0.2s;
-      text-decoration: none;
-      color: var(--text);
-    }
-    .quick-action:hover {
-      border-color: var(--primary-400);
-      background: var(--primary-50);
-      transform: translateX(4px);
-      color: var(--primary);
-    }
-    .quick-action .qa-icon {
-      width: 36px; height: 36px;
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .quick-action .qa-text h5 { font-size: 13px; font-weight: 600; }
-    .quick-action .qa-text span { font-size: 11.5px; color: var(--text-muted); }
-
-    .nist-mini-bar {
-      display: flex; align-items: center; gap: 10px;
-      margin-bottom: 10px;
-    }
-    .nist-mini-bar .bar-label {
-      font-size: 12px; font-weight: 600;
-      width: 80px; flex-shrink: 0;
-      color: var(--text-secondary);
-    }
-    .nist-mini-bar .bar-track {
-      flex: 1; height: 8px;
-      background: var(--border);
-      border-radius: 100px;
-      overflow: hidden;
-    }
-    .nist-mini-bar .bar-fill {
-      height: 100%;
-      border-radius: 100px;
-      transition: width 1s ease;
-    }
-    .nist-mini-bar .bar-value {
-      font-size: 12px; font-weight: 700;
-      width: 40px; text-align: right;
-    }
-  </style>
+  <link rel="stylesheet" th:href="@{/css/pages/dashboard.css}">
 </head>
 <body>
 <div class="app-layout">
@@ -131,226 +24,368 @@
 
     <div class="page-content">
 
-      <!-- Welcome Banner -->
-      <div class="welcome-banner animate-fade">
-        <h2><span th:text="${saudacao != null ? saudacao : 'Olá'}">Olá</span>, <span th:text="${usuarioNome != null ? usuarioNome : 'SecureDesk User'}">SecureDesk User</span> 👋</h2>
-        <p><span th:text="${empresaNome != null ? empresaNome : 'A InnovaTech Soluções'}">A InnovaTech Soluções</span> está com <strong style="color:#fff"><span th:text="${totalGaps != null ? totalGaps : '5'}">5</span> gaps</strong> abaixo do MIL 2. Ativos monitorados: <strong style="color:#fff"><span th:text="${totalAtivos != null ? totalAtivos : '0'}">0</span>/<span th:text="${limiteAtivos != null ? limiteAtivos : '100'}">100</span></strong>. Veja o que priorizar hoje.</p>
-        <div class="banner-actions">
-          <a th:href="@{/governanca}" class="banner-btn white">
-            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-            Ver Kanban
+      <!-- Cabeçalho Técnico de Console de Segurança -->
+      <div class="page-header console-header">
+        <div class="page-heading">
+          <span class="eyebrow">Visão Executiva · Postura de Segurança</span>
+          <h1 th:text="${empresaNome != null ? empresaNome : 'InnovaTech Soluções Ltda.'}">InnovaTech Soluções Ltda.</h1>
+          <div class="console-meta mono">
+            <span class="console-meta-item">
+              <svg th:replace="~{fragments/icons :: icon('building')}"></svg>
+              <span th:text="${(empresaPorte != null ? empresaPorte : 'Pequena Empresa') + (empresaSetor != null ? ' · ' + empresaSetor : '')}">Pequena Empresa · Tecnologia</span>
+            </span>
+            <span class="console-meta-sep">·</span>
+            <span class="console-meta-item">
+              <svg th:replace="~{fragments/icons :: icon('monitor')}"></svg>
+              <span>Escopo RN01: <strong th:text="${ativosTexto != null ? ativosTexto : ((totalAtivos != null ? totalAtivos : 0) + '/' + (limiteAtivos != null ? limiteAtivos : 100))}">0/100</strong> ativos</span>
+            </span>
+            <span class="console-meta-sep">·</span>
+            <span class="badge badge-green badge-mono" th:if="${diagnosticoReal}">
+              <span class="status-dot ok"></span>
+              <span th:text="${painel != null and painel.dataUltimoDiagnostico != null ? 'Diagnóstico real · ' + painel.dataUltimoDiagnostico : 'Diagnóstico real'}">Diagnóstico real</span>
+            </span>
+            <span class="badge badge-orange badge-mono" th:if="${!diagnosticoReal}">
+              <span class="status-dot warn"></span>
+              <span>Valores demonstrativos</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="console-actions">
+          <a th:href="@{/governanca}" class="btn btn-secondary">
+            <svg th:replace="~{fragments/icons :: icon('layers')}"></svg>
+            Governança
           </a>
-          <a th:href="@{/acompanhamento}" class="banner-btn ghost">Ver Radar</a>
+          <a th:href="@{/acompanhamento}" class="btn btn-secondary">
+            <svg th:replace="~{fragments/icons :: icon('activity')}"></svg>
+            Radar NIST
+          </a>
+          <a th:href="@{/diagnostico}" class="btn btn-primary">
+            <svg th:replace="~{fragments/icons :: icon('check-square')}"></svg>
+            Diagnóstico
+          </a>
         </div>
       </div>
 
-      <!-- Stat Cards -->
-      <div class="stats-grid stagger">
+      <!-- Indicadores Executivos (KPIs) -->
+      <div class="stats-grid dashboard-kpis">
         <div class="stat-card">
           <div class="stat-icon blue">
-            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <svg th:replace="~{fragments/icons :: icon('shield')}"></svg>
           </div>
-          <div class="stat-value" th:text="${scoreGlobalFormatado != null ? scoreGlobalFormatado : '45%'}">45%</div>
           <div class="stat-label">Score Global de Maturidade</div>
-          <div class="stat-change up" th:if="${!diagnosticoReal}">↑ 8% desde o último mês</div>
-          <div class="stat-change up" th:if="${diagnosticoReal}" th:text="'Diagnóstico de ' + ${painel.dataUltimoDiagnostico}">Diagnóstico de 24/09/2026</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon purple">
-            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
+          <div class="stat-value mono" th:text="${scoreGlobalFormatado != null ? scoreGlobalFormatado : '45%'}">45%</div>
+          <div class="stat-change up" th:if="${!diagnosticoReal}">
+            <svg th:replace="~{fragments/icons :: icon('arrow-up')}"></svg>
+            <span>Base de referência inicial</span>
           </div>
-          <div class="stat-value" th:text="${funcoesAvaliadas != null ? funcoesAvaliadas : '6/6'}">6/6</div>
-          <div class="stat-label">Funções NIST Avaliadas</div>
-          <div class="stat-change up">Completo</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon orange">
-            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/></svg>
+          <div class="stat-change up" th:if="${diagnosticoReal}">
+            <svg th:replace="~{fragments/icons :: icon('check-circle')}"></svg>
+            <span th:text="${painel != null and painel.dataUltimoDiagnostico != null ? 'Avaliado em ' + painel.dataUltimoDiagnostico : 'Diagnóstico concluído'}">Avaliado em 24/09/2026</span>
           </div>
-          <div class="stat-value" th:text="${totalGaps != null ? totalGaps : '12'}">12</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon cyan">
+            <svg th:replace="~{fragments/icons :: icon('target')}"></svg>
+          </div>
+          <div class="stat-label">MIL Médio (C2M2)</div>
+          <div class="stat-value mono">
+            <span th:text="${milMedio != null ? milMedio : '1.35'}">1.35</span>
+            <small class="stat-unit">/ 3.00</small>
+          </div>
+          <div class="stat-change" th:classappend="${painel != null and !painel.abaixoDoAlvo} ? ' up' : ''">
+            <svg th:replace="~{fragments/icons :: icon('arrow-right')}"></svg>
+            <span th:text="'Funções avaliadas: ' + (${funcoesAvaliadas != null ? funcoesAvaliadas : '6/6'})">Funções avaliadas: 6/6</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" th:classappend="${totalAtivos != null and totalAtivos >= 90} ? ' red' : ' green'">
+            <svg th:replace="~{fragments/icons :: icon('monitor')}"></svg>
+          </div>
+          <div class="stat-label">Ativos Monitorados (RN01)</div>
+          <div class="stat-value mono">
+            <span th:text="${totalAtivos != null ? totalAtivos : 0}">0</span><small class="stat-unit" th:text="'/' + (${limiteAtivos != null ? limiteAtivos : 100})">/100</small>
+          </div>
+          <div class="stat-change">
+            <span class="status-dot" th:classappend="${totalAtivos != null and totalAtivos >= 90} ? ' warn' : ' ok'"></span>
+            <span th:text="(${cotaDisponivel != null ? cotaDisponivel : 100}) + ' disponíveis na cota'">100 disponíveis na cota</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" th:classappend="${totalGaps != null and totalGaps > 0} ? ' orange' : ' green'">
+            <svg th:replace="~{fragments/icons :: icon('alert-triangle')}"></svg>
+          </div>
           <div class="stat-label">Gaps Identificados</div>
-          <div class="stat-change down" th:if="${!diagnosticoReal}">↓ 3 resolvidos esta semana</div>
-          <div class="stat-change down" th:if="${diagnosticoReal}" th:text="${gapsCriticos} + ' críticos'">2 críticos</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon green">
-            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          <div class="stat-value mono" th:text="${totalGaps != null ? totalGaps : 5}">5</div>
+          <div class="stat-change down" th:if="${diagnosticoReal and gapsCriticos != null and gapsCriticos > 0}">
+            <svg th:replace="~{fragments/icons :: icon('arrow-down')}"></svg>
+            <span th:text="${gapsCriticos} + ' em MIL 0 · ' + (${tarefasConcluidas != null ? tarefasConcluidas : 0}) + ' concluídas'">2 em MIL 0 · 0 concluídas</span>
           </div>
-          <div class="stat-value" th:text="${tarefasConcluidas != null ? tarefasConcluidas : '7'}">7</div>
-          <div class="stat-label">Tarefas Concluídas</div>
-          <div class="stat-change up" th:text="${tarefasEmAndamento} + ' em andamento · ' + ${tarefasPendentes} + ' pendentes'">4 em andamento · 5 pendentes</div>
+          <div class="stat-change" th:unless="${diagnosticoReal and gapsCriticos != null and gapsCriticos > 0}">
+            <svg th:replace="~{fragments/icons :: icon('arrow-right')}"></svg>
+            <span th:text="(${tarefasConcluidas != null ? tarefasConcluidas : 0}) + ' concluídas · ' + (${tarefasPendentes != null ? tarefasPendentes : 0}) + ' pendentes'">0 concluídas · 0 pendentes</span>
+          </div>
         </div>
       </div>
 
-      <!-- Main Grid -->
-      <div class="grid-2-1" style="margin-bottom: 24px;">
-        <!-- NIST Maturity Overview -->
-        <div class="card animate-fade">
+      <!-- Grade Principal: Funções NIST CSF 2.0 + Síntese Operacional -->
+      <div class="grid-2-1 mb-20">
+        <!-- Maturidade por Função NIST CSF 2.0 -->
+        <div class="card">
           <div class="card-header">
-            <h3>Maturidade por Função NIST</h3>
-            <span class="badge badge-blue">MIL Médio: <span th:text="${milMedio != null ? milMedio : '1.35'}">1.35</span></span>
+            <h3>Maturidade por Função NIST CSF 2.0</h3>
+            <span class="badge badge-blue badge-mono">
+              MIL Médio: <span th:text="${milMedio != null ? milMedio : '1.35'}">1.35</span>
+            </span>
           </div>
           <div class="card-body">
-            <div class="nist-mini-bar">
-              <span class="bar-label">Governar</span>
-              <div class="bar-track"><div class="bar-fill" th:style="'width: ' + (${scoreGvPercent != null ? scoreGvPercent : 40}) + '%; background: #7C3AED;'"></div></div>
-              <span class="bar-value" style="color: #7C3AED;" th:text="${scoreGvMil != null ? scoreGvMil : '1.2'}">1.2</span>
-            </div>
-            <div class="nist-mini-bar">
-              <span class="bar-label">Identificar</span>
-              <div class="bar-track"><div class="bar-fill" th:style="'width: ' + (${scoreIdPercent != null ? scoreIdPercent : 70}) + '%; background: #2563EB;'"></div></div>
-              <span class="bar-value" style="color: #2563EB;" th:text="${scoreIdMil != null ? scoreIdMil : '2.1'}">2.1</span>
-            </div>
-            <div class="nist-mini-bar">
-              <span class="bar-label">Proteger</span>
-              <div class="bar-track"><div class="bar-fill" th:style="'width: ' + (${scorePrPercent != null ? scorePrPercent : 60}) + '%; background: #059669;'"></div></div>
-              <span class="bar-value" style="color: #059669;" th:text="${scorePrMil != null ? scorePrMil : '1.8'}">1.8</span>
-            </div>
-            <div class="nist-mini-bar">
-              <span class="bar-label">Detectar</span>
-              <div class="bar-track"><div class="bar-fill" th:style="'width: ' + (${scoreDePercent != null ? scoreDePercent : 30}) + '%; background: #D97706;'"></div></div>
-              <span class="bar-value" style="color: #D97706;" th:text="${scoreDeMil != null ? scoreDeMil : '0.9'}">0.9</span>
-            </div>
-            <div class="nist-mini-bar">
-              <span class="bar-label">Responder</span>
-              <div class="bar-track"><div class="bar-fill" th:style="'width: ' + (${scoreRsPercent != null ? scoreRsPercent : 50}) + '%; background: #DC2626;'"></div></div>
-              <span class="bar-value" style="color: #DC2626;" th:text="${scoreRsMil != null ? scoreRsMil : '1.5'}">1.5</span>
-            </div>
-            <div class="nist-mini-bar">
-              <span class="bar-label">Recuperar</span>
-              <div class="bar-track"><div class="bar-fill" th:style="'width: ' + (${scoreRcPercent != null ? scoreRcPercent : 20}) + '%; background: #0891B2;'"></div></div>
-              <span class="bar-value" style="color: #0891B2;" th:text="${scoreRcMil != null ? scoreRcMil : '0.6'}">0.6</span>
+            <div class="nist-function-list" th:if="${painel != null}">
+              <div class="nist-row" th:each="f : ${painel.funcoes}">
+                <span class="nist-badge" th:classappend="'nist-' + ${f.siglaMinuscula}" th:text="${f.sigla}">GV</span>
+                <span class="nist-fn-name" th:text="${f.nome}">Governar</span>
+                <div class="nist-bar-track">
+                  <div class="nist-bar-target" title="Meta recomendada PME: MIL 2 (66.7%)"></div>
+                  <div class="nist-bar-fill"
+                       th:classappend="'nist-fill-' + ${f.siglaMinuscula}"
+                       th:style="'width: ' + ${f.percentual} + '%'"></div>
+                </div>
+                <span class="nist-pct mono" th:text="${f.percentualTexto}">40%</span>
+                <span class="mil-badge"
+                      th:classappend="'mil-' + ${f.milBadge}"
+                      th:text="'MIL ' + ${f.milTexto}">MIL 1.2</span>
+              </div>
             </div>
 
-            <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-light); display: flex; align-items: center; gap: 8px;">
-              <div style="flex: 1; height: 3px; background: var(--border); border-radius: 100px; overflow: hidden;">
-                <div style="width: 66.7%; height: 100%; background: linear-gradient(90deg, #2563EB, #0891B2); border-radius: 100px;"></div>
+            <div class="nist-benchmark-footer">
+              <div class="nist-benchmark-header">
+                <span>Convergência ao patamar alvo de PME (<strong class="mono">MIL 2 · 66.7%</strong>)</span>
+                <span class="mono" th:if="${painel != null and painel.metaFaltamTexto != null}" th:text="'Faltam ' + ${painel.metaFaltamTexto} + ' p.p.'">Faltam 21.7 p.p.</span>
+                <span class="badge badge-green badge-mono" th:if="${painel != null and painel.metaFaltamTexto == null}">Meta atingida</span>
               </div>
-              <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Patamar MIL 2 →</span>
+              <div class="progress-bar">
+                <div class="progress-fill"
+                     th:classappend="${painel != null and !painel.abaixoDoAlvo} ? ' green' : ''"
+                     th:style="'width: ' + (${painel != null ? painel.metaProgresso : '67.5'}) + '%'"></div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Score Ring + Quick Actions -->
-        <div style="display: flex; flex-direction: column; gap: 16px;">
-          <div class="card animate-fade" style="text-align: center; padding: 24px;">
-            <div class="score-ring" style="margin: 0 auto;">
-              <svg width="160" height="160" viewBox="0 0 160 160">
-                <circle cx="80" cy="80" r="68" fill="none" stroke="#E2E8F0" stroke-width="12"/>
-                <circle cx="80" cy="80" r="68" fill="none" stroke="url(#scoreGrad)" stroke-width="12"
-                        stroke-dasharray="427.26" th:attr="stroke-dashoffset=${painel.scoreRingOffset}" stroke-dashoffset="235"
-                        stroke-linecap="round" transform="rotate(-90 80 80)"/>
-                <defs>
-                  <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#2563EB"/>
-                    <stop offset="100%" stop-color="#0891B2"/>
-                  </linearGradient>
-                </defs>
-                <text x="80" y="76" text-anchor="middle" font-size="30" font-weight="800" fill="#1E293B" font-family="Inter" th:text="${scoreGlobalFormatado != null ? scoreGlobalFormatado : '45%'}">45%</text>
-                <text x="80" y="96" text-anchor="middle" font-size="11" fill="#94A3B8" font-weight="500" font-family="Inter">Score Global</text>
-              </svg>
+        <!-- Coluna Lateral: Anel de Score + Atalhos Operacionais -->
+        <div class="posture-side">
+          <div class="card">
+            <div class="card-header">
+              <h3>Índice Consolidado</h3>
+              <span class="code-tag">C2M2 CUMULATIVO</span>
             </div>
-            <div style="margin-top: 8px;">
-              <span class="badge badge-orange">MIL Médio: <span th:text="${milMedio != null ? milMedio : '1.35'}">1.35</span></span>
+            <div class="card-body posture-ring-body">
+              <div class="score-ring-wrap">
+                <svg class="score-ring-svg" viewBox="0 0 160 160" aria-label="Score Global de Maturidade">
+                  <circle class="ring-track" cx="80" cy="80" r="68" fill="none" stroke-width="10"/>
+                  <circle class="ring-progress" cx="80" cy="80" r="68" fill="none" stroke-width="10"
+                          stroke-dasharray="427.26"
+                          th:attr="stroke-dashoffset=${painel != null ? painel.scoreRingOffset : '235.00'}"
+                          stroke-dashoffset="235.00"
+                          transform="rotate(-90 80 80)"/>
+                  <text class="ring-value-text" x="80" y="78" text-anchor="middle"
+                        th:text="${scoreGlobalFormatado != null ? scoreGlobalFormatado : '45%'}">45%</text>
+                  <text class="ring-label-text" x="80" y="98" text-anchor="middle">Score Global</text>
+                </svg>
+              </div>
+              <div class="posture-kv">
+                <div class="posture-kv-row">
+                  <span class="posture-kv-label">Tarefas concluídas</span>
+                  <strong class="mono" th:text="${tarefasConcluidas != null ? tarefasConcluidas : 0}">0</strong>
+                </div>
+                <div class="posture-kv-row">
+                  <span class="posture-kv-label">Em andamento</span>
+                  <strong class="mono" th:text="${tarefasEmAndamento != null ? tarefasEmAndamento : 0}">0</strong>
+                </div>
+                <div class="posture-kv-row">
+                  <span class="posture-kv-label">Backlog / pendentes</span>
+                  <strong class="mono" th:text="${tarefasPendentes != null ? tarefasPendentes : 0}">0</strong>
+                </div>
+                <div class="posture-kv-row" th:if="${tarefasAtrasadas != null and tarefasAtrasadas > 0}">
+                  <span class="posture-kv-label">Atrasadas</span>
+                  <span class="badge badge-red badge-mono" th:text="${tarefasAtrasadas}">1</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="card animate-fade">
-            <div class="card-header"><h3>Ações Rápidas</h3></div>
-            <div class="card-body" style="display: flex; flex-direction: column; gap: 8px;">
-              <a th:href="@{/diagnostico}" class="quick-action">
-                <div class="qa-icon" style="background: #F3E8FF; color: #7C3AED;">
-                  <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          <div class="card">
+            <div class="card-header">
+              <h3>Ações Operacionais</h3>
+            </div>
+            <div class="quick-links">
+              <a th:href="@{/diagnostico}" class="quick-link-row">
+                <span class="quick-link-icon">
+                  <svg th:replace="~{fragments/icons :: icon('check-square')}"></svg>
+                </span>
+                <div class="quick-link-text">
+                  <h5>Executar Diagnóstico</h5>
+                  <span>Responder às 30 práticas NIST CSF 2.0</span>
                 </div>
-                <div class="qa-text">
-                  <h5>Novo Diagnóstico</h5>
-                  <span>Reavaliar maturidade</span>
-                </div>
+                <span class="quick-link-arrow">
+                  <svg th:replace="~{fragments/icons :: icon('arrow-right')}"></svg>
+                </span>
               </a>
-              <a th:href="@{/compliance}" class="quick-action">
-                <div class="qa-icon" style="background: #FEF3C7; color: #D97706;">
-                  <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+              <a th:href="@{/governanca}" class="quick-link-row">
+                <span class="quick-link-icon">
+                  <svg th:replace="~{fragments/icons :: icon('layers')}"></svg>
+                </span>
+                <div class="quick-link-text">
+                  <h5>Plano de Remediação</h5>
+                  <span>Gerenciar tarefas e anexar evidências</span>
                 </div>
-                <div class="qa-text">
-                  <h5>Políticas</h5>
-                  <span>Revisar e baixar modelos</span>
+                <span class="quick-link-arrow">
+                  <svg th:replace="~{fragments/icons :: icon('arrow-right')}"></svg>
+                </span>
+              </a>
+              <a th:href="@{/compliance}" class="quick-link-row">
+                <span class="quick-link-icon">
+                  <svg th:replace="~{fragments/icons :: icon('file-text')}"></svg>
+                </span>
+                <div class="quick-link-text">
+                  <h5>Compliance e Políticas</h5>
+                  <span>Adotar e revisar normativos e LGPD</span>
                 </div>
+                <span class="quick-link-arrow">
+                  <svg th:replace="~{fragments/icons :: icon('arrow-right')}"></svg>
+                </span>
               </a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Bottom: Recent Activity + Gaps -->
+      <!-- Grade Inferior: Gaps Prioritários + Atividade Recente -->
       <div class="grid-2">
-        <div class="card animate-fade">
-          <div class="card-header"><h3>Atividade Recente</h3></div>
-          <div class="card-body">
-            <div class="activity-item" th:each="a : ${atividades}">
-              <div class="activity-dot" th:style="'background: ' + ${a.cor} + ';'"></div>
-              <div>
-                <div class="activity-text" th:text="${a.texto}">Tarefa criada no Kanban</div>
-                <div class="activity-time" th:text="${a.quando}">16/11/2026 às 14:32</div>
-              </div>
-            </div>
-            <p th:if="${#lists.isEmpty(atividades)}" style="color: var(--text-muted); font-size: 13px;">
-              Ainda não há atividade registrada. Conclua um <a th:href="@{/diagnostico}">diagnóstico</a> ou crie tarefas no <a th:href="@{/governanca}">Kanban</a>.
-            </p>
-          </div>
-        </div>
-
-        <div class="card animate-fade">
+        <div class="card">
           <div class="card-header">
-            <h3 th:text="${diagnosticoReal} ? 'Gaps Prioritários' : 'Gaps Críticos'">Gaps Críticos</h3>
-            <a th:href="@{/governanca}" class="btn btn-ghost btn-sm">Ver todos →</a>
+            <h3>Gaps Prioritários</h3>
+            <a th:href="@{/governanca}" class="btn btn-ghost btn-sm">
+              <span>Ver todos</span>
+              <svg th:replace="~{fragments/icons :: icon('arrow-right')}"></svg>
+            </a>
           </div>
           <div class="card-body" style="padding: 0;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Gap</th>
-                  <th>Função</th>
-                  <th>MIL</th>
-                </tr>
-              </thead>
-              <tbody th:if="${!diagnosticoReal}">
-                <tr>
-                  <td style="font-weight: 500;">Plano de recuperação inexistente</td>
-                  <td><span class="nist-badge nist-rc">RC</span></td>
-                  <td><span class="mil-badge mil-0">MIL 0</span></td>
-                </tr>
-                <tr>
-                  <td style="font-weight: 500;">SIEM/logs não centralizados</td>
-                  <td><span class="nist-badge nist-de">DE</span></td>
-                  <td><span class="mil-badge mil-0">MIL 0</span></td>
-                </tr>
-                <tr>
-                  <td style="font-weight: 500;">Sem testes de intrusão</td>
-                  <td><span class="nist-badge nist-de">DE</span></td>
-                  <td><span class="mil-badge mil-1">MIL 1</span></td>
-                </tr>
-                <tr>
-                  <td style="font-weight: 500;">Inventário de ativos incompleto</td>
-                  <td><span class="nist-badge nist-gv">GV</span></td>
-                  <td><span class="mil-badge mil-1">MIL 1</span></td>
-                </tr>
-                <tr>
-                  <td style="font-weight: 500;">Resposta a incidentes informal</td>
-                  <td><span class="nist-badge nist-rs">RS</span></td>
-                  <td><span class="mil-badge mil-1">MIL 1</span></td>
-                </tr>
-              </tbody>
-              <tbody th:if="${diagnosticoReal}">
-                <tr th:each="g : ${painel.gapsPrioritarios}">
-                  <td style="font-weight: 500;" th:text="${g.titulo}">Plano de recuperação inexistente</td>
-                  <td><span class="nist-badge" th:classappend="'nist-' + ${#strings.toLowerCase(g.funcaoSigla)}" th:text="${g.funcaoSigla}">RC</span></td>
-                  <td><span class="mil-badge" th:classappend="'mil-' + ${g.milAtual}" th:text="'MIL ' + ${g.milAtual}">MIL 0</span></td>
-                </tr>
-                <tr th:if="${#lists.isEmpty(painel.gapsPrioritarios)}">
-                  <td colspan="3" style="color: var(--text-muted);">Nenhum gap abaixo do MIL 2 no último diagnóstico.</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Controle / Lacuna</th>
+                    <th>Função</th>
+                    <th>MIL</th>
+                  </tr>
+                </thead>
+                <tbody th:if="${!diagnosticoReal}">
+                  <tr>
+                    <td>
+                      <span class="gap-code-cell">
+                        <span class="status-bar crit"></span>
+                        <span class="code-tag">RC-01</span>
+                      </span>
+                    </td>
+                    <td><span class="gap-title">Plano de recuperação inexistente</span></td>
+                    <td><span class="nist-badge nist-rc">RC</span></td>
+                    <td><span class="mil-badge mil-0">MIL 0</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="gap-code-cell">
+                        <span class="status-bar crit"></span>
+                        <span class="code-tag">DE-01</span>
+                      </span>
+                    </td>
+                    <td><span class="gap-title">SIEM/logs não centralizados</span></td>
+                    <td><span class="nist-badge nist-de">DE</span></td>
+                    <td><span class="mil-badge mil-0">MIL 0</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="gap-code-cell">
+                        <span class="status-bar warn"></span>
+                        <span class="code-tag">DE-03</span>
+                      </span>
+                    </td>
+                    <td><span class="gap-title">Sem testes de intrusão</span></td>
+                    <td><span class="nist-badge nist-de">DE</span></td>
+                    <td><span class="mil-badge mil-1">MIL 1</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="gap-code-cell">
+                        <span class="status-bar warn"></span>
+                        <span class="code-tag">GV-01</span>
+                      </span>
+                    </td>
+                    <td><span class="gap-title">Inventário de ativos incompleto</span></td>
+                    <td><span class="nist-badge nist-gv">GV</span></td>
+                    <td><span class="mil-badge mil-1">MIL 1</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="gap-code-cell">
+                        <span class="status-bar warn"></span>
+                        <span class="code-tag">RS-01</span>
+                      </span>
+                    </td>
+                    <td><span class="gap-title">Resposta a incidentes informal</span></td>
+                    <td><span class="nist-badge nist-rs">RS</span></td>
+                    <td><span class="mil-badge mil-1">MIL 1</span></td>
+                  </tr>
+                </tbody>
+                <tbody th:if="${diagnosticoReal}">
+                  <tr th:each="g : ${painel.gapsPrioritarios}">
+                    <td>
+                      <span class="gap-code-cell">
+                        <span class="status-bar" th:classappend="${g.milAtual == 0} ? ' crit' : ' warn'"></span>
+                        <span class="code-tag" th:text="${g.codigoQuestao}">GV-01</span>
+                      </span>
+                    </td>
+                    <td><span class="gap-title" th:text="${g.titulo}">Plano de recuperação inexistente</span></td>
+                    <td><span class="nist-badge" th:classappend="'nist-' + ${#strings.toLowerCase(g.funcaoSigla)}" th:text="${g.funcaoSigla}">RC</span></td>
+                    <td><span class="mil-badge" th:classappend="'mil-' + ${g.milAtual}" th:text="'MIL ' + ${g.milAtual}">MIL 0</span></td>
+                  </tr>
+                  <tr th:if="${#lists.isEmpty(painel.gapsPrioritarios)}">
+                    <td colspan="4" class="empty-table-cell">
+                      <span class="empty-table-inline">
+                        <span class="status-dot ok"></span>
+                        <span>Nenhum gap abaixo do MIL 2 no último diagnóstico concluído.</span>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Atividade Recente</h3>
+            <span class="code-tag">AUDITORIA</span>
+          </div>
+          <div class="card-body">
+            <div class="activity-list" th:if="${not #lists.isEmpty(atividades)}">
+              <div class="activity-item" th:each="a : ${atividades}">
+                <span class="status-dot" th:style="'background: ' + ${a.cor} + ';'"></span>
+                <div class="activity-body">
+                  <div class="activity-text" th:text="${a.texto}">Tarefa criada no Kanban</div>
+                  <div class="activity-time" th:text="${a.quando}">16/11/2026 às 14:32</div>
+                </div>
+              </div>
+            </div>
+            <div class="empty-state" th:if="${#lists.isEmpty(atividades)}">
+              <svg th:replace="~{fragments/icons :: icon('history')}"></svg>
+              <h4>Nenhum evento registrado</h4>
+              <p>Conclua um <a th:href="@{/diagnostico}">diagnóstico</a> ou movimente tarefas em <a th:href="@{/governanca}">Governança</a>.</p>
+            </div>
           </div>
         </div>
       </div>

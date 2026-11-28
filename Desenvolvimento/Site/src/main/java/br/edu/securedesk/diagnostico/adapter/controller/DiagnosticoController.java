@@ -35,10 +35,9 @@ public class DiagnosticoController {
     private static final int ITENS_POR_CELULA = 3;
     private static final DateTimeFormatter DATA_CURTA = DateTimeFormatter.ofPattern("dd/MM/yy");
 
+    /** Chave do ícone SVG (fragments/icons.html) de cada função do NIST CSF 2.0. */
     private static final Map<String, String> ICONES = Map.of(
-            "GV", "🏛️", "ID", "🔍", "PR", "🛡️", "DE", "🔔", "RS", "🚨", "RC", "♻️");
-    private static final Map<String, String> FUNDOS = Map.of(
-            "GV", "#F3E8FF", "ID", "#DBEAFE", "PR", "#D1FAE5", "DE", "#FEF3C7", "RS", "#FEE2E2", "RC", "#CFFAFE");
+            "GV", "landmark", "ID", "search", "PR", "shield", "DE", "bell", "RS", "siren", "RC", "refresh");
 
     private final DiagnosticoInputBoundary diagnosticoInputBoundary;
     private final EmpresaAtual empresaAtual;
@@ -62,7 +61,6 @@ public class DiagnosticoController {
     public String diagnostico(Model model) {
         model.addAttribute("questionario", diagnosticoInputBoundary.carregarQuestionario(empresaAtual.id()));
         model.addAttribute("iconesFuncao", ICONES);
-        model.addAttribute("fundosFuncao", FUNDOS);
         return "diagnostico/diagnostico";
     }
 

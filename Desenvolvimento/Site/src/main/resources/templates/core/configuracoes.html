@@ -5,149 +5,11 @@
   <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SecureDesk - Configurações</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/css/styles.css}">
-  <style>
-    .settings-layout {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 24px;
-    }
-
-    .settings-menu {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 12px;
-      position: sticky;
-      top: calc(var(--topbar-height) + 28px);
-      align-self: start;
-    }
-
-    .settings-menu-item {
-      display: flex; align-items: center; gap: 10px;
-      padding: 10px 14px;
-      border-radius: var(--radius);
-      font-size: 13.5px; font-weight: 500;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all 0.2s;
-      margin-bottom: 2px;
-      text-decoration: none;
-    }
-    .settings-menu-item:hover { background: var(--primary-50); color: var(--primary); }
-    .settings-menu-item.active { background: var(--primary-50); color: var(--primary-500); font-weight: 600; }
-
-    .settings-section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      margin-bottom: 20px;
-    }
-
-    .settings-section h3 {
-      font-size: 16px; margin-bottom: 4px;
-    }
-    .settings-section .section-desc {
-      font-size: 13px; color: var(--text-secondary);
-      margin-bottom: 24px;
-    }
-
-    .setting-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border-light);
-    }
-    .setting-row:last-child { border-bottom: none; }
-    .setting-row .setting-info h5 { font-size: 14px; margin-bottom: 2px; }
-    .setting-row .setting-info p { font-size: 12px; color: var(--text-muted); }
-
-    /* Toggle switch */
-    .toggle {
-      position: relative;
-      width: 44px; height: 24px;
-      cursor: pointer;
-    }
-    .toggle input { opacity: 0; width: 0; height: 0; }
-    .toggle .slider {
-      position: absolute; inset: 0;
-      background: #CBD5E1;
-      border-radius: 100px;
-      transition: 0.3s;
-    }
-    .toggle .slider::before {
-      content: '';
-      position: absolute;
-      width: 18px; height: 18px;
-      border-radius: 50%;
-      background: white;
-      top: 3px; left: 3px;
-      transition: 0.3s;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-    .toggle input:checked + .slider { background: var(--primary-500); }
-    .toggle input:checked + .slider::before { transform: translateX(20px); }
-
-    .user-row {
-      display: flex; align-items: center; gap: 14px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border-light);
-    }
-    .user-row:last-child { border-bottom: none; }
-    .user-row .user-avatar-lg {
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 14px; font-weight: 600; color: #fff;
-      flex-shrink: 0;
-    }
-    .user-row .user-details { flex: 1; }
-    .user-row .user-details h5 { font-size: 14px; margin-bottom: 1px; }
-    .user-row .user-details p { font-size: 12px; color: var(--text-muted); }
-
-    .danger-zone {
-      border-color: var(--danger);
-      background: var(--danger-light);
-    }
-    .danger-zone h3 { color: var(--danger); }
-
-    .company-logo-placeholder {
-      width: 80px; height: 80px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #1E3A5F, #0891B2);
-      display: flex; align-items: center; justify-content: center;
-      color: white;
-      font-size: 28px; font-weight: 800;
-      margin-bottom: 16px;
-    }
-
-    .alert-banner {
-      padding: 14px 18px;
-      border-radius: var(--radius);
-      margin-bottom: 20px;
-      font-size: 13.5px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .alert-success {
-      background: #ECFDF5;
-      border: 1px solid #10B981;
-      color: #065F46;
-    }
-    .alert-error {
-      background: #FEF2F2;
-      border: 1px solid #EF4444;
-      color: #991B1B;
-    }
-    .field-error {
-      color: #DC2626;
-      font-size: 11.5px;
-      margin-top: 4px;
-    }
-  </style>
+  <link rel="stylesheet" th:href="@{/css/pages/configuracoes.css}">
 </head>
 <body>
 <div class="app-layout">
@@ -162,402 +24,504 @@
 
     <div class="page-content">
       <div class="page-header">
-        <h1>Configurações</h1>
-        <p>Gerencie o perfil da empresa, usuários, notificações e preferências do sistema.</p>
+        <div class="page-heading">
+          <span class="eyebrow">Administração do Ambiente · RBAC &amp; Governança</span>
+          <h1>Configurações</h1>
+          <p>Gerencie o perfil institucional da PME, contas de acesso e permissões, preferências operacionais e controles de segurança.</p>
+        </div>
+        <div class="page-meta">
+          <span class="badge badge-mono" th:text="${usuarioPerfil != null ? 'Sessão: ' + usuarioPerfil : 'Sessão: Administrador'}">Sessão: Administrador</span>
+        </div>
+      </div>
+
+      <!-- Aviso de RBAC para perfis não-administradores -->
+      <div class="alert alert-info" th:if="${podeAdministrar != null and !podeAdministrar}">
+        <svg th:replace="~{fragments/icons :: icon('lock')}"></svg>
+        <div>
+          <strong>Escopo administrativo restrito (RF02):</strong>
+          <span th:if="${podeEditar}">seu perfil Editor opera módulos técnicos, mas alterações cadastrais da empresa e gerenciamento de usuários exigem perfil Administrador.</span>
+          <span th:unless="${podeEditar}">seu perfil Visualizador opera em modo somente leitura em toda a plataforma.</span>
+        </div>
       </div>
 
       <div class="settings-layout">
-        <!-- Settings Menu -->
-        <div class="settings-menu">
+        <!-- Navegação lateral de seções -->
+        <nav class="settings-menu" aria-label="Seções de configurações">
+          <span class="eyebrow settings-menu-title">Seções</span>
           <a class="settings-menu-item active" href="#empresa">
-            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
+            <svg th:replace="~{fragments/icons :: icon('building')}"></svg>
             Empresa
           </a>
           <a class="settings-menu-item" href="#usuarios">
-            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            <svg th:replace="~{fragments/icons :: icon('users')}"></svg>
             Usuários
           </a>
           <a class="settings-menu-item" href="#notificacoes">
-            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <svg th:replace="~{fragments/icons :: icon('bell')}"></svg>
             Notificações
           </a>
           <a class="settings-menu-item" href="#seguranca">
-            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <svg th:replace="~{fragments/icons :: icon('shield')}"></svg>
             Segurança
           </a>
-          <a class="settings-menu-item" href="#perigo">
-            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/></svg>
+          <div class="settings-menu-divider"></div>
+          <a class="settings-menu-item danger-link" href="#perigo">
+            <svg th:replace="~{fragments/icons :: icon('alert-triangle')}"></svg>
             Zona de Perigo
           </a>
-        </div>
+        </nav>
 
-        <!-- Settings Content -->
-        <div>
-          <!-- Empresa -->
-          <div class="settings-section" id="empresa">
-            <h3>Perfil da Empresa</h3>
-            <p class="section-desc">Informações básicas da empresa cliente cadastrada no sistema.</p>
+        <!-- Conteúdo das seções -->
+        <div class="settings-stack">
 
-            <div class="company-logo-placeholder">IT</div>
+          <!-- 1. Perfil da Empresa -->
+          <section class="settings-section" id="empresa">
+            <div class="settings-section-header">
+              <div>
+                <h3>
+                  <svg th:replace="~{fragments/icons :: icon('building')}"></svg>
+                  <span>Perfil da Empresa</span>
+                </h3>
+                <p class="section-desc">Dados institucionais e enquadramento de porte da PME monitorada no ambiente.</p>
+              </div>
+              <span class="code-tag">GV.OC-01</span>
+            </div>
 
-            <div th:if="${empresaSucesso}" class="alert-banner alert-success" role="status" th:text="${empresaSucesso}">Perfil atualizado.</div>
-            <div th:if="${empresaErro}" class="alert-banner alert-error" role="alert" th:text="${empresaErro}">Erro ao salvar o perfil.</div>
-
-            <form id="empresaForm" th:action="@{/configuracoes/empresa}" method="post">
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                <div class="form-group">
-                  <label class="form-label" for="empresa-nome">Nome da Empresa</label>
-                  <input class="form-input" id="empresa-nome" name="nomeEmpresa" th:value="${empresaNome}" value="InnovaTech Soluções Ltda." maxlength="150" required>
+            <div class="settings-section-body">
+              <div class="company-identity">
+                <div class="company-monogram">
+                  <svg th:replace="~{fragments/icons :: icon('building')}"></svg>
                 </div>
-                <div class="form-group">
-                  <label class="form-label" for="empresa-cnpj">CNPJ</label>
-                  <input class="form-input" id="empresa-cnpj" name="cnpj" th:value="${empresaCnpj}" value="12.345.678/0001-90" maxlength="18">
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="empresa-setor">Setor</label>
-                  <select class="form-select" id="empresa-setor" name="setor">
-                    <option th:each="opcao : ${ {'Comércio', 'Tecnologia', 'Serviços', 'Indústria', 'Saúde'} }"
-                            th:value="${opcao}" th:text="${opcao}" th:selected="${opcao == empresaSetor}">Tecnologia</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="empresa-porte">Porte</label>
-                  <select class="form-select" id="empresa-porte" name="porte">
-                    <option th:each="opcao : ${ {'Microempresa', 'Pequena Empresa', 'Média Empresa'} }"
-                            th:value="${opcao}" th:text="${opcao}" th:selected="${opcao == empresaPorte}">Pequena Empresa</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="empresa-funcionarios">Nº de Funcionários</label>
-                  <input class="form-input" id="empresa-funcionarios" name="numeroFuncionarios" type="number" min="0" th:value="${empresaFuncionarios}" value="12">
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Nº de Dispositivos Gerenciados (Trava 100 ativos)</label>
-                  <input class="form-input" type="number" max="100" th:value="${totalAtivos}" value="0" readonly>
-                  <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;" th:text="${trava100Ativos != null ? trava100Ativos : '0 de 100 ativos gerenciados (trava PME em conformidade)'}">0 de 100 ativos gerenciados (trava PME em conformidade)</div>
-                </div>
-                <div class="form-group" style="grid-column: span 2;">
-                  <label class="form-label" for="empresa-endereco">Endereço</label>
-                  <input class="form-input" id="empresa-endereco" name="endereco" th:value="${empresaEndereco}" value="Rua das Inovações, 123 - São Paulo, SP" maxlength="200">
+                <div class="company-identity-info">
+                  <div class="company-identity-name" th:text="${empresaNome != null ? empresaNome : 'InnovaTech Soluções Ltda.'}">InnovaTech Soluções Ltda.</div>
+                  <div class="company-identity-meta">
+                    <span th:text="${empresaCnpj != null and !empresaCnpj.isEmpty() ? 'CNPJ ' + empresaCnpj : 'CNPJ não informado'}">CNPJ 12.345.678/0001-90</span>
+                    <span>·</span>
+                    <span th:text="${empresaPorte != null ? empresaPorte : 'Pequena Empresa'}">Pequena Empresa</span>
+                    <span>·</span>
+                    <span th:text="'Parque RN01: ' + (${ativosTexto != null ? ativosTexto : '0/100'})">Parque RN01: 0/100</span>
+                  </div>
                 </div>
               </div>
-              <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
-                <button type="submit" class="btn btn-primary">Salvar Perfil da Empresa</button>
+
+              <div th:if="${empresaSucesso}" class="alert-banner alert-success" role="status">
+                <svg th:replace="~{fragments/icons :: icon('check-circle')}"></svg>
+                <span th:text="${empresaSucesso}">Perfil atualizado.</span>
               </div>
-            </form>
-          </div>
+              <div th:if="${empresaErro}" class="alert-banner alert-error" role="alert">
+                <svg th:replace="~{fragments/icons :: icon('alert-circle')}"></svg>
+                <span th:text="${empresaErro}">Erro ao salvar o perfil.</span>
+              </div>
 
-          <!-- Usuários -->
-          <div class="settings-section" id="usuarios">
-            <!-- Alertas Flash -->
-            <div th:if="${sucesso}" class="alert-banner alert-success" role="alert">
-              <span th:text="${sucesso}">Operação realizada com sucesso!</span>
-            </div>
+              <form id="empresaForm" th:action="@{/configuracoes/empresa}" method="post">
+                <fieldset class="settings-fieldset" th:disabled="${podeAdministrar != null and !podeAdministrar}">
+                  <div class="form-grid-2">
+                    <div class="form-group">
+                      <label class="form-label" for="empresa-nome">Nome da Empresa *</label>
+                      <input class="form-input" id="empresa-nome" name="nomeEmpresa" th:value="${empresaNome}" value="InnovaTech Soluções Ltda." maxlength="150" required>
+                    </div>
 
-            <div th:if="${erro}" class="alert-banner alert-error" role="alert">
-              <span th:text="${erro}">Erro ao processar solicitação.</span>
-            </div>
+                    <div class="form-group">
+                      <label class="form-label" for="empresa-cnpj">CNPJ</label>
+                      <input class="form-input mono" id="empresa-cnpj" name="cnpj" th:value="${empresaCnpj}" value="12.345.678/0001-90" maxlength="18">
+                    </div>
 
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
-              <h3>Gerenciamento de Usuários</h3>
-            </div>
-            <p class="section-desc">Gerencie quem tem acesso à plataforma e seus níveis de permissão (NIST CSF 2.0 PR.AC & C2M2).</p>
+                    <div class="form-group">
+                      <label class="form-label" for="empresa-setor">Setor</label>
+                      <select class="form-select" id="empresa-setor" name="setor">
+                        <option th:each="opcao : ${ {'Comércio', 'Tecnologia', 'Serviços', 'Indústria', 'Saúde'} }"
+                                th:value="${opcao}" th:text="${opcao}" th:selected="${opcao == empresaSetor}">Tecnologia</option>
+                      </select>
+                    </div>
 
-            <!-- Formulário Thymeleaf Real (Cadastrar / Editar Usuário) -->
-            <div style="padding: 20px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 24px;">
-              <h4 style="font-size: 15px; font-weight: 600; margin-bottom: 4px;"
-                  th:text="${usuarioEmEdicaoId != null ? 'Editar Colaborador #' + usuarioEmEdicaoId : 'Cadastrar Novo Usuário da PME'}">
-                Cadastrar Novo Usuário da PME
-              </h4>
-              <p style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 16px;">
-                Preencha os dados do colaborador para concessão de acesso e controle LGPD (RN04 / RN05).
-              </p>
+                    <div class="form-group">
+                      <label class="form-label" for="empresa-porte">Porte</label>
+                      <select class="form-select" id="empresa-porte" name="porte">
+                        <option th:each="opcao : ${ {'Microempresa', 'Pequena Empresa', 'Média Empresa'} }"
+                                th:value="${opcao}" th:text="${opcao}" th:selected="${opcao == empresaPorte}">Pequena Empresa</option>
+                      </select>
+                    </div>
 
-              <form th:action="${usuarioEmEdicaoId != null ? '/configuracoes/usuarios/' + usuarioEmEdicaoId : '/configuracoes/usuarios'}"
-                    th:object="${usuarioForm}"
-                    method="post">
+                    <div class="form-group">
+                      <label class="form-label" for="empresa-funcionarios">Nº de Funcionários</label>
+                      <input class="form-input mono" id="empresa-funcionarios" name="numeroFuncionarios" type="number" min="0" th:value="${empresaFuncionarios}" value="12">
+                    </div>
 
-                <input type="hidden" th:field="*{empresaId}">
-                <input type="hidden" th:field="*{consentimentoLgpd}">
+                    <div class="form-group">
+                      <label class="form-label" for="empresa-ativos-readonly">Dispositivos Gerenciados (Trava RN01)</label>
+                      <input class="form-input mono" id="empresa-ativos-readonly" type="number" max="100" th:value="${totalAtivos}" value="0" readonly>
+                      <div class="form-hint" th:text="${trava100Ativos != null ? trava100Ativos : '0 de 100 ativos gerenciados (trava PME em conformidade)'}">0 de 100 ativos gerenciados (trava PME em conformidade)</div>
+                    </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
-                  <div class="form-group">
-                    <label class="form-label" for="nome">Nome *</label>
-                    <input id="nome" type="text" class="form-input" th:field="*{nome}" placeholder="Ex: Gabriel">
-                    <div class="field-error" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}">Erro no nome</div>
+                    <div class="form-group col-span-2">
+                      <label class="form-label" for="empresa-endereco">Endereço</label>
+                      <input class="form-input" id="empresa-endereco" name="endereco" th:value="${empresaEndereco}" value="Rua das Inovações, 123 - São Paulo, SP" maxlength="200">
+                    </div>
                   </div>
 
-                  <div class="form-group">
-                    <label class="form-label" for="sobrenome">Sobrenome</label>
-                    <input id="sobrenome" type="text" class="form-input" th:field="*{sobrenome}" placeholder="Ex: Andrew">
-                    <div class="field-error" th:if="${#fields.hasErrors('sobrenome')}" th:errors="*{sobrenome}">Erro no sobrenome</div>
+                  <div class="section-actions">
+                    <button type="submit" form="empresaForm" class="btn btn-primary">Salvar Perfil da Empresa</button>
                   </div>
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
-                  <div class="form-group">
-                    <label class="form-label" for="email">E-mail Corporativo *</label>
-                    <input id="email" type="email" class="form-input" th:field="*{email}" placeholder="usuario@innovatech.com.br">
-                    <div class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Erro no e-mail</div>
-                  </div>
-
-                  <div class="form-group">
-                    <label class="form-label" for="senha">
-                      <span th:text="${usuarioEmEdicaoId != null ? 'Senha (mín. 8 carac. para atualizar)' : 'Senha de Acesso (Mín. 8 caracteres) *'}">Senha de Acesso *</span>
-                    </label>
-                    <input id="senha" type="password" class="form-input" th:field="*{senha}" minlength="8" placeholder="••••••••">
-                    <div class="field-error" th:if="${#fields.hasErrors('senha')}" th:errors="*{senha}">Erro na senha</div>
-                  </div>
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px;">
-                  <div class="form-group">
-                    <label class="form-label" for="perfil">Perfil de Acesso (RF02) *</label>
-                    <select id="perfil" class="form-select" th:field="*{perfil}">
-                      <option th:each="p : ${perfisUsuario}"
-                              th:value="${p}"
-                              th:text="${p.name() + ' - ' + p.descricao}">
-                        EDITOR
-                      </option>
-                    </select>
-                    <div class="field-error" th:if="${#fields.hasErrors('perfil')}" th:errors="*{perfil}">Erro no perfil</div>
-                  </div>
-
-                  <div class="form-group" style="display: flex; flex-direction: column; justify-content: center;">
-                    <label class="form-label">Status da Conta</label>
-                    <label style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; margin-top: 6px; cursor: pointer;">
-                      <input type="checkbox" th:field="*{ativo}">
-                      <span>Conta ativa com permissão de login</span>
-                    </label>
-                  </div>
-                </div>
-
-                <div style="display: flex; gap: 10px;">
-                  <button type="submit" class="btn btn-primary btn-sm"
-                          th:text="${usuarioEmEdicaoId != null ? 'Salvar Alterações' : 'Cadastrar Colaborador'}">
-                    Cadastrar Colaborador
-                  </button>
-                  <a th:if="${usuarioEmEdicaoId != null}" th:href="@{/configuracoes}" class="btn btn-secondary btn-sm">Cancelar</a>
-                </div>
+                </fieldset>
               </form>
             </div>
+          </section>
 
-            <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 12px; color: var(--text-secondary);">
-              Colaboradores Cadastrados
-            </h4>
+          <!-- 2. Gerenciamento de Usuários -->
+          <section class="settings-section" id="usuarios">
+            <div class="settings-section-header">
+              <div>
+                <h3>
+                  <svg th:replace="~{fragments/icons :: icon('users')}"></svg>
+                  <span>Gerenciamento de Usuários</span>
+                </h3>
+                <p class="section-desc">Controle de identidades, perfis de acesso RBAC (NIST CSF 2.0 PR.AA) e aceite LGPD (RN04 / RN05).</p>
+              </div>
+              <span class="code-tag">PR.AA-01</span>
+            </div>
 
-            <!-- Listagem Dinâmica Thymeleaf -->
-            <div th:if="${not #lists.isEmpty(usuarios)}">
-              <div class="user-row" th:each="item : ${usuarios}">
-                <div class="user-avatar-lg"
-                     th:style="'background: ' + (${item.ativo} ? 'linear-gradient(135deg, #2563EB, #0891B2)' : '#94A3B8')"
-                     th:text="${item.iniciais != null and !item.iniciais.isEmpty() ? item.iniciais : 'US'}">GA</div>
-                <div class="user-details">
-                  <h5 th:text="${item.nomeCompleto}">SecureDesk User</h5>
-                  <p th:text="${item.email}">admin@innovatech.com.br</p>
+            <div class="settings-section-body">
+              <div th:if="${sucesso}" class="alert-banner alert-success" role="alert">
+                <svg th:replace="~{fragments/icons :: icon('check-circle')}"></svg>
+                <span th:text="${sucesso}">Operação realizada com sucesso!</span>
+              </div>
+
+              <div th:if="${erro}" class="alert-banner alert-error" role="alert">
+                <svg th:replace="~{fragments/icons :: icon('alert-circle')}"></svg>
+                <span th:text="${erro}">Erro ao processar solicitação.</span>
+              </div>
+
+              <!-- Formulário Thymeleaf Real (Cadastrar / Editar Usuário) -->
+              <div class="user-form-panel">
+                <div class="user-form-header">
+                  <div>
+                    <h4 th:text="${usuarioEmEdicaoId != null ? 'Editar Colaborador #' + usuarioEmEdicaoId : 'Cadastrar Novo Usuário da PME'}">
+                      Cadastrar Novo Usuário da PME
+                    </h4>
+                    <p>Defina as credenciais corporativas e o papel operacional. O aceite LGPD será exigido no primeiro login (RN05).</p>
+                  </div>
+                  <span class="badge badge-mono" th:if="${usuarioEmEdicaoId != null}" th:text="'ID #' + ${usuarioEmEdicaoId}">ID #1</span>
                 </div>
-                <span class="badge"
-                      th:classappend="${item.perfil != null and item.perfil.name() == 'ADMINISTRADOR'} ? ' badge-blue' : (${item.perfil != null and item.perfil.name() == 'EDITOR'} ? ' badge-green' : ' badge-gray')"
-                      th:text="${item.perfil != null ? item.perfil.descricao : 'Visualizador'}">Administrador</span>
-                <span class="badge"
-                      th:classappend="${item.ativo} ? ' badge-green' : ' badge-gray'"
-                      th:text="${item.ativo ? 'Ativo' : 'Inativo'}">Ativo</span>
-                <div style="display: flex; gap: 6px; align-items: center;">
-                  <a th:href="@{/configuracoes/usuarios/{id}/editar(id=${item.id})}" class="btn btn-ghost btn-sm">Editar</a>
-                  <form th:action="@{/configuracoes/usuarios/{id}/status(id=${item.id})}" method="post" style="display:inline;">
-                    <button type="submit" class="btn btn-secondary btn-sm"
-                            th:text="${item.ativo ? 'Inativar' : 'Ativar'}">Inativar</button>
-                  </form>
-                  <form th:action="@{/configuracoes/usuarios/{id}/excluir(id=${item.id})}" method="post" style="display:inline;">
-                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Deseja realmente excluir este usuário?')">Excluir</button>
-                  </form>
-                </div>
-              </div>
-            </div>
 
-            <!-- Fallback visual caso a lista esteja vazia -->
-            <div th:if="${#lists.isEmpty(usuarios)}">
-              <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
-                Nenhum usuário persistido no banco de dados. Exibindo colaboradores fictícios da demonstração:
-              </div>
-              <div class="user-row">
-                <div class="user-avatar-lg" style="background: linear-gradient(135deg, #2563EB, #0891B2);" th:text="${usuarioAvatar != null ? usuarioAvatar : 'GA'}">GA</div>
-                <div class="user-details">
-                  <h5 th:text="${usuarioNome != null ? usuarioNome : 'SecureDesk User'}">SecureDesk User</h5>
-                  <p th:text="${usuarioEmail != null ? usuarioEmail : 'admin@innovatech.com.br'}">admin@innovatech.com.br</p>
-                </div>
-                <span class="badge badge-blue" th:text="${usuarioPerfil != null ? usuarioPerfil : 'Administrador'}">Administrador</span>
-                <span class="badge badge-green">Ativo</span>
-                <button class="btn btn-ghost btn-sm" disabled title="Item demonstrativo">Editar</button>
-              </div>
-              <div class="user-row">
-                <div class="user-avatar-lg" style="background: linear-gradient(135deg, #7C3AED, #A855F7);">BC</div>
-                <div class="user-details">
-                  <h5>Bruno Calvacante</h5>
-                  <p>bruno@innovatech.com.br</p>
-                </div>
-                <span class="badge badge-green">Editor</span>
-                <span class="badge badge-green">Ativo</span>
-                <button class="btn btn-ghost btn-sm" disabled title="Item demonstrativo">Editar</button>
-              </div>
-              <div class="user-row">
-                <div class="user-avatar-lg" style="background: linear-gradient(135deg, #059669, #10B981);">LO</div>
-                <div class="user-details">
-                  <h5>Lucas Oliveira</h5>
-                  <p>lucas@innovatech.com.br</p>
-                </div>
-                <span class="badge badge-green">Editor</span>
-                <span class="badge badge-green">Ativo</span>
-                <button class="btn btn-ghost btn-sm" disabled title="Item demonstrativo">Editar</button>
-              </div>
-              <div class="user-row">
-                <div class="user-avatar-lg" style="background: linear-gradient(135deg, #D97706, #F59E0B);">RM</div>
-                <div class="user-details">
-                  <h5>Rafael Melo</h5>
-                  <p>rafael@innovatech.com.br</p>
-                </div>
-                <span class="badge badge-gray">Visualizador</span>
-                <span class="badge badge-green">Ativo</span>
-                <button class="btn btn-ghost btn-sm" disabled title="Item demonstrativo">Editar</button>
-              </div>
-            </div>
-          </div>
+                <form th:action="${usuarioEmEdicaoId != null} ? @{/configuracoes/usuarios/{id}(id=${usuarioEmEdicaoId})} : @{/configuracoes/usuarios}"
+                      th:object="${usuarioForm}"
+                      method="post">
 
-          <!-- Notificações -->
-          <div class="settings-section" id="notificacoes">
-            <h3>Preferências de Notificação</h3>
-            <p class="section-desc">Configure quando e como você deseja ser notificado sobre eventos do sistema.</p>
+                  <input type="hidden" th:field="*{empresaId}">
+                  <input type="hidden" th:field="*{consentimentoLgpd}">
 
-            <div class="setting-row">
-              <div class="setting-info">
-                <h5>Revisão de políticas</h5>
-                <p>Receber alerta quando uma política estiver próxima do vencimento</p>
-              </div>
-              <label class="toggle"><input type="checkbox" checked><span class="slider"></span></label>
-            </div>
-            <div class="setting-row">
-              <div class="setting-info">
-                <h5>Gaps críticos identificados</h5>
-                <p>Notificar imediatamente quando um novo gap MIL 0 for identificado</p>
-              </div>
-              <label class="toggle"><input type="checkbox" checked><span class="slider"></span></label>
-            </div>
-            <div class="setting-row">
-              <div class="setting-info">
-                <h5>Tarefas atrasadas</h5>
-                <p>Alertar quando uma tarefa de remediação ultrapassar o prazo</p>
-              </div>
-              <label class="toggle"><input type="checkbox" checked><span class="slider"></span></label>
-            </div>
-            <div class="setting-row">
-              <div class="setting-info">
-                <h5>Relatório semanal por e-mail</h5>
-                <p>Resumo semanal do progresso de maturidade e tarefas</p>
-              </div>
-              <label class="toggle"><input type="checkbox"><span class="slider"></span></label>
-            </div>
-            <div class="setting-row">
-              <div class="setting-info">
-                <h5>Lembrete de reavaliação</h5>
-                <p>Sugerir novo diagnóstico a cada 90 dias</p>
-              </div>
-              <label class="toggle"><input type="checkbox" checked><span class="slider"></span></label>
-            </div>
+                  <fieldset class="settings-fieldset" th:disabled="${podeAdministrar != null and !podeAdministrar}">
+                    <div class="form-grid-2">
+                      <div class="form-group">
+                        <label class="form-label" for="nome">Nome *</label>
+                        <input id="nome" type="text" class="form-input" th:field="*{nome}" placeholder="Ex: Gabriel">
+                        <div class="field-error" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}">Erro no nome</div>
+                      </div>
 
-            <div style="margin-top: 16px;">
-              <label class="form-label">Frequência de Revisão de Políticas</label>
-              <select class="form-select" style="max-width: 300px;">
-                <option>A cada 3 meses</option>
-                <option selected>A cada 6 meses</option>
-                <option>Anualmente</option>
-              </select>
-              <div class="form-hint">Define o intervalo padrão de revisão para novos templates de compliance.</div>
-            </div>
-          </div>
+                      <div class="form-group">
+                        <label class="form-label" for="sobrenome">Sobrenome</label>
+                        <input id="sobrenome" type="text" class="form-input" th:field="*{sobrenome}" placeholder="Ex: Andrew">
+                        <div class="field-error" th:if="${#fields.hasErrors('sobrenome')}" th:errors="*{sobrenome}">Erro no sobrenome</div>
+                      </div>
 
-          <!-- Segurança -->
-          <div class="settings-section" id="seguranca">
-            <h3>Segurança da Conta</h3>
-            <p class="section-desc">Configurações de autenticação e proteção da sua conta.</p>
+                      <div class="form-group">
+                        <label class="form-label" for="email">E-mail Corporativo *</label>
+                        <input id="email" type="email" class="form-input" th:field="*{email}" placeholder="usuario@empresa.com.br">
+                        <div class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Erro no e-mail</div>
+                      </div>
 
-            <div class="setting-row">
-              <div class="setting-info">
-                <h5>Autenticação Multifator (MFA)</h5>
-                <p>Exigir segundo fator de autenticação ao fazer login</p>
-              </div>
-              <label class="toggle"><input type="checkbox" checked><span class="slider"></span></label>
-            </div>
-            <div class="setting-row">
-              <div class="setting-info">
-                <h5>Timeout de Sessão</h5>
-                <p>Encerrar sessão automaticamente após período de inatividade</p>
-              </div>
-              <select class="form-select" style="width: 150px;">
-                <option>15 minutos</option>
-                <option selected>30 minutos</option>
-                <option>1 hora</option>
-                <option>4 horas</option>
-              </select>
-            </div>
-            <div class="setting-row">
-              <div class="setting-info">
-                <h5>Log de Atividades</h5>
-                <p>Registrar todas as ações dos usuários no sistema</p>
-              </div>
-              <label class="toggle"><input type="checkbox" checked><span class="slider"></span></label>
-            </div>
+                      <div class="form-group">
+                        <label class="form-label" for="senha">
+                          <span th:text="${usuarioEmEdicaoId != null ? 'Senha (mín. 8 carac. para atualizar)' : 'Senha de Acesso (Mín. 8 caracteres) *'}">Senha de Acesso *</span>
+                        </label>
+                        <input id="senha" type="password" class="form-input" th:field="*{senha}" minlength="8" placeholder="••••••••">
+                        <div class="field-error" th:if="${#fields.hasErrors('senha')}" th:errors="*{senha}">Erro na senha</div>
+                      </div>
 
-            <div style="margin-top: 20px;">
-              <h5 style="margin-bottom: 12px;">Alterar Senha</h5>
-              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
-                <div class="form-group">
-                  <label class="form-label">Senha Atual</label>
-                  <input class="form-input" type="password" placeholder="••••••••">
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Nova Senha</label>
-                  <input class="form-input" type="password" placeholder="Mín. 8 caracteres">
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Confirmar Nova Senha</label>
-                  <input class="form-input" type="password" placeholder="Repita a nova senha">
+                      <div class="form-group">
+                        <label class="form-label" for="perfil">Perfil de Acesso (RF02) *</label>
+                        <select id="perfil" class="form-select" th:field="*{perfil}">
+                          <option th:each="p : ${perfisUsuario}"
+                                  th:value="${p}"
+                                  th:text="${p.name() + ' - ' + p.descricao}">
+                            EDITOR
+                          </option>
+                        </select>
+                        <div class="field-error" th:if="${#fields.hasErrors('perfil')}" th:errors="*{perfil}">Erro no perfil</div>
+                      </div>
+
+                      <div class="form-group">
+                        <label class="form-label">Status da Conta</label>
+                        <label class="checkbox-inline">
+                          <input type="checkbox" th:field="*{ativo}">
+                          <span>Conta ativa com permissão de autenticação</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="user-form-actions">
+                      <button type="submit" class="btn btn-primary btn-sm"
+                              th:text="${usuarioEmEdicaoId != null ? 'Salvar Alterações' : 'Cadastrar Colaborador'}">
+                        Cadastrar Colaborador
+                      </button>
+                      <a th:if="${usuarioEmEdicaoId != null}" th:href="@{/configuracoes}" class="btn btn-secondary btn-sm">Cancelar</a>
+                    </div>
+                  </fieldset>
+                </form>
+              </div>
+
+              <div class="subsection-heading">
+                <h4>Colaboradores Cadastrados</h4>
+                <span class="badge badge-mono" th:text="${#lists.size(usuarios)} + ' conta(s)'">0 conta(s)</span>
+              </div>
+
+              <!-- Listagem Dinâmica Thymeleaf -->
+              <div class="user-directory" th:if="${not #lists.isEmpty(usuarios)}">
+                <div class="user-row" th:each="item : ${usuarios}">
+                  <div class="user-monogram"
+                       th:classappend="${!item.ativo} ? ' is-inactive' : ''"
+                       th:text="${item.iniciais != null and !item.iniciais.isEmpty() ? item.iniciais : 'US'}">GA</div>
+
+                  <div class="user-details">
+                    <h5 th:text="${item.nomeCompleto}">Colaborador</h5>
+                    <div class="user-details-sub">
+                      <span class="user-email-mono" th:text="${item.email}">usuario@empresa.com.br</span>
+                      <span class="code-tag" th:if="${item.consentimentoLgpdAceito}"
+                            th:text="'LGPD v' + (${item.versaoTermosAceita != null ? item.versaoTermosAceita : '0.1'})">LGPD v0.1</span>
+                    </div>
+                  </div>
+
+                  <div class="user-badges">
+                    <span class="badge"
+                          th:classappend="${item.perfil != null and item.perfil.name() == 'ADMINISTRADOR'} ? ' badge-blue' : (${item.perfil != null and item.perfil.name() == 'EDITOR'} ? ' badge-green' : ' badge-gray')"
+                          th:text="${item.perfil != null ? item.perfil.descricao : 'Visualizador'}">Administrador</span>
+
+                    <span class="badge user-status-badge"
+                          th:classappend="${item.ativo} ? ' badge-green' : ' badge-gray'">
+                      <span class="status-dot" th:classappend="${item.ativo} ? ' ok' : ' neutral'"></span>
+                      <span th:text="${item.ativo ? 'Ativo' : 'Inativo'}">Ativo</span>
+                    </span>
+                  </div>
+
+                  <div class="user-actions">
+                    <a th:if="${podeAdministrar == null or podeAdministrar}"
+                       th:href="@{/configuracoes/usuarios/{id}/editar(id=${item.id})}"
+                       class="btn btn-ghost btn-sm">
+                      <svg th:replace="~{fragments/icons :: icon('edit')}"></svg>
+                      Editar
+                    </a>
+                    <form th:action="@{/configuracoes/usuarios/{id}/status(id=${item.id})}" method="post" class="inline-form">
+                      <button type="submit" class="btn btn-secondary btn-sm"
+                              th:disabled="${podeAdministrar != null and !podeAdministrar}"
+                              th:text="${item.ativo ? 'Inativar' : 'Ativar'}">Inativar</button>
+                    </form>
+                    <form th:action="@{/configuracoes/usuarios/{id}/excluir(id=${item.id})}" method="post" class="inline-form">
+                      <button type="submit" class="btn btn-danger btn-sm"
+                              th:disabled="${podeAdministrar != null and !podeAdministrar}"
+                              onclick="return confirm('Deseja realmente excluir este usuário?')">Excluir</button>
+                    </form>
+                  </div>
                 </div>
               </div>
-              <button class="btn btn-secondary" style="margin-top: 4px;">Alterar Senha</button>
-            </div>
-          </div>
 
-          <!-- Zona de Perigo -->
-          <div class="settings-section danger-zone" id="perigo">
-            <h3>⚠️ Zona de Perigo</h3>
-            <p class="section-desc">Ações irreversíveis que afetam toda a organização.</p>
+              <!-- Estado vazio limpo quando não há colaboradores persistidos -->
+              <div class="empty-state" th:if="${#lists.isEmpty(usuarios)}">
+                <svg th:replace="~{fragments/icons :: icon('users')}"></svg>
+                <h4>Nenhum colaborador cadastrado</h4>
+                <p>Utilize o formulário acima para conceder acesso administrativo, operacional ou de consulta à equipe da PME.</p>
+              </div>
+            </div>
+          </section>
 
-            <div class="setting-row">
-              <div class="setting-info">
-                <h5>Resetar todos os diagnósticos</h5>
-                <p>Remove todo o histórico de avaliações e recomeça do zero</p>
+          <!-- 3. Preferências de Notificação -->
+          <section class="settings-section" id="notificacoes">
+            <div class="settings-section-header">
+              <div>
+                <h3>
+                  <svg th:replace="~{fragments/icons :: icon('bell')}"></svg>
+                  <span>Preferências de Notificação</span>
+                </h3>
+                <p class="section-desc">Alertas operacionais sobre vencimento de normativos, gaps críticos e prazos de remediação.</p>
               </div>
-              <button class="btn btn-danger btn-sm">Resetar</button>
+              <span class="code-tag">ALERTAS</span>
             </div>
-            <div class="setting-row">
-              <div class="setting-info">
-                <h5>Exportar todos os dados</h5>
-                <p>Baixa uma cópia completa de todos os dados da empresa em formato JSON</p>
+
+            <div class="settings-section-body">
+              <fieldset class="settings-fieldset" th:disabled="${podeEditar != null and !podeEditar}">
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h5>Revisão periódica de políticas</h5>
+                    <p>Sinalizar quando um normativo adotado estiver próximo do ciclo de revisão.</p>
+                  </div>
+                  <label class="toggle"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h5>Gaps críticos identificados (MIL 0)</h5>
+                    <p>Notificar na conclusão de diagnósticos com controles em nível MIL 0.</p>
+                  </div>
+                  <label class="toggle"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h5>Tarefas de remediação em atraso</h5>
+                    <p>Destacar itens do plano de ação que ultrapassarem o prazo estipulado.</p>
+                  </div>
+                  <label class="toggle"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h5>Boletim semanal de maturidade</h5>
+                    <p>Consolidado semanal da evolução de scores NIST CSF 2.0 e entregas do Kanban.</p>
+                  </div>
+                  <label class="toggle"><input type="checkbox"><span class="slider"></span></label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h5>Ciclo trimestral de reavaliação</h5>
+                    <p>Lembrar a execução de novo diagnóstico de maturidade a cada 90 dias.</p>
+                  </div>
+                  <label class="toggle"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+
+                <div class="setting-subblock">
+                  <label class="form-label" for="freq-revisao">Frequência Padrão de Revisão de Políticas</label>
+                  <select id="freq-revisao" class="form-select select-medium">
+                    <option>A cada 3 meses</option>
+                    <option selected>A cada 6 meses</option>
+                    <option>Anualmente</option>
+                  </select>
+                  <div class="form-hint">Define o intervalo sugerido ao adotar novos templates no módulo de Compliance.</div>
+                </div>
+              </fieldset>
+            </div>
+          </section>
+
+          <!-- 4. Segurança da Conta -->
+          <section class="settings-section" id="seguranca">
+            <div class="settings-section-header">
+              <div>
+                <h3>
+                  <svg th:replace="~{fragments/icons :: icon('shield')}"></svg>
+                  <span>Segurança da Conta</span>
+                </h3>
+                <p class="section-desc">Parâmetros de sessão, rastreabilidade de auditoria e credenciais de autenticação.</p>
               </div>
-              <button class="btn btn-secondary btn-sm">Exportar</button>
+              <span class="code-tag">PR.AA-03</span>
             </div>
-            <div class="setting-row">
-              <div class="setting-info">
-                <h5>Excluir conta da empresa</h5>
-                <p>Remove permanentemente todos os dados, usuários e histórico. Esta ação é irreversível.</p>
+
+            <div class="settings-section-body">
+              <fieldset class="settings-fieldset" th:disabled="${podeEditar != null and !podeEditar}">
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h5>Autenticação Multifator (MFA)</h5>
+                    <p>Exigir segundo fator de verificação no início de sessão administrativa.</p>
+                  </div>
+                  <label class="toggle"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h5>Expiração por Inatividade (Session Timeout)</h5>
+                    <p>Encerrar automaticamente sessões ociosas no navegador.</p>
+                  </div>
+                  <select class="form-select select-compact mono">
+                    <option>15 minutos</option>
+                    <option selected>30 minutos</option>
+                    <option>1 hora</option>
+                    <option>4 horas</option>
+                  </select>
+                </div>
+
+                <div class="setting-row">
+                  <div class="setting-info">
+                    <h5>Trilha de Auditoria Operacional</h5>
+                    <p>Registrar alterações de políticas, evidências e acessos para conformidade LGPD.</p>
+                  </div>
+                  <label class="toggle"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+
+                <div class="setting-subblock">
+                  <h5>Atualização de Credencial</h5>
+                  <div class="form-grid-3">
+                    <div class="form-group">
+                      <label class="form-label" for="senha-atual">Senha Atual</label>
+                      <input id="senha-atual" class="form-input" type="password" placeholder="••••••••">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="senha-nova">Nova Senha</label>
+                      <input id="senha-nova" class="form-input" type="password" placeholder="Mín. 8 caracteres">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="senha-confirma">Confirmar Nova Senha</label>
+                      <input id="senha-confirma" class="form-input" type="password" placeholder="Repita a nova senha">
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-sm">Alterar Senha</button>
+                </div>
+              </fieldset>
+            </div>
+          </section>
+
+          <!-- 5. Zona de Perigo -->
+          <section class="settings-section danger-zone" id="perigo">
+            <div class="settings-section-header">
+              <div>
+                <h3>
+                  <svg th:replace="~{fragments/icons :: icon('alert-triangle')}"></svg>
+                  <span>Zona de Perigo</span>
+                </h3>
+                <p class="section-desc">Operações administrativas críticas e irreversíveis que impactam toda a organização.</p>
               </div>
-              <button class="btn btn-danger btn-sm">Excluir Empresa</button>
+              <span class="badge badge-red badge-mono">IRREVERSÍVEL</span>
             </div>
-          </div>
+
+            <div class="settings-section-body">
+              <div class="setting-row">
+                <div class="setting-info">
+                  <h5>Resetar histórico de diagnósticos</h5>
+                  <p>Remove avaliações concluídas e rascunhos, retornando aos indicadores de referência.</p>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" th:disabled="${podeAdministrar != null and !podeAdministrar}">Resetar</button>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <h5>Exportar pacote de portabilidade (JSON)</h5>
+                  <p>Gera cópia estruturada de inventário, diagnósticos, tarefas e políticas adotadas.</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" th:disabled="${podeAdministrar != null and !podeAdministrar}">Exportar</button>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <h5>Encerrar e excluir organização</h5>
+                  <p>Remove permanentemente o cadastro da empresa, contas vinculadas e histórico operacional.</p>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" th:disabled="${podeAdministrar != null and !podeAdministrar}">Excluir Empresa</button>
+              </div>
+            </div>
+          </section>
+
         </div>
       </div>
     </div>
   </div>
 </div>
+
+<script>
+  document.querySelectorAll('.settings-menu-item').forEach(function (link) {
+    link.addEventListener('click', function () {
+      document.querySelectorAll('.settings-menu-item').forEach(function (el) {
+        el.classList.remove('active');
+      });
+      link.classList.add('active');
+    });
+  });
+</script>
 </body>
 </html>

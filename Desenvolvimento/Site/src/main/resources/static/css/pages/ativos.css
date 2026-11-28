@@ -1,0 +1,268 @@
+/* ==========================================================================
+   SecureDesk - Inventário de Ativos de TI (/ativos)
+   Usa exclusivamente tokens de tokens.css para compatibilidade total light/dark.
+   ========================================================================== */
+
+/* Painel de Cota RN01 (limite de 100 ativos da PME) */
+.quota-panel {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.quota-summary {
+  padding-right: 20px;
+  border-right: 1px solid var(--border-light);
+}
+
+.quota-summary .eyebrow {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.quota-numbers {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.quota-ratio {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.quota-subtext {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+.quota-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.quota-meter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.quota-meter-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.quota-meter-stats {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.quota-meter-stats strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.quota-progress {
+  height: 8px;
+}
+
+.quota-scale {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 10.5px;
+  color: var(--text-faint);
+}
+
+/* Layout principal: formulário lateral + tabela corporativa */
+.ativos-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.ativos-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.form-intro {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  line-height: 1.45;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 12px;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.form-actions .btn-primary {
+  flex: 1;
+}
+
+/* Tabela corporativa de ativos */
+.ativos-table-card .card-body {
+  padding: 0;
+}
+
+.asset-primary {
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.asset-desc {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.asset-meta-text {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+/* Badges discretos por categoria TipoAtivo */
+.tipo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.tipo-badge .icon {
+  width: 12px;
+  height: 12px;
+  color: var(--text-muted);
+}
+
+.tipo-badge.tipo-endpoints {
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  border-color: var(--border-strong);
+}
+
+.tipo-badge.tipo-servidores_locais {
+  background: var(--nist-identify-bg);
+  color: var(--nist-identify);
+  border-color: color-mix(in srgb, var(--nist-identify) 28%, transparent);
+}
+
+.tipo-badge.tipo-servidores_locais .icon {
+  color: var(--nist-identify);
+}
+
+.tipo-badge.tipo-ativos_rede {
+  background: var(--accent-subtle);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+.tipo-badge.tipo-ativos_rede .icon {
+  color: var(--accent);
+}
+
+.tipo-badge.tipo-mobile_e_nuvem {
+  background: var(--nist-recover-bg);
+  color: var(--nist-recover);
+  border-color: color-mix(in srgb, var(--nist-recover) 28%, transparent);
+}
+
+.tipo-badge.tipo-mobile_e_nuvem .icon {
+  color: var(--nist-recover);
+}
+
+/* Status com ponto geométrico */
+.asset-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.asset-status.is-active {
+  color: var(--success);
+}
+
+.asset-status.is-inactive {
+  color: var(--text-muted);
+}
+
+.actions-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.inline-form {
+  display: inline;
+}
+
+th.actions-col,
+td.actions-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .quota-panel {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .quota-summary {
+    padding-right: 0;
+    padding-bottom: 14px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .ativos-grid {
+    grid-template-columns: 1fr;
+  }
+}

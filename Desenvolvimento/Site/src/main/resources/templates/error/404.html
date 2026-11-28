@@ -5,16 +5,24 @@
   <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SecureDesk - Página não encontrada</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/css/legal.css}">
 </head>
 <body>
   <header th:replace="~{fragments/legal :: nav('')}"></header>
-  <main class="legal-main" style="text-align: center; padding-top: 80px;">
-    <p class="legal-meta">Erro 404</p>
-    <h1>Página não encontrada</h1>
-    <p style="margin-top: 16px;">O endereço não existe ou o item não pertence à sua empresa.</p>
-    <p style="margin-top: 24px;"><a th:href="@{/dashboard}">Voltar ao dashboard</a> · <a th:href="@{/}">Página inicial</a></p>
+  <main class="legal-error-main">
+    <div class="legal-error-card">
+      <div class="legal-error-code neutral">Erro 404 · HTTP NOT FOUND</div>
+      <h1>Página não encontrada</h1>
+      <p>O endereço solicitado não existe ou o registro consultado não pertence à sua empresa.</p>
+      <div class="legal-error-actions">
+        <a th:href="@{/dashboard}" class="consent-btn primary">Voltar ao dashboard</a>
+        <a th:href="@{/}" class="consent-btn">Página inicial</a>
+      </div>
+    </div>
   </main>
+  <footer th:replace="~{fragments/legal :: footer}"></footer>
 </body>
 </html>

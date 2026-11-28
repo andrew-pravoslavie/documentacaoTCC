@@ -4,493 +4,183 @@
   <meta charset="UTF-8">
   <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SecureDesk - Entrar</title>
-  <meta name="description" content="Acesse a plataforma SecureDesk para gerenciar a segurança da informação da sua empresa.">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      background: #F8FAFC;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { text-decoration: none; color: #2563EB; }
-    a:hover { color: #1E40AF; }
-
-    /* ── LEFT PANEL ── */
-    .auth-left {
-      width: 45%;
-      min-height: 100vh;
-      background: linear-gradient(135deg, #1E3A5F 0%, #1E40AF 40%, #0891B2 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 60px;
-      position: relative;
-      overflow: hidden;
-      color: #fff;
-    }
-
-    .auth-left::before {
-      content: '';
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0%, transparent 50%);
-    }
-
-    .auth-left::after {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
-      background-size: 40px 40px;
-      opacity: 0.6;
-    }
-
-    .auth-left-content {
-      position: relative; z-index: 1;
-    }
-
-    .auth-brand {
-      display: flex; align-items: center; gap: 12px;
-      margin-bottom: 48px;
-    }
-
-    .auth-brand .brand-icon {
-      width: 42px; height: 42px;
-      background: rgba(255,255,255,0.15);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-    }
-
-    .auth-brand .brand-name {
-      font-size: 22px; font-weight: 700;
-    }
-
-    .auth-left h1 {
-      font-size: clamp(26px, 3vw, 36px);
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 16px;
-      color: #fff;
-    }
-
-    .auth-left p {
-      font-size: 15px;
-      color: rgba(255,255,255,0.75);
-      max-width: 380px;
-      line-height: 1.7;
-      margin-bottom: 40px;
-    }
-
-    .auth-features {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .auth-feature {
-      display: flex; align-items: center; gap: 14px;
-    }
-
-    .auth-feature .feat-icon {
-      width: 36px; height: 36px;
-      background: rgba(255,255,255,0.12);
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .auth-feature .feat-text {
-      font-size: 13.5px; font-weight: 500;
-      color: rgba(255,255,255,0.85);
-    }
-
-    /* ── RIGHT PANEL ── */
-    .auth-right {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px;
-    }
-
-    .auth-form-container {
-      width: 100%;
-      max-width: 420px;
-    }
-
-    .auth-form-container .back-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 13px; font-weight: 500; color: #64748B;
-      margin-bottom: 32px;
-      transition: color 0.2s;
-    }
-    .auth-form-container .back-link:hover { color: #1E3A5F; }
-
-    .auth-form-container h2 {
-      font-size: 24px;
-      font-weight: 700;
-      color: #0F172A;
-      margin-bottom: 6px;
-    }
-
-    .auth-form-container .auth-subtitle {
-      font-size: 14px;
-      color: #64748B;
-      margin-bottom: 32px;
-    }
-
-    /* Tabs */
-    .auth-tabs {
-      display: flex;
-      gap: 4px;
-      background: #F1F5F9;
-      padding: 4px;
-      border-radius: 10px;
-      margin-bottom: 28px;
-    }
-
-    .auth-tab {
-      flex: 1;
-      padding: 10px;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 600;
-      color: #64748B;
-      border: none;
-      background: transparent;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s;
-      font-family: inherit;
-    }
-
-    .auth-tab.active {
-      background: #fff;
-      color: #1E3A5F;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    }
-
-    /* Form */
-    .auth-form { display: none; }
-    .auth-form.active { display: block; animation: fadeIn 0.3s ease; }
-
-    .field {
-      margin-bottom: 18px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: #1E293B;
-      margin-bottom: 6px;
-    }
-
-    .field input, .field select {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid #E2E8F0;
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: inherit;
-      color: #1E293B;
-      background: #fff;
-      transition: all 0.2s;
-    }
-
-    .field input:focus, .field select:focus {
-      outline: none;
-      border-color: #2563EB;
-      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
-    }
-
-    .field input::placeholder { color: #94A3B8; }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .field .hint {
-      font-size: 12px;
-      color: #94A3B8;
-      margin-top: 4px;
-    }
-
-    .remember-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
-    }
-
-    .remember-row label {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 13px; color: #475569; cursor: pointer;
-    }
-
-    .remember-row label input {
-      accent-color: #2563EB;
-      width: 16px; height: 16px;
-    }
-
-    .remember-row a {
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 12px;
-      background: linear-gradient(135deg, #1E3A5F, #2563EB);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.25s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .submit-btn:hover {
-      color: #FFFFFF;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(30,58,95,0.3);
-    }
-
-    .auth-alert {
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      margin-bottom: 18px;
-      border: 1px solid transparent;
-    }
-    .auth-alert.error { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
-    .auth-alert.success { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
-    .auth-alert.info { background: #EFF6FF; border-color: #BFDBFE; color: #1E40AF; }
-
-    /* ── TEMA ESCURO (html[data-theme="dark"], ver /js/theme.js) ── */
-    [data-theme="dark"] { color-scheme: dark; }
-    [data-theme="dark"] body { background: #0B1220; }
-    [data-theme="dark"] a { color: #60A5FA; }
-    [data-theme="dark"] a:hover { color: #93C5FD; }
-    [data-theme="dark"] .auth-left a, [data-theme="dark"] .auth-left a:hover { color: inherit; }
-    [data-theme="dark"] .auth-form-container h2,
-    [data-theme="dark"] .field label { color: #F1F5F9; }
-    [data-theme="dark"] .auth-form-container .auth-subtitle,
-    [data-theme="dark"] .auth-form-container .back-link,
-    [data-theme="dark"] .remember-row label,
-    [data-theme="dark"] .auth-form label { color: #B6C2D1; }
-    [data-theme="dark"] .auth-form-container .back-link:hover { color: #FFFFFF; }
-    [data-theme="dark"] .auth-tabs { background: #111827; }
-    [data-theme="dark"] .auth-tab { color: #8391A7; }
-    [data-theme="dark"] .auth-tab.active { background: #1F2937; color: #F1F5F9; }
-    [data-theme="dark"] .field input, [data-theme="dark"] .field select { background: #111827; border-color: #263244; color: #E5E7EB; }
-    [data-theme="dark"] .field input::placeholder { color: #64748B; }
-    [data-theme="dark"] .field .hint, [data-theme="dark"] .terms { color: #8391A7; }
-    [data-theme="dark"] .submit-btn, [data-theme="dark"] .submit-btn:hover { color: #FFFFFF; }
-    [data-theme="dark"] .auth-alert.error { background: #450A0A; border-color: #7F1D1D; color: #FECACA; }
-    [data-theme="dark"] .auth-alert.success { background: #064E3B; border-color: #065F46; color: #A7F3D0; }
-    [data-theme="dark"] .auth-alert.info { background: #172554; border-color: #1E3A8A; color: #BFDBFE; }
-
-    .hint-row { font-size: 12.5px; color: #64748B; margin-bottom: 24px; }
-    [data-theme="dark"] .hint-row { color: #8391A7; }
-
-    .consent-label { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #475569; cursor: pointer; }
-    [data-theme="dark"] .consent-label { color: #B6C2D1; }
-
-    .terms {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 12px;
-      color: #94A3B8;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 900px) {
-      body { flex-direction: column; }
-      .auth-left {
-        width: 100%;
-        min-height: auto;
-        padding: 40px 30px;
-      }
-      .auth-left h1 { font-size: 24px; }
-      .auth-features { display: none; }
-    }
-  </style>
+  <title>SecureDesk - Autenticação</title>
+  <meta name="description" content="Acesse a plataforma SecureDesk para gerenciar a governança e maturidade em segurança da informação da sua empresa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <link rel="stylesheet" th:href="@{/css/pages/auth.css}">
 </head>
 <body>
 
-  <!-- LEFT PANEL -->
-  <div class="auth-left">
-    <div class="auth-left-content">
-      <div class="auth-brand">
-        <div class="brand-icon">
-          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2">
+  <div class="auth-shell">
+    <!-- PAINEL LATERAL GRAFITE -->
+    <aside class="auth-aside">
+      <a th:href="@{/}" class="auth-brand">
+        <span class="brand-icon">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M12 8v6"/>
           </svg>
-        </div>
-        <span class="brand-name">SecureDesk</span>
-      </div>
-
-      <h1>Governança de segurança para o seu negócio</h1>
-      <p>Avalie, acompanhe e melhore a postura de segurança da informação da sua empresa com um framework comprovado.</p>
-
-      <div class="auth-features">
-        <div class="auth-feature">
-          <div class="feat-icon">
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          </div>
-          <span class="feat-text">Diagnóstico baseado no NIST CSF 2.0</span>
-        </div>
-        <div class="auth-feature">
-          <div class="feat-icon">
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          </div>
-          <span class="feat-text">Radar de maturidade com score global</span>
-        </div>
-        <div class="auth-feature">
-          <div class="feat-icon">
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-          </div>
-          <span class="feat-text">Kanban de remediação de vulnerabilidades</span>
-        </div>
-        <div class="auth-feature">
-          <div class="feat-icon">
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
-          </div>
-          <span class="feat-text">Templates de políticas alinhados à LGPD</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- RIGHT PANEL -->
-  <div class="auth-right">
-    <div class="auth-form-container">
-      <a th:href="@{/}" class="back-link">
-        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        Voltar ao site
+        </span>
+        <span class="auth-brand-text">
+          <span class="auth-brand-name">SecureDesk</span>
+          <span class="auth-brand-tag">GRC · NIST CSF 2.0</span>
+        </span>
       </a>
 
-      <h2>Bem-vindo(a)</h2>
-      <p class="auth-subtitle">Acesse sua conta ou crie uma nova para começar.</p>
+      <div class="auth-aside-body">
+        <div class="auth-aside-eyebrow">Console Operacional GRC</div>
+        <h1>Governança progressiva de segurança para pequenos parques de TI</h1>
+        <p class="auth-aside-lead">
+          Ambiente técnico para diagnóstico de controles, inventário até 100 ativos, remediação orientada a evidências e políticas corporativas.
+        </p>
 
-      <!-- Alertas de autenticação -->
-      <div class="auth-alert error" role="alert" th:if="${param.error != null and param.error[0] == 'inativo'}">
-        Este usuário está inativo. Procure o administrador da empresa para reativar o acesso.
-      </div>
-      <div class="auth-alert error" role="alert" th:if="${param.error != null and param.error[0] == 'permissao'}">
-        Seu perfil de acesso foi alterado pelo administrador. Entre novamente para continuar.
-      </div>
-      <div class="auth-alert error" role="alert" th:if="${param.error != null and param.error[0] != 'inativo' and param.error[0] != 'permissao'}">
-        E-mail ou senha inválidos. Confira os dados e tente novamente.
-      </div>
-      <div class="auth-alert success" role="status" th:if="${param.logout != null}">
-        Você saiu da plataforma com segurança.
-      </div>
-      <div class="auth-alert success" role="status" th:if="${sucesso != null or param.registrado != null}"
-           th:text="${sucesso != null ? sucesso : 'Conta criada com sucesso! Entre com seu e-mail e senha.'}">
-        Conta criada com sucesso!
-      </div>
-      <div class="auth-alert error" role="alert" th:if="${erro != null}" th:text="${erro}">Erro ao criar a conta.</div>
-
-      <!-- Tabs -->
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab active" onclick="switchTab('login')">Entrar</button>
-        <button type="button" class="auth-tab" onclick="switchTab('register')">Criar Conta</button>
-      </div>
-
-      <!-- LOGIN FORM -->
-      <form class="auth-form active" id="loginForm" th:action="@{/login}" method="post">
-        <div class="field">
-          <label for="login-email">E-mail</label>
-          <input type="email" id="login-email" name="email" placeholder="seu@email.com.br" value="admin@innovatech.com.br" required autocomplete="username">
+        <div class="auth-specs" aria-label="Especificações de governança">
+          <div class="auth-spec-row">
+            <div class="auth-spec-code">NIST CSF 2.0 · GV / ID / PR / DE / RS / RC</div>
+            <div class="auth-spec-desc">Avaliação estruturada nas seis funções essenciais de cibersegurança.</div>
+          </div>
+          <div class="auth-spec-row">
+            <div class="auth-spec-code">C2M2 · ESCALA MIL 0 A MIL 3</div>
+            <div class="auth-spec-desc">Mensuração objetiva de maturidade com geração de backlog para controles abaixo de MIL 2.</div>
+          </div>
+          <div class="auth-spec-row">
+            <div class="auth-spec-code">ISOLAMENTO MULTIEMPRESA · RBAC</div>
+            <div class="auth-spec-desc">Segregação estrita de dados por organização nos perfis Administrador, Editor e Visualizador.</div>
+          </div>
+          <div class="auth-spec-row">
+            <div class="auth-spec-code">CONFORMIDADE LGPD</div>
+            <div class="auth-spec-desc">Coleta mínima, senhas em hash BCrypt, proteção CSRF e registro auditável de consentimento.</div>
+          </div>
         </div>
-        <div class="field">
-          <label for="login-password">Senha</label>
-          <input type="password" id="login-password" name="password" placeholder="••••••••" value="12345678" required autocomplete="current-password">
-        </div>
-        <p class="hint-row">Esqueceu a senha? Peça ao administrador da sua empresa para redefini-la.</p>
-        <button type="submit" class="submit-btn">
-          Entrar na Plataforma
-          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+
+      <div class="auth-aside-footer">
+        FATEC Zona Leste · ADS · Protótipo Acadêmico 2026–2027
+      </div>
+    </aside>
+
+    <!-- ÁREA DE AUTENTICAÇÃO -->
+    <main class="auth-main">
+      <header class="auth-topbar">
+        <a th:href="@{/}" class="back-link">
+          <svg th:replace="~{fragments/icons :: icon('arrow-left')}"></svg>
+          Voltar ao site
+        </a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Ativar modo escuro" title="Ativar modo escuro">
+          <svg class="icon-moon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         </button>
+      </header>
 
-        <p class="terms">Ao entrar, você concorda com os <a th:href="@{/termos}" target="_blank" rel="noopener">Termos de Uso</a> e a <a th:href="@{/privacidade}" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
-      </form>
+      <div class="auth-stage">
+        <div class="auth-form-container">
+          <div class="auth-form-header">
+            <span class="eyebrow">Controle de Acesso</span>
+            <h2>Acesso à plataforma</h2>
+            <p class="auth-subtitle">Autentique-se com suas credenciais corporativas ou cadastre sua empresa.</p>
+          </div>
 
-      <!-- REGISTER FORM -->
-      <form class="auth-form" id="registerForm" th:action="@{/registro}" method="post">
-        <div class="field-row">
-          <div class="field">
-            <label for="reg-name">Nome</label>
-            <input type="text" id="reg-name" name="nome" th:value="${registroForm.nome}" placeholder="Seu nome" maxlength="80" required>
+          <!-- Alertas de autenticação -->
+          <div class="auth-alert error" role="alert" th:if="${param.error != null and param.error[0] == 'inativo'}">
+            Este usuário está inativo. Procure o administrador da empresa para reativar o acesso.
           </div>
-          <div class="field">
-            <label for="reg-lastname">Sobrenome</label>
-            <input type="text" id="reg-lastname" name="sobrenome" th:value="${registroForm.sobrenome}" placeholder="Sobrenome" maxlength="80">
+          <div class="auth-alert error" role="alert" th:if="${param.error != null and param.error[0] == 'permissao'}">
+            Seu perfil de acesso foi alterado pelo administrador. Entre novamente para continuar.
           </div>
-        </div>
-        <div class="field">
-          <label for="reg-company">Nome da Empresa</label>
-          <input type="text" id="reg-company" name="nomeEmpresa" th:value="${registroForm.nomeEmpresa}" placeholder="Ex: Padaria Pão Quente Ltda." maxlength="150" th:required="${!permitirEmpresaDemo}">
-          <div class="hint">Cria o espaço da sua empresa na plataforma; você será o Administrador dela.
-            <span th:if="${permitirEmpresaDemo}">Deixe em branco para entrar na empresa de demonstração.</span></div>
-        </div>
-        <div class="field">
-          <label for="reg-email">E-mail corporativo</label>
-          <input type="email" id="reg-email" name="email" th:value="${registroForm.email}" placeholder="seu@empresa.com.br" maxlength="120" required autocomplete="username">
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="reg-password">Senha</label>
-            <input type="password" id="reg-password" name="senha" placeholder="Mín. 8 caracteres" minlength="8" required autocomplete="new-password">
+          <div class="auth-alert error" role="alert" th:if="${param.error != null and param.error[0] != 'inativo' and param.error[0] != 'permissao'}">
+            E-mail ou senha inválidos. Confira os dados e tente novamente.
           </div>
-          <div class="field">
-            <label for="reg-confirm">Confirmar Senha</label>
-            <input type="password" id="reg-confirm" name="confirmarSenha" placeholder="Repita a senha" minlength="8" required autocomplete="new-password">
+          <div class="auth-alert success" role="status" th:if="${param.logout != null}">
+            Você saiu da plataforma com segurança.
           </div>
+          <div class="auth-alert success" role="status" th:if="${sucesso != null or param.registrado != null}"
+               th:text="${sucesso != null ? sucesso : 'Conta criada com sucesso! Entre com seu e-mail e senha.'}">
+            Conta criada com sucesso!
+          </div>
+          <div class="auth-alert error" role="alert" th:if="${erro != null}" th:text="${erro}">Erro ao criar a conta.</div>
+
+          <!-- Abas -->
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" onclick="switchTab('login')">Entrar</button>
+            <button type="button" class="auth-tab" onclick="switchTab('register')">Criar Conta</button>
+          </div>
+
+          <!-- FORMULÁRIO DE LOGIN -->
+          <form class="auth-form active" id="loginForm" th:action="@{/login}" method="post">
+            <div class="field">
+              <label for="login-email">E-mail corporativo</label>
+              <input type="email" id="login-email" name="email" placeholder="seu@empresa.com.br" value="admin@innovatech.com.br" required autocomplete="username">
+            </div>
+            <div class="field">
+              <label for="login-password">Senha</label>
+              <input type="password" id="login-password" name="password" placeholder="••••••••" value="12345678" required autocomplete="current-password">
+            </div>
+            <p class="hint-row">Redefinição de credenciais deve ser solicitada ao Administrador da sua empresa.</p>
+            <button type="submit" class="submit-btn">
+              Entrar na Plataforma
+              <svg th:replace="~{fragments/icons :: icon('arrow-right')}"></svg>
+            </button>
+
+            <p class="terms">Ao entrar, você concorda com os <a th:href="@{/termos}" target="_blank" rel="noopener">Termos de Uso</a> e a <a th:href="@{/privacidade}" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+          </form>
+
+          <!-- FORMULÁRIO DE REGISTRO -->
+          <form class="auth-form" id="registerForm" th:action="@{/registro}" method="post">
+            <div class="field-row">
+              <div class="field">
+                <label for="reg-name">Nome</label>
+                <input type="text" id="reg-name" name="nome" th:value="${registroForm.nome}" placeholder="Nome" maxlength="80" required>
+              </div>
+              <div class="field">
+                <label for="reg-lastname">Sobrenome</label>
+                <input type="text" id="reg-lastname" name="sobrenome" th:value="${registroForm.sobrenome}" placeholder="Sobrenome" maxlength="80">
+              </div>
+            </div>
+            <div class="field">
+              <label for="reg-company">Nome da Empresa</label>
+              <input type="text" id="reg-company" name="nomeEmpresa" th:value="${registroForm.nomeEmpresa}" placeholder="Ex.: Metalúrgica Horizonte Ltda." maxlength="150" th:required="${!permitirEmpresaDemo}">
+              <div class="hint">Cria o espaço isolado da empresa na plataforma e vincula sua conta como Administrador.
+                <span th:if="${permitirEmpresaDemo}">Deixe em branco para ingressar na empresa de demonstração.</span></div>
+            </div>
+            <div class="field">
+              <label for="reg-email">E-mail corporativo</label>
+              <input type="email" id="reg-email" name="email" th:value="${registroForm.email}" placeholder="seu@empresa.com.br" maxlength="120" required autocomplete="username">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="reg-password">Senha</label>
+                <input type="password" id="reg-password" name="senha" placeholder="Mín. 8 caracteres" minlength="8" required autocomplete="new-password">
+              </div>
+              <div class="field">
+                <label for="reg-confirm">Confirmar Senha</label>
+                <input type="password" id="reg-confirm" name="confirmarSenha" placeholder="Repita a senha" minlength="8" required autocomplete="new-password">
+              </div>
+            </div>
+            <div class="field" th:if="${permitirEmpresaDemo}">
+              <label for="reg-perfil">Perfil na empresa de demonstração</label>
+              <select id="reg-perfil" name="perfil">
+                <option th:each="p : ${perfisUsuario}" th:value="${p.name()}" th:text="${p.descricao}"
+                        th:selected="${p == registroForm.perfil}">Administrador</option>
+              </select>
+              <div class="hint">Aplicado somente quando o nome da empresa permanece em branco (avaliação dos perfis Administrador, Editor e Visualizador).</div>
+            </div>
+            <div class="consent-box">
+              <label class="consent-label">
+                <input type="checkbox" name="consentimentoLgpd" value="true" required>
+                <span>Li e concordo com os <a th:href="@{/termos}" target="_blank" rel="noopener">Termos de Uso</a> e a <a th:href="@{/privacidade}" target="_blank" rel="noopener">Política de Privacidade</a> (LGPD).</span>
+              </label>
+            </div>
+            <button type="submit" class="submit-btn">
+              Criar Conta Corporativa
+              <svg th:replace="~{fragments/icons :: icon('arrow-right')}"></svg>
+            </button>
+          </form>
         </div>
-        <div class="field" th:if="${permitirEmpresaDemo}">
-          <label for="reg-perfil">Perfil na empresa de demonstração</label>
-          <select id="reg-perfil" name="perfil">
-            <option th:each="p : ${perfisUsuario}" th:value="${p.name()}" th:text="${p.descricao}"
-                    th:selected="${p == registroForm.perfil}">Administrador</option>
-          </select>
-          <div class="hint">Vale apenas quando o nome da empresa fica em branco, útil para testar os perfis Administrador, Editor e Visualizador</div>
-        </div>
-        <div style="margin-bottom: 22px;">
-          <label class="consent-label">
-            <input type="checkbox" name="consentimentoLgpd" value="true" required style="accent-color: #2563EB; width: 16px; height: 16px; margin-top: 2px;">
-            <span>Li e concordo com os <a th:href="@{/termos}" target="_blank" rel="noopener">Termos de Uso</a> e a <a th:href="@{/privacidade}" target="_blank" rel="noopener">Política de Privacidade</a> (LGPD)</span>
-          </label>
-        </div>
-        <button type="submit" class="submit-btn">
-          Criar Minha Conta
-          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </button>
-      </form>
-    </div>
+      </div>
+    </main>
   </div>
 
   <script>
@@ -506,13 +196,13 @@
       if (tab === 'login') {
         tabs[0].classList.add('active');
         document.getElementById('loginForm').classList.add('active');
-        title.textContent = 'Bem-vindo(a)';
-        subtitle.textContent = 'Acesse sua conta ou crie uma nova para começar.';
+        title.textContent = 'Acesso à plataforma';
+        subtitle.textContent = 'Autentique-se com suas credenciais corporativas ou cadastre sua empresa.';
       } else {
         tabs[1].classList.add('active');
         document.getElementById('registerForm').classList.add('active');
-        title.textContent = 'Criar nova conta';
-        subtitle.textContent = 'Preencha os dados abaixo para começar a usar a plataforma.';
+        title.textContent = 'Criar conta corporativa';
+        subtitle.textContent = 'Preencha os dados institucionais para provisionar seu acesso na plataforma.';
       }
     }
 

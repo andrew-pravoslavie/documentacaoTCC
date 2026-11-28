@@ -5,86 +5,11 @@
   <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SecureDesk - Acompanhamento</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/css/styles.css}">
-  <style>
-    .radar-container {
-      display: flex; align-items: center; justify-content: center;
-      padding: 20px 0;
-    }
-    .radar-legend {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 16px;
-      margin-top: 16px;
-    }
-    .radar-legend-item {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 12.5px;
-    }
-    .radar-legend-item .dot {
-      width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0;
-    }
-    .radar-legend-item .value {
-      margin-left: auto; font-weight: 700; font-size: 13px;
-    }
-
-    .matrix-cell {
-      display: flex; align-items: center; justify-content: center;
-      padding: 12px;
-      border-radius: var(--radius);
-      font-size: 11px; font-weight: 600;
-      text-align: center;
-      transition: all 0.2s;
-      cursor: pointer;
-      min-height: 60px;
-    }
-    .matrix-cell:hover { transform: scale(1.05); box-shadow: var(--shadow-md); }
-    .matrix-cell.critical { background: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; }
-    .matrix-cell.high { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
-    .matrix-cell.medium { background: #DBEAFE; color: #1E40AF; border: 1px solid #BFDBFE; }
-    .matrix-cell.low { background: #D1FAE5; color: #065F46; border: 1px solid #A7F3D0; }
-
-    .trend-item {
-      display: flex; align-items: center; gap: 16px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border-light);
-    }
-    .trend-item:last-child { border-bottom: none; }
-    .trend-item .trend-date {
-      font-size: 12px; color: var(--text-muted);
-      min-width: 80px;
-    }
-    .trend-item .trend-bar-track {
-      flex: 1; height: 8px;
-      background: var(--border);
-      border-radius: 100px;
-      overflow: hidden;
-    }
-    .trend-item .trend-bar-fill {
-      height: 100%; border-radius: 100px;
-      background: linear-gradient(90deg, #2563EB, #0891B2);
-      transition: width 1s ease;
-    }
-    .trend-item .trend-value {
-      font-size: 14px; font-weight: 700;
-      min-width: 45px; text-align: right;
-    }
-
-    .detail-row {
-      display: flex; align-items: center; gap: 12px;
-      padding: 12px 16px;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      margin-bottom: 8px;
-      transition: all 0.2s;
-    }
-    .detail-row:hover { background: var(--surface-hover); border-color: var(--border); }
-    .detail-row .dr-function { min-width: 100px; }
-    .detail-row .dr-bar { flex: 1; }
-    .detail-row .dr-score { font-weight: 700; min-width: 60px; text-align: right; }
-    .detail-row .dr-mil { min-width: 60px; text-align: right; }
-  </style>
+  <link rel="stylesheet" th:href="@{/css/pages/acompanhamento.css}">
 </head>
 <body>
 <div class="app-layout">
@@ -99,91 +24,125 @@
 
     <div class="page-content">
       <div class="page-header">
-        <h1>Acompanhamento de Maturidade</h1>
-        <p>Radar de maturidade, score global e matriz de prioridade para a <span th:text="${empresaNome != null ? empresaNome : 'InnovaTech Soluções'}">InnovaTech Soluções</span>.</p>
+        <div class="page-heading">
+          <span class="eyebrow">NIST CSF 2.0 · Telemetria de Maturidade</span>
+          <h1>Acompanhamento de Maturidade</h1>
+          <p>Radar de maturidade, score global e matriz de prioridade para <strong th:text="${empresaNome != null ? empresaNome : 'InnovaTech Soluções'}">InnovaTech Soluções</strong>.</p>
+        </div>
+        <div class="page-meta">
+          <span th:if="${diagnosticoReal}">Última aferição: <strong class="mono" th:text="${painel.dataUltimoDiagnostico}">24/09/2026</strong></span>
+          <span th:unless="${diagnosticoReal}">Base de dados: <strong>Simulação inicial</strong></span>
+        </div>
       </div>
 
-      <div th:if="${sucesso}" class="alert alert-success mb-24" role="status"><div th:text="${sucesso}">Diagnóstico concluído!</div></div>
-      <div th:if="${!diagnosticoReal}" class="alert alert-warning mb-24" role="note">
+      <div th:if="${sucesso}" class="alert alert-success" role="status">
+        <svg th:replace="~{fragments/icons :: icon('check-circle')}"></svg>
+        <div th:text="${sucesso}">Diagnóstico concluído!</div>
+      </div>
+      <div th:if="${!diagnosticoReal}" class="alert alert-warning" role="note">
+        <svg th:replace="~{fragments/icons :: icon('alert-triangle')}"></svg>
         <div><strong>Valores demonstrativos.</strong> A empresa ainda não concluiu um diagnóstico; <a th:href="@{/diagnostico}">responda ao questionário</a> para ver os scores reais.</div>
       </div>
 
-      <!-- Stats -->
-      <div class="stats-grid stagger" style="grid-template-columns: repeat(3, 1fr);">
-        <div class="stat-card" style="text-align: center;">
-          <div style="font-size: 42px; font-weight: 800; background: linear-gradient(135deg, #2563EB, #0891B2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;" th:text="${scoreGlobalFormatado != null ? scoreGlobalFormatado : '45%'}">45%</div>
+      <!-- KPIs -->
+      <div class="stats-grid stats-grid-3 stagger">
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <svg th:replace="~{fragments/icons :: icon('activity')}"></svg>
+          </div>
           <div class="stat-label">Score Global de Maturidade</div>
-          <div class="stat-change up" th:if="${!diagnosticoReal}">↑ 8% vs. último diagnóstico</div>
-          <div class="stat-change up" th:if="${diagnosticoReal}" th:text="'Concluído em ' + ${painel.dataUltimoDiagnostico}">Concluído em 24/09/2026</div>
+          <div class="stat-value" th:text="${scoreGlobalFormatado != null ? scoreGlobalFormatado : '45%'}">45%</div>
+          <div class="stat-change up" th:if="${!diagnosticoReal}">
+            <svg th:replace="~{fragments/icons :: icon('arrow-up')}"></svg>
+            <span>8% vs. último diagnóstico</span>
+          </div>
+          <div class="stat-change" th:if="${diagnosticoReal}">
+            <svg th:replace="~{fragments/icons :: icon('calendar')}"></svg>
+            <span th:text="'Concluído em ' + ${painel.dataUltimoDiagnostico}">Concluído em 24/09/2026</span>
+          </div>
         </div>
-        <div class="stat-card" style="text-align: center;">
-          <div style="font-size: 42px; font-weight: 800; color: var(--warning);" th:text="${milMedio != null ? milMedio : '1.35'}">1.35</div>
+
+        <div class="stat-card">
+          <div class="stat-icon" th:classappend="${painel.abaixoDoAlvo} ? 'orange' : 'green'">
+            <svg th:replace="~{fragments/icons :: icon('target')}"></svg>
+          </div>
           <div class="stat-label">MIL Médio (de 3.0)</div>
-          <div class="stat-change down" th:if="${painel.abaixoDoAlvo}" style="background: var(--warning-light); color: var(--warning);">Abaixo do MIL 2</div>
-          <div class="stat-change up" th:unless="${painel.abaixoDoAlvo}">Patamar MIL 2 atingido</div>
+          <div class="stat-value" th:text="${milMedio != null ? milMedio : '1.35'}">1.35</div>
+          <div class="stat-change warn" th:if="${painel.abaixoDoAlvo}">
+            <span class="status-dot warn"></span>
+            <span>Abaixo do MIL 2</span>
+          </div>
+          <div class="stat-change up" th:unless="${painel.abaixoDoAlvo}">
+            <span class="status-dot ok"></span>
+            <span>Patamar MIL 2 atingido</span>
+          </div>
         </div>
-        <div class="stat-card" style="text-align: center;">
-          <div style="font-size: 42px; font-weight: 800; color: var(--danger);" th:text="${totalGaps != null ? totalGaps : '12'}">12</div>
+
+        <div class="stat-card">
+          <div class="stat-icon red">
+            <svg th:replace="~{fragments/icons :: icon('alert-triangle')}"></svg>
+          </div>
           <div class="stat-label">Gaps Abaixo do MIL 2</div>
-          <div class="stat-change down"><span th:text="${gapsCriticos != null ? gapsCriticos : '5'}">5</span> críticos</div>
+          <div class="stat-value" th:text="${totalGaps != null ? totalGaps : '12'}">12</div>
+          <div class="stat-change down">
+            <span class="status-dot crit"></span>
+            <span><span th:text="${gapsCriticos != null ? gapsCriticos : '5'}">5</span> críticos</span>
+          </div>
         </div>
       </div>
 
-      <div class="grid-2" style="margin-bottom: 24px;">
+      <div class="grid-2 acompanhamento-row">
         <!-- RADAR CHART -->
         <div class="card animate-fade">
           <div class="card-header">
             <h3>Radar de Maturidade NIST</h3>
-            <span class="badge badge-blue" th:text="${diagnosticoReal} ? 'Último: ' + ${painel.dataUltimoDiagnostico} : 'Demonstrativo'">Último: 24 Set 2026</span>
+            <span class="badge badge-mono" th:classappend="${diagnosticoReal} ? 'badge-blue' : 'badge-gray'"
+                  th:text="${diagnosticoReal} ? 'Último: ' + ${painel.dataUltimoDiagnostico} : 'Simulação'">Último: 24/09/2026</span>
           </div>
           <div class="card-body">
             <div class="radar-container">
-              <svg width="320" height="320" viewBox="0 0 400 400">
-                <!-- Background grid -->
-                <!-- Level rings at 25%, 50%, 75%, 100% -->
-                <polygon points="200,50 329.9,125 329.9,275 200,350 70.1,275 70.1,125" fill="none" stroke="#E2E8F0" stroke-width="1"/>
-                <polygon points="200,87.5 297.4,143.75 297.4,256.25 200,312.5 102.6,256.25 102.6,143.75" fill="none" stroke="#E2E8F0" stroke-width="1"/>
-                <polygon points="200,125 265,162.5 265,237.5 200,275 135,237.5 135,162.5" fill="none" stroke="#E2E8F0" stroke-width="1"/>
-                <polygon points="200,162.5 232.5,181.25 232.5,218.75 200,237.5 167.5,218.75 167.5,181.25" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+              <svg class="radar-svg" width="320" height="320" viewBox="0 0 400 400" role="img" aria-label="Radar de Maturidade NIST CSF 2.0">
+                <!-- Anéis de referência em 25%, 50%, 75% e 100% -->
+                <polygon class="radar-grid" points="200,50 329.9,125 329.9,275 200,350 70.1,275 70.1,125"/>
+                <polygon class="radar-grid" points="200,87.5 297.4,143.75 297.4,256.25 200,312.5 102.6,256.25 102.6,143.75"/>
+                <polygon class="radar-grid" points="200,125 265,162.5 265,237.5 200,275 135,237.5 135,162.5"/>
+                <polygon class="radar-grid" points="200,162.5 232.5,181.25 232.5,218.75 200,237.5 167.5,218.75 167.5,181.25"/>
 
-                <!-- MIL 2 target ring (66.7%) -->
-                <polygon points="200,100 286.6,150 286.6,250 200,300 113.4,250 113.4,150"
-                         fill="rgba(37,99,235,0.05)" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="6,4"/>
+                <!-- Anel do patamar alvo MIL 2 (66.7%) -->
+                <polygon class="radar-target" points="200,100 286.6,150 286.6,250 200,300 113.4,250 113.4,150"/>
 
-                <!-- Axes -->
-                <line x1="200" y1="200" x2="200" y2="50" stroke="#E2E8F0" stroke-width="1"/>
-                <line x1="200" y1="200" x2="329.9" y2="125" stroke="#E2E8F0" stroke-width="1"/>
-                <line x1="200" y1="200" x2="329.9" y2="275" stroke="#E2E8F0" stroke-width="1"/>
-                <line x1="200" y1="200" x2="200" y2="350" stroke="#E2E8F0" stroke-width="1"/>
-                <line x1="200" y1="200" x2="70.1" y2="275" stroke="#E2E8F0" stroke-width="1"/>
-                <line x1="200" y1="200" x2="70.1" y2="125" stroke="#E2E8F0" stroke-width="1"/>
+                <!-- Eixos das 6 funções -->
+                <line class="radar-axis" x1="200" y1="200" x2="200" y2="50"/>
+                <line class="radar-axis" x1="200" y1="200" x2="329.9" y2="125"/>
+                <line class="radar-axis" x1="200" y1="200" x2="329.9" y2="275"/>
+                <line class="radar-axis" x1="200" y1="200" x2="200" y2="350"/>
+                <line class="radar-axis" x1="200" y1="200" x2="70.1" y2="275"/>
+                <line class="radar-axis" x1="200" y1="200" x2="70.1" y2="125"/>
 
-                <!-- Data polygon: um vértice por função, raio proporcional ao score percentual -->
-                <polygon th:attr="points=${painel.radarPontos}" points="200,140 290.9,147.5 278,245 200,260 135,250 148.1,170"
-                         fill="rgba(37,99,235,0.12)" stroke="#2563EB" stroke-width="2.5"/>
+                <!-- Polígono dinâmico: um vértice por função, raio proporcional ao score percentual -->
+                <polygon class="radar-area" th:attr="points=${painel.radarPontos}" points="200,140 290.9,147.5 278,245 200,260 135,250 148.1,170"/>
 
-                <!-- Data points -->
-                <circle th:each="f : ${painel.funcoes}" th:attr="cx=${f.radarX},cy=${f.radarY},fill=${f.cor}"
-                        cx="200" cy="140" r="5" fill="#7C3AED" stroke="#fff" stroke-width="2"/>
+                <!-- Vértices de dados -->
+                <circle class="radar-point" th:each="f : ${painel.funcoes}" th:attr="cx=${f.radarX},cy=${f.radarY}" cx="200" cy="140" r="4"/>
 
-                <!-- Labels -->
-                <text x="200" y="38" text-anchor="middle" font-size="12" font-weight="600" fill="#7C3AED" font-family="Inter">Governar</text>
-                <text x="342" y="122" text-anchor="start" font-size="12" font-weight="600" fill="#2563EB" font-family="Inter">Identificar</text>
-                <text x="342" y="280" text-anchor="start" font-size="12" font-weight="600" fill="#059669" font-family="Inter">Proteger</text>
-                <text x="200" y="372" text-anchor="middle" font-size="12" font-weight="600" fill="#D97706" font-family="Inter">Detectar</text>
-                <text x="58" y="280" text-anchor="end" font-size="12" font-weight="600" fill="#DC2626" font-family="Inter">Responder</text>
-                <text x="58" y="122" text-anchor="end" font-size="12" font-weight="600" fill="#0891B2" font-family="Inter">Recuperar</text>
+                <!-- Rótulos das funções -->
+                <text class="radar-label" x="200" y="36" text-anchor="middle">Governar</text>
+                <text class="radar-label" x="340" y="124" text-anchor="start">Identificar</text>
+                <text class="radar-label" x="340" y="280" text-anchor="start">Proteger</text>
+                <text class="radar-label" x="200" y="372" text-anchor="middle">Detectar</text>
+                <text class="radar-label" x="60" y="280" text-anchor="end">Responder</text>
+                <text class="radar-label" x="60" y="124" text-anchor="end">Recuperar</text>
 
-                <!-- MIL 2 label -->
-                <text x="200" y="92" text-anchor="middle" font-size="10" fill="#2563EB" font-family="Inter" font-weight="600" opacity="0.7">MIL 2</text>
+                <!-- Rótulo da linha de corte MIL 2 -->
+                <text class="radar-target-label" x="200" y="93" text-anchor="middle">MIL 2</text>
               </svg>
             </div>
 
             <div class="radar-legend">
               <div class="radar-legend-item" th:each="f : ${painel.funcoes}">
-                <div class="dot" th:style="'background: ' + ${f.cor} + ';'" style="background: #7C3AED;"></div>
-                <span th:text="${f.nome}">Governar</span>
-                <span class="value" th:style="'color: ' + ${f.cor} + ';'" th:text="'MIL ' + ${f.milTexto}">MIL 1.2</span>
+                <span class="nist-badge" th:classappend="'nist-' + ${f.siglaMinuscula}" th:text="${f.sigla}">GV</span>
+                <span class="radar-legend-name" th:text="${f.nome}">Governar</span>
+                <span class="radar-legend-value" th:text="'MIL ' + ${f.milTexto}">MIL 1.2</span>
               </div>
             </div>
           </div>
@@ -193,125 +152,157 @@
         <div class="card animate-fade">
           <div class="card-header">
             <h3>Matriz de Prioridade</h3>
-            <span class="badge badge-gray">Impacto × Custo</span>
+            <span class="badge badge-gray badge-mono">Impacto × Custo</span>
           </div>
           <div class="card-body">
-            <div style="font-size: 11px; color: var(--text-muted); text-align: center; margin-bottom: 8px; font-weight: 600;">
-              ← Custo de Mitigação →
+            <div class="matrix-axis-top">
+              <span class="eyebrow">Custo de Mitigação</span>
+              <svg th:replace="~{fragments/icons :: icon('arrow-right')}"></svg>
             </div>
-            <div th:if="${matrizPrioridade == null}" style="display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 6px; align-items: center;">
-              <!-- Header row -->
+
+            <!-- Matriz inicial de referência (antes do primeiro diagnóstico concluído) -->
+            <div class="matrix-grid" th:if="${matrizPrioridade == null}">
               <div></div>
-              <div style="text-align: center; font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Baixo</div>
-              <div style="text-align: center; font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Médio</div>
-              <div style="text-align: center; font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Alto</div>
+              <div class="matrix-col-label">Baixo</div>
+              <div class="matrix-col-label">Médio</div>
+              <div class="matrix-col-label">Alto</div>
 
               <!-- Alto impacto -->
-              <div style="font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; padding: 8px 2px;">Alto</div>
+              <div class="matrix-row-label">Alto</div>
               <div class="matrix-cell critical">
-                <div>
-                  <div style="font-weight: 700; margin-bottom: 2px;">🔴 PRIORIDADE 1</div>
-                  <div style="font-size: 10px;">Plano DR<br>Logs centralizados</div>
+                <div class="matrix-cell-head">
+                  <span class="status-dot crit"></span>
+                  <span>P1 · Crítico</span>
                 </div>
+                <div class="matrix-cell-body">Plano DR<br>Logs centralizados</div>
               </div>
               <div class="matrix-cell critical">
-                <div>
-                  <div style="font-weight: 700; margin-bottom: 2px;">🔴 PRIORIDADE 2</div>
-                  <div style="font-size: 10px;">SIEM</div>
+                <div class="matrix-cell-head">
+                  <span class="status-dot crit"></span>
+                  <span>P2 · Crítico</span>
                 </div>
+                <div class="matrix-cell-body">SIEM</div>
               </div>
               <div class="matrix-cell high">
-                <div>
-                  <div style="font-weight: 700; margin-bottom: 2px;">🟡 AVALIAR</div>
-                  <div style="font-size: 10px;">Pentest contínuo</div>
+                <div class="matrix-cell-head">
+                  <span class="status-dot warn"></span>
+                  <span>Avaliar</span>
                 </div>
+                <div class="matrix-cell-body">Pentest contínuo</div>
               </div>
 
               <!-- Médio impacto -->
-              <div style="font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; padding: 8px 2px;">Médio</div>
+              <div class="matrix-row-label">Médio</div>
               <div class="matrix-cell high">
-                <div>
-                  <div style="font-weight: 700; margin-bottom: 2px;">🟡 PRIORIDADE 3</div>
-                  <div style="font-size: 10px;">MFA<br>Inventário ativos</div>
+                <div class="matrix-cell-head">
+                  <span class="status-dot warn"></span>
+                  <span>P3 · Alto</span>
                 </div>
+                <div class="matrix-cell-body">MFA<br>Inventário ativos</div>
               </div>
               <div class="matrix-cell medium">
-                <div>
-                  <div style="font-weight: 700; margin-bottom: 2px;">🔵 PLANEJAR</div>
-                  <div style="font-size: 10px;">Resp. incidentes</div>
+                <div class="matrix-cell-head">
+                  <span class="status-dot info"></span>
+                  <span>Planejar</span>
                 </div>
+                <div class="matrix-cell-body">Resp. incidentes</div>
               </div>
               <div class="matrix-cell medium">
-                <div>
-                  <div style="font-weight: 700; margin-bottom: 2px;">🔵 PLANEJAR</div>
-                  <div style="font-size: 10px;">Treinamento</div>
+                <div class="matrix-cell-head">
+                  <span class="status-dot info"></span>
+                  <span>Planejar</span>
                 </div>
+                <div class="matrix-cell-body">Treinamento</div>
               </div>
 
               <!-- Baixo impacto -->
-              <div style="font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; padding: 8px 2px;">Baixo</div>
+              <div class="matrix-row-label">Baixo</div>
               <div class="matrix-cell low">
-                <div>
-                  <div style="font-weight: 700; margin-bottom: 2px;">🟢 FÁCIL</div>
-                  <div style="font-size: 10px;">Política backup</div>
+                <div class="matrix-cell-head">
+                  <span class="status-dot ok"></span>
+                  <span>Rápido</span>
                 </div>
+                <div class="matrix-cell-body">Política backup</div>
               </div>
               <div class="matrix-cell low">
-                <div>
-                  <div style="font-weight: 700; margin-bottom: 2px;">🟢 AGENDAR</div>
-                  <div style="font-size: 10px;">Revisão PSI</div>
+                <div class="matrix-cell-head">
+                  <span class="status-dot ok"></span>
+                  <span>Agendar</span>
                 </div>
+                <div class="matrix-cell-body">Revisão PSI</div>
               </div>
               <div class="matrix-cell medium">
-                <div>
-                  <div style="font-weight: 700; margin-bottom: 2px;">🔵 OPCIONAL</div>
-                  <div style="font-size: 10px;">-</div>
+                <div class="matrix-cell-head">
+                  <span class="status-dot info"></span>
+                  <span>Opcional</span>
                 </div>
+                <div class="matrix-cell-body">-</div>
               </div>
             </div>
-            <!-- Matriz real: Gaps do último diagnóstico distribuídos por Impacto × Custo -->
-            <div th:if="${matrizPrioridade != null}" style="display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 6px; align-items: center;">
+
+            <!-- Matriz real: Gaps do último diagnóstico distribuídos por Impacto x Custo -->
+            <div class="matrix-grid" th:if="${matrizPrioridade != null}">
               <div></div>
-              <div style="text-align: center; font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Baixo</div>
-              <div style="text-align: center; font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Médio</div>
-              <div style="text-align: center; font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Alto</div>
+              <div class="matrix-col-label">Baixo</div>
+              <div class="matrix-col-label">Médio</div>
+              <div class="matrix-col-label">Alto</div>
               <th:block th:each="linha : ${matrizPrioridade}">
-                <div style="font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; padding: 8px 2px;" th:text="${linha.impacto}">Alto</div>
+                <div class="matrix-row-label" th:text="${linha.impacto}">Alto</div>
                 <div class="matrix-cell" th:each="celula : ${linha.celulas}" th:classappend="${celula.classe}">
-                  <div>
-                    <div style="font-weight: 700; margin-bottom: 2px;" th:text="${celula.quantidade} + (${celula.quantidade == 1} ? ' gap' : ' gaps')">3 gaps</div>
-                    <div style="font-size: 10px;">
-                      <span th:if="${celula.quantidade == 0}">-</span>
-                      <th:block th:each="codigo : ${celula.codigos}"><span th:text="${codigo}">GV-01</span><br></th:block>
-                      <span th:if="${celula.excedentes > 0}" th:text="'+' + ${celula.excedentes}">+2</span>
-                    </div>
+                  <div class="matrix-cell-head">
+                    <span class="status-dot"
+                          th:classappend="${celula.classe == 'critical' ? 'crit' : (celula.classe == 'high' ? 'warn' : (celula.classe == 'low' ? 'ok' : 'info'))}"></span>
+                    <span th:text="${celula.quantidade} + (${celula.quantidade == 1} ? ' gap' : ' gaps')">3 gaps</span>
+                  </div>
+                  <div class="matrix-codes">
+                    <span th:if="${celula.quantidade == 0}" class="text-muted mono">-</span>
+                    <span class="matrix-code-chip" th:each="codigo : ${celula.codigos}" th:text="${codigo}">GV-01</span>
+                    <span class="matrix-code-more" th:if="${celula.excedentes > 0}" th:text="'+' + ${celula.excedentes}">+2</span>
                   </div>
                 </div>
               </th:block>
             </div>
-            <div style="margin-top: 12px; font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 4px;">
-              <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-              ↑ Impacto no Negócio
+
+            <div class="matrix-footer">
+              <span class="matrix-axis-y">
+                <svg th:replace="~{fragments/icons :: icon('arrow-up')}"></svg>
+                <span class="eyebrow">Impacto no Negócio</span>
+              </span>
+              <span class="matrix-legend-dots">
+                <span><i class="status-dot crit"></i> Crítico</span>
+                <span><i class="status-dot warn"></i> Alto</span>
+                <span><i class="status-dot info"></i> Médio</span>
+                <span><i class="status-dot ok"></i> Baixo</span>
+              </span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Detail table and trend -->
+      <!-- Detalhamento por função e evolução histórica -->
       <div class="grid-2">
         <!-- Detail Breakdown -->
         <div class="card animate-fade">
           <div class="card-header">
             <h3>Detalhamento por Função</h3>
+            <span class="badge badge-gray badge-mono">6 Funções NIST</span>
           </div>
           <div class="card-body">
             <div class="detail-row" th:each="f : ${painel.funcoes}">
-              <div class="dr-function"><span class="nist-badge" th:classappend="'nist-' + ${f.siglaMinuscula}" th:text="${f.sigla}">GV</span> <span th:text="${f.nome}">Governar</span></div>
-              <div class="dr-bar">
-                <div class="progress-bar"><div class="progress-fill" th:classappend="${f.classeBarra}" th:style="'width: ' + ${f.percentual} + '%;'" style="width: 40%;"></div></div>
+              <div class="dr-function">
+                <span class="nist-badge" th:classappend="'nist-' + ${f.siglaMinuscula}" th:text="${f.sigla}">GV</span>
+                <span th:text="${f.nome}">Governar</span>
               </div>
-              <div class="dr-score" th:style="'color: ' + ${f.cor} + ';'" th:text="${f.percentualTexto}">40%</div>
-              <div class="dr-mil"><span class="mil-badge" th:classappend="'mil-' + ${f.milBadge}" th:text="${f.milTexto}">1.2</span></div>
+              <div class="dr-bar">
+                <div class="progress-bar">
+                  <div class="progress-fill" th:classappend="${f.classeBarra} + ' fn-bar-' + ${f.siglaMinuscula}"
+                       th:style="'width: ' + ${f.percentual} + '%;'" style="width: 40%;"></div>
+                </div>
+              </div>
+              <div class="dr-score" th:text="${f.percentualTexto}">40%</div>
+              <div class="dr-mil">
+                <span class="mil-badge" th:classappend="'mil-' + ${f.milBadge}" th:text="'MIL ' + ${f.milTexto}">MIL 1.2</span>
+              </div>
             </div>
           </div>
         </div>
@@ -320,45 +311,54 @@
         <div class="card animate-fade">
           <div class="card-header">
             <h3>Evolução do Score</h3>
-            <span class="badge badge-green" th:if="${historicoScores == null}">+8%</span>
+            <span class="badge badge-green badge-mono" th:if="${historicoScores == null}">+8%</span>
           </div>
           <div class="card-body">
             <th:block th:if="${historicoScores == null}">
-            <div class="trend-item">
-              <span class="trend-date">Jul 2026</span>
-              <div class="trend-bar-track"><div class="trend-bar-fill" style="width: 25%;"></div></div>
-              <span class="trend-value">25%</span>
-            </div>
-            <div class="trend-item">
-              <span class="trend-date">Ago 2026</span>
-              <div class="trend-bar-track"><div class="trend-bar-fill" style="width: 32%;"></div></div>
-              <span class="trend-value">32%</span>
-            </div>
-            <div class="trend-item">
-              <span class="trend-date">Set 2026</span>
-              <div class="trend-bar-track"><div class="trend-bar-fill" style="width: 37%;"></div></div>
-              <span class="trend-value">37%</span>
-            </div>
-            <div class="trend-item">
-              <span class="trend-date" style="font-weight: 600; color: var(--text);">Atual</span>
-              <div class="trend-bar-track"><div class="trend-bar-fill" style="width: 45%;"></div></div>
-              <span class="trend-value" style="color: var(--primary-500);">45%</span>
-            </div>
-
+              <div class="trend-item">
+                <span class="trend-date">Jul 2026</span>
+                <div class="trend-bar-track"><div class="trend-bar-fill" style="width: 25%;"></div></div>
+                <span class="trend-value">25%</span>
+              </div>
+              <div class="trend-item">
+                <span class="trend-date">Ago 2026</span>
+                <div class="trend-bar-track"><div class="trend-bar-fill" style="width: 32%;"></div></div>
+                <span class="trend-value">32%</span>
+              </div>
+              <div class="trend-item">
+                <span class="trend-date">Set 2026</span>
+                <div class="trend-bar-track"><div class="trend-bar-fill" style="width: 37%;"></div></div>
+                <span class="trend-value">37%</span>
+              </div>
+              <div class="trend-item is-current">
+                <span class="trend-date">Atual</span>
+                <div class="trend-bar-track"><div class="trend-bar-fill" style="width: 45%;"></div></div>
+                <span class="trend-value">45%</span>
+              </div>
             </th:block>
-            <div class="trend-item" th:each="ponto : ${historicoScores}">
-              <span class="trend-date" th:style="${ponto.atual} ? 'font-weight: 600; color: var(--text);' : ''" th:text="${ponto.rotulo}">Atual</span>
-              <div class="trend-bar-track"><div class="trend-bar-fill" th:style="'width: ' + ${ponto.largura} + '%;'"></div></div>
-              <span class="trend-value" th:style="${ponto.atual} ? 'color: var(--primary-500);' : ''" th:text="${ponto.percentual}">45%</span>
+
+            <div class="trend-item" th:each="ponto : ${historicoScores}" th:classappend="${ponto.atual} ? ' is-current' : ''">
+              <span class="trend-date" th:text="${ponto.rotulo}">Atual</span>
+              <div class="trend-bar-track">
+                <div class="trend-bar-fill" th:style="'width: ' + ${ponto.largura} + '%;'"></div>
+              </div>
+              <span class="trend-value" th:text="${ponto.percentual}">45%</span>
             </div>
 
-            <div style="margin-top: 20px; padding: 16px; background: var(--primary-50); border-radius: var(--radius); border: 1px solid var(--primary-100);">
-              <div style="font-size: 12px; font-weight: 600; color: var(--primary-600); margin-bottom: 6px;">Meta: Atingir MIL 2 (66.7%)</div>
-              <div class="progress-bar" style="height: 10px; margin-bottom: 6px;">
+            <div class="target-callout">
+              <div class="target-callout-head">
+                <span>Meta institucional: Atingir MIL 2</span>
+                <span class="mono text-muted">66.7%</span>
+              </div>
+              <div class="progress-bar">
                 <div class="progress-fill blue" th:style="'width: ' + ${painel.metaProgresso} + '%;'" style="width: 67.5%;"></div>
               </div>
-              <div style="font-size: 11px; color: var(--text-muted);" th:if="${painel.metaFaltamTexto != null}">Faltam <strong style="color: var(--text);" th:text="${painel.metaFaltamTexto} + ' pontos percentuais'">21.7 pontos percentuais</strong> para o patamar mínimo recomendado</div>
-              <div style="font-size: 11px; color: var(--text-muted);" th:if="${painel.metaFaltamTexto == null}">Score global no patamar MIL 2 ou acima. O nível formal de cada função segue a regra cumulativa.</div>
+              <div class="target-callout-note" th:if="${painel.metaFaltamTexto != null}">
+                Faltam <strong th:text="${painel.metaFaltamTexto} + ' p.p.'">21.7 p.p.</strong> para atingir o patamar mínimo recomendado.
+              </div>
+              <div class="target-callout-note" th:if="${painel.metaFaltamTexto == null}">
+                Score global no patamar MIL 2 ou superior. O nível formal de cada função obedece à regra cumulativa C2M2.
+              </div>
             </div>
           </div>
         </div>

@@ -36,13 +36,13 @@ public class ComplianceController {
     private static final List<TemplateOpcao> TEMPLATES = List.of(
             new TemplateOpcao("PSI", "Política de Segurança da Informação (PSI)",
                     "Documento base que define diretrizes, responsabilidades e princípios de segurança da informação para toda a organização.",
-                    List.of("ISO 27001", "LGPD"), "GV", "📋"),
+                    List.of("ISO 27001", "LGPD"), "GV", "clipboard"),
             new TemplateOpcao("ACESSO", "Política de Controle de Acesso e Credenciais",
                     "Define regras de menor privilégio, autenticação multifator (MFA) e revisão periódica de acessos aos recursos.",
-                    List.of("ISO 27002", "LGPD"), "PR", "🔐"),
+                    List.of("ISO 27002", "LGPD"), "PR", "lock"),
             new TemplateOpcao("BACKUP", "Política de Backup e Recuperação (Regra 3-2-1)",
                     "Estabelece a estratégia de backup 3-2-1, retenção e testes de restauração contra ransomware e desastres.",
-                    List.of("ISO 27002", "NIST RC"), "RC", "💾"));
+                    List.of("ISO 27002", "NIST RC"), "RC", "database"));
 
     private static final Set<String> CODIGOS_TEMPLATE = TEMPLATES.stream()
             .map(TemplateOpcao::codigo)
@@ -69,7 +69,7 @@ public class ComplianceController {
         }
     }
 
-    /** Política da PME acompanhada dos dados derivados usados na listagem (ícone e dias até a revisão). */
+    /** Política da PME acompanhada dos dados derivados usados na listagem (chave do ícone SVG e dias até a revisão). */
     public record PoliticaCard(PoliticaResponseModel politica, String icone, long diasParaRevisao) {
     }
 
@@ -230,7 +230,7 @@ public class ComplianceController {
                 .filter(t -> t.codigo().equals(codigoTemplate))
                 .map(TemplateOpcao::icone)
                 .findFirst()
-                .orElse("📄");
+                .orElse("file-text");
     }
 
     /** Impede que um campo adulterado no navegador grave a política em outra empresa. */

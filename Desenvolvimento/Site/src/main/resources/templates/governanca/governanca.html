@@ -5,174 +5,11 @@
   <script th:src="@{/js/theme.js}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SecureDesk - Governança Operacional</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" th:href="@{/css/styles.css}">
-  <style>
-    .kanban-filters {
-      display: flex; align-items: center; gap: 10px;
-      margin-bottom: 20px; flex-wrap: wrap;
-    }
-    .filter-chip {
-      padding: 6px 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-full);
-      font-size: 12.5px; font-weight: 500;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all 0.2s;
-      background: var(--surface);
-    }
-    .filter-chip:hover { border-color: var(--primary-400); color: var(--primary); }
-    .filter-chip.active, .filter-chip.active:hover { background: var(--primary-500); color: #FFFFFF; border-color: var(--primary-500); }
-
-    .kanban-card {
-      position: relative;
-      padding-left: 20px !important;
-    }
-    .kanban-card .priority-bar {
-      position: absolute; left: 0; top: 0; bottom: 0;
-      width: 4px; border-radius: var(--radius) 0 0 var(--radius);
-    }
-    .kanban-card .priority-bar.critical { background: var(--danger); }
-    .kanban-card .priority-bar.high { background: var(--warning); }
-    .kanban-card .priority-bar.medium { background: var(--primary-500); }
-    .kanban-card .priority-bar.low { background: var(--success); }
-
-    .kanban-card .card-footer-meta {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-top: 10px; padding-top: 8px;
-      border-top: 1px solid var(--border-light);
-    }
-    .kanban-card .card-assignee {
-      width: 24px; height: 24px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary-400), var(--accent));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 9px; font-weight: 700; color: #fff;
-    }
-    .kanban-card .card-date {
-      font-size: 11px; color: var(--text-muted);
-      display: flex; align-items: center; gap: 4px;
-    }
-
-    .evidence-tag {
-      display: inline-flex; align-items: center; gap: 4px;
-      font-size: 10px; font-weight: 600;
-      padding: 2px 8px; border-radius: 100px;
-      background: var(--success-light); color: var(--success);
-    }
-
-    /* Evidence section inside each card */
-    .card-evidence {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      display: none;
-    }
-    .kanban-card.expanded .card-evidence {
-      display: block;
-      animation: fadeIn 0.25s ease;
-    }
-    .card-evidence-title {
-      font-size: 10px; font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      display: flex; align-items: center; gap: 6px;
-    }
-    .evidence-file {
-      display: flex; align-items: center; gap: 8px;
-      padding: 6px 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-sm);
-      font-size: 11px; color: var(--text);
-      margin-bottom: 5px;
-      transition: all 0.15s;
-    }
-    .evidence-file:hover {
-      border-color: var(--primary-400);
-      background: var(--primary-50);
-    }
-    .evidence-file .ef-icon {
-      width: 18px; height: 18px;
-      flex-shrink: 0; color: var(--text-muted);
-    }
-    .evidence-file .ef-name { flex: 1; font-weight: 500; }
-    .evidence-file .ef-size { font-size: 10px; color: var(--text-muted); }
-    .evidence-file .ef-date { font-size: 10px; color: var(--text-muted); }
-
-    .upload-inline {
-      display: flex; align-items: center; gap: 6px;
-      padding: 7px 10px;
-      border: 1.5px dashed var(--border);
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: all 0.2s;
-      font-size: 11px; font-weight: 600;
-      color: var(--text-muted);
-      margin-top: 4px;
-      background: var(--surface);
-    }
-    .upload-inline:hover {
-      border-color: var(--primary-400);
-      background: var(--primary-50);
-      color: var(--primary-500);
-    }
-
-    .card-expand-btn {
-      display: flex; align-items: center; gap: 4px;
-      font-size: 10px; font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      border: none; background: none;
-      padding: 2px 0; margin-top: 6px;
-      font-family: inherit;
-      transition: color 0.15s;
-    }
-    .card-expand-btn:hover { color: var(--primary-500); }
-    .card-expand-btn svg { transition: transform 0.2s; }
-    .kanban-card.expanded .card-expand-btn svg { transform: rotate(180deg); }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── Governança dinâmica (Thymeleaf) ── */
-    a.filter-chip { text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
-    .alert-banner {
-      padding: 14px 18px; border-radius: var(--radius);
-      margin-bottom: 20px; font-size: 13.5px; font-weight: 500;
-    }
-    .alert-banner.alert-success { background: #ECFDF5; border: 1px solid #10B981; color: #065F46; }
-    .alert-banner.alert-error { background: #FEF2F2; border: 1px solid #EF4444; color: #991B1B; }
-    .field-error { color: #DC2626; font-size: 11.5px; margin-top: 4px; }
-
-    .kanban-card .priority-bar.p-critica { background: var(--danger); }
-    .kanban-card .priority-bar.p-alta { background: var(--warning); }
-    .kanban-card .priority-bar.p-media { background: var(--primary-500); }
-    .kanban-card .priority-bar.p-baixa { background: var(--success); }
-    .kanban-card.concluida { opacity: 0.8; }
-    .kanban-card.concluida .card-title { text-decoration: line-through; color: var(--text-muted); }
-    .kanban-card .card-desc { font-size: 11.5px; color: var(--text-secondary); margin: 2px 0 8px; line-height: 1.4; }
-    .kanban-empty { padding: 24px 8px; text-align: center; font-size: 12px; color: var(--text-muted); }
-    .card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .card-actions form { display: inline; margin: 0; }
-    .btn-xs { padding: 3px 9px; font-size: 11px; }
-    .upload-form { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
-    .upload-form input[type=file] { font-size: 11px; }
-    .upload-form .form-input { padding: 6px 10px; font-size: 12px; }
-    .evidence-file .ef-desc { font-size: 10px; color: var(--text-muted); display: block; }
-    .cancel-list { margin-top: 24px; }
-    .cancel-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); margin-bottom: 8px; font-size: 13px;
-    }
-    .modal { max-height: 90vh; overflow-y: auto; }
-  </style>
+  <link rel="stylesheet" th:href="@{/css/pages/governanca.css}">
 </head>
 <body>
 
@@ -180,31 +17,37 @@
 <div th:remove="all">
   <div class="kanban-card" th:fragment="tarefaCard(t)" th:classappend="${t.status.concluido} ? 'concluida' : ''">
     <div class="priority-bar" th:classappend="'p-' + ${#strings.toLowerCase(t.prioridade.name())}"></div>
+
+    <div class="gov-card-top">
+      <div class="gov-card-badges">
+        <span class="nist-badge" th:classappend="'nist-' + ${#strings.toLowerCase(t.funcaoNistSigla)}" th:text="${t.funcaoNistSigla}">PR</span>
+        <span class="badge"
+              th:classappend="${t.prioridade.name() == 'CRITICA'} ? 'badge-red' : (${t.prioridade.name() == 'ALTA'} ? 'badge-orange' : (${t.prioridade.name() == 'MEDIA'} ? 'badge-blue' : 'badge-gray'))"
+              th:text="${t.prioridade.descricao}">Alta</span>
+        <span class="badge badge-red" th:if="${t.atrasada}">Atrasada</span>
+      </div>
+      <span class="evidence-tag" th:if="${!#lists.isEmpty(t.evidencias)}" title="Evidências anexadas">
+        <svg th:replace="~{fragments/icons :: icon('file')}"></svg>
+        <span th:text="${#lists.size(t.evidencias)}">1</span>
+      </span>
+    </div>
+
     <div class="card-title" th:text="${t.titulo}">Título da tarefa</div>
     <div class="card-desc" th:if="${t.descricao != null and !#strings.isEmpty(t.descricao)}"
          th:text="${#strings.abbreviate(t.descricao, 110)}">Descrição</div>
-    <div class="card-meta">
-      <span class="nist-badge" th:classappend="'nist-' + ${#strings.toLowerCase(t.funcaoNistSigla)}" th:text="${t.funcaoNistSigla}">PR</span>
-      <span class="badge"
-            th:classappend="${t.prioridade.name() == 'CRITICA'} ? 'badge-red' : (${t.prioridade.name() == 'ALTA'} ? 'badge-orange' : (${t.prioridade.name() == 'MEDIA'} ? 'badge-blue' : 'badge-green'))"
-            th:text="${t.prioridade.descricao}">Alta</span>
-      <span class="badge badge-red" th:if="${t.atrasada}">Atrasada</span>
-      <span class="evidence-tag" th:if="${!#lists.isEmpty(t.evidencias)}">
-        <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
-        <span th:text="${#lists.size(t.evidencias) + (#lists.size(t.evidencias) == 1 ? ' evidência' : ' evidências')}">1 evidência</span>
-      </span>
-    </div>
+
     <div class="card-footer-meta">
-      <div class="card-date" th:style="${t.atrasada} ? 'color: var(--danger); font-weight: 600;' : ''">
-        <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <div class="card-date mono" th:classappend="${t.atrasada} ? ' is-overdue' : ''">
+        <svg th:replace="~{fragments/icons :: icon('calendar')}"></svg>
         <span th:if="${t.prazoLimite != null}" th:text="${#temporals.format(t.prazoLimite, 'dd/MM/yyyy')}">30/09/2026</span>
         <span th:if="${t.prazoLimite == null}">Sem prazo</span>
       </div>
-      <div class="card-assignee" th:attr="data-tooltip=${t.responsavelNome != null ? t.responsavelNome : 'Sem responsável'}"
+      <div class="card-assignee mono"
+           th:attr="data-tooltip=${t.responsavelNome != null ? t.responsavelNome : 'Sem responsável'}"
            th:text="${iniciaisPorTarefa[t.id]}">GA</div>
     </div>
 
-    <!-- Movimentação no Kanban + edição/exclusão -->
+    <!--/* Ações da tarefa (manter rota da tarefa logo após o título para o parser de teste) */-->
     <div class="card-actions">
       <form th:if="${t.status.pendenteOuBacklog}" th:action="@{/governanca/{id}/status(id=${t.id})}" method="post">
         <input type="hidden" name="status" value="EM_ANDAMENTO">
@@ -236,31 +79,43 @@
 
     <!-- Evidências por tarefa -->
     <button type="button" class="card-expand-btn" onclick="this.closest('.kanban-card').classList.toggle('expanded')">
-      <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
-      <span th:text="'Anexos e evidências' + (${#lists.isEmpty(t.evidencias)} ? '' : ' (' + ${#lists.size(t.evidencias)} + ')')">Anexos e evidências</span>
+      <span class="expand-chevron"><svg th:replace="~{fragments/icons :: icon('chevron-right')}"></svg></span>
+      <span>Anexos e evidências</span>
+      <span class="expand-count mono" th:if="${!#lists.isEmpty(t.evidencias)}" th:text="${#lists.size(t.evidencias)}">0</span>
     </button>
+
     <div class="card-evidence">
       <div class="card-evidence-title">
-        <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
-        <span th:text="${#lists.isEmpty(t.evidencias)} ? 'Nenhuma evidência' : ${#lists.size(t.evidencias)} + (${#lists.size(t.evidencias)} == 1 ? ' arquivo anexado' : ' arquivos anexados')">Nenhuma evidência</span>
+        <span th:text="${#lists.isEmpty(t.evidencias)} ? 'Nenhuma evidência anexada' : ${#lists.size(t.evidencias)} + (${#lists.size(t.evidencias)} == 1 ? ' arquivo anexado' : ' arquivos anexados')">Nenhuma evidência anexada</span>
       </div>
-      <div class="evidence-file" th:each="ev : ${t.evidencias}">
-        <svg class="ef-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
-        <span class="ef-name">
-          <a th:href="@{/governanca/{id}/evidencias/{evId}(id=${t.id},evId=${ev.id})}" th:text="${ev.nomeArquivo}">arquivo.pdf</a>
-          <span class="ef-desc" th:if="${ev.descricao != null and !#strings.isEmpty(ev.descricao)}" th:text="${ev.descricao}">Descrição</span>
-        </span>
-        <span class="ef-size"
-              th:text="${ev.tamanhoBytes >= 1048576 ? #numbers.formatDecimal(ev.tamanhoBytes / 1048576.0, 1, 1, 'POINT') + ' MB' : #numbers.formatDecimal(ev.tamanhoBytes / 1024.0, 1, 0, 'POINT') + ' KB'}">248 KB</span>
-        <span class="ef-date" th:text="${#temporals.format(ev.dataUpload, 'dd/MM/yyyy')}">24/09/2026</span>
+
+      <div class="evidence-list" th:if="${!#lists.isEmpty(t.evidencias)}">
+        <div class="evidence-file" th:each="ev : ${t.evidencias}">
+          <span class="ef-icon"><svg th:replace="~{fragments/icons :: icon('file')}"></svg></span>
+          <div class="ef-body">
+            <a class="ef-name" th:href="@{/governanca/{id}/evidencias/{evId}(id=${t.id},evId=${ev.id})}" th:text="${ev.nomeArquivo}">arquivo.pdf</a>
+            <span class="ef-desc" th:if="${ev.descricao != null and !#strings.isEmpty(ev.descricao)}" th:text="${ev.descricao}">Descrição</span>
+          </div>
+          <div class="ef-meta mono">
+            <span class="ef-size"
+                  th:text="${ev.tamanhoBytes >= 1048576 ? #numbers.formatDecimal(ev.tamanhoBytes / 1048576.0, 1, 1, 'POINT') + ' MB' : #numbers.formatDecimal(ev.tamanhoBytes / 1024.0, 1, 0, 'POINT') + ' KB'}">248 KB</span>
+            <span class="ef-date" th:text="${#temporals.format(ev.dataUpload, 'dd/MM/yyyy')}">24/09/2026</span>
+          </div>
+          <a class="ef-dl" th:href="@{/governanca/{id}/evidencias/{evId}(id=${t.id},evId=${ev.id})}" title="Baixar evidência" aria-label="Baixar evidência">
+            <svg th:replace="~{fragments/icons :: icon('download')}"></svg>
+          </a>
+        </div>
       </div>
+
       <form class="upload-form" th:action="@{/governanca/{id}/evidencias(id=${t.id})}" method="post" enctype="multipart/form-data">
         <input type="file" name="arquivo" required>
-        <input type="text" name="descricao" class="form-input" maxlength="500" placeholder="Descrição da evidência (opcional)">
-        <button type="submit" class="upload-inline" style="font-family: inherit;">
-          <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
-          <span th:text="${#lists.isEmpty(t.evidencias)} ? 'Anexar evidência' : 'Anexar mais evidências'">Anexar evidência</span>
-        </button>
+        <div class="upload-form-row">
+          <input type="text" name="descricao" class="form-input" maxlength="500" placeholder="Descrição da evidência (opcional)">
+          <button type="submit" class="btn btn-secondary btn-xs">
+            <svg th:replace="~{fragments/icons :: icon('upload')}"></svg>
+            <span th:text="${#lists.isEmpty(t.evidencias)} ? 'Anexar' : 'Adicionar'">Anexar</span>
+          </button>
+        </div>
       </form>
     </div>
   </div>
@@ -278,47 +133,76 @@
 
     <div class="page-content">
       <div class="page-header">
-        <h1>Governança Operacional</h1>
-        <p>Kanban de remediação de gaps: tudo abaixo do MIL 2 vira tarefa acionável com upload de evidências.</p>
+        <div class="page-heading">
+          <span class="eyebrow">NIST CSF 2.0 · Plano de Remediação</span>
+          <h1>Governança Operacional</h1>
+          <p>Kanban de remediação de gaps: controles abaixo do MIL 2 tornam-se tarefas rastreáveis com evidências comprobatórias.</p>
+        </div>
       </div>
 
       <!-- Feedback (Flash Attributes) -->
-      <div th:if="${sucesso}" class="alert-banner alert-success" role="alert" th:text="${sucesso}">Operação realizada com sucesso!</div>
-      <div th:if="${erro}" class="alert-banner alert-error" role="alert" th:text="${erro}">Erro ao processar solicitação.</div>
+      <div th:if="${sucesso}" class="alert-banner alert-success" role="alert">
+        <svg th:replace="~{fragments/icons :: icon('check-circle')}"></svg>
+        <span th:text="${sucesso}">Operação realizada com sucesso!</span>
+      </div>
+      <div th:if="${erro}" class="alert-banner alert-error" role="alert">
+        <svg th:replace="~{fragments/icons :: icon('alert-circle')}"></svg>
+        <span th:text="${erro}">Erro ao processar solicitação.</span>
+      </div>
 
-      <!-- Stats -->
-      <div class="stats-grid stagger" style="grid-template-columns: repeat(4, 1fr);">
+      <!-- KPI Stats -->
+      <div class="stats-grid stagger">
         <div class="stat-card">
-          <div class="stat-value" style="color: var(--warning);" th:text="${tarefasPendentes}">0</div>
           <div class="stat-label">Pendentes</div>
+          <div class="stat-value" th:text="${tarefasPendentes}">0</div>
+          <div class="stat-icon orange">
+            <svg th:replace="~{fragments/icons :: icon('clock')}"></svg>
+          </div>
         </div>
         <div class="stat-card">
-          <div class="stat-value" style="color: var(--primary-500);" th:text="${tarefasEmAndamento}">0</div>
           <div class="stat-label">Em Andamento</div>
+          <div class="stat-value" th:text="${tarefasEmAndamento}">0</div>
+          <div class="stat-icon blue">
+            <svg th:replace="~{fragments/icons :: icon('loader')}"></svg>
+          </div>
         </div>
         <div class="stat-card">
-          <div class="stat-value" style="color: var(--success);" th:text="${tarefasConcluidas}">0</div>
           <div class="stat-label">Concluídas</div>
+          <div class="stat-value" th:text="${tarefasConcluidas}">0</div>
+          <div class="stat-icon green">
+            <svg th:replace="~{fragments/icons :: icon('check-circle')}"></svg>
+          </div>
         </div>
         <div class="stat-card">
-          <div class="stat-value" style="color: var(--danger);" th:text="${tarefasAtrasadas}">0</div>
           <div class="stat-label">Atrasadas</div>
+          <div class="stat-value" th:classappend="${tarefasAtrasadas > 0} ? ' is-danger' : ''" th:text="${tarefasAtrasadas}">0</div>
+          <div class="stat-icon red">
+            <svg th:replace="~{fragments/icons :: icon('alert-triangle')}"></svg>
+          </div>
         </div>
       </div>
 
       <!-- Filtros (server-side) -->
-      <div class="kanban-filters">
-        <span style="font-size: 12px; font-weight: 600; color: var(--text-muted);">Filtrar:</span>
-        <a th:href="@{/governanca}" class="filter-chip"
-           th:classappend="${filtroFuncao == null and filtroPrioridade == null} ? ' active' : ''">Todas</a>
-        <a th:each="f : ${funcoesNist}" th:href="@{/governanca(funcao=${f.sigla})}" class="filter-chip"
-           th:classappend="${filtroFuncao == f.sigla} ? ' active' : ''">
-          <span class="nist-badge" th:classappend="'nist-' + ${#strings.toLowerCase(f.sigla)}"
-                style="font-size: 9px; padding: 1px 5px;" th:text="${f.sigla}">GV</span>
-          <span th:text="${f.nome}">Governar</span>
-        </a>
-        <a th:href="@{/governanca(prioridade='CRITICA')}" class="filter-chip"
-           th:classappend="${filtroPrioridade == 'CRITICA'} ? ' active' : ''">🔴 Críticos</a>
+      <div class="gov-toolbar">
+        <div class="gov-toolbar-group">
+          <span class="gov-filter-label">Filtrar</span>
+          <div class="filter-group gov-filters">
+            <a th:href="@{/governanca}"
+               th:classappend="${filtroFuncao == null and filtroPrioridade == null} ? 'active' : ''">Todas</a>
+            <a th:each="f : ${funcoesNist}" th:href="@{/governanca(funcao=${f.sigla})}"
+               th:classappend="${filtroFuncao == f.sigla} ? 'active' : ''">
+              <span class="nist-badge" th:classappend="'nist-' + ${#strings.toLowerCase(f.sigla)}" th:text="${f.sigla}">GV</span>
+              <span th:text="${f.nome}">Governar</span>
+            </a>
+          </div>
+          <div class="filter-group">
+            <a th:href="@{/governanca(prioridade='CRITICA')}"
+               th:classappend="${filtroPrioridade == 'CRITICA'} ? 'active' : ''">
+              <span class="status-dot crit"></span>
+              <span>Críticos</span>
+            </a>
+          </div>
+        </div>
       </div>
 
       <!-- KANBAN BOARD -->
@@ -327,7 +211,10 @@
         <!-- PENDENTE -->
         <div class="kanban-column pending">
           <div class="kanban-column-header">
-            <h4>⏳ Pendente</h4>
+            <h4>
+              <span class="status-dot warn"></span>
+              <span>Pendente</span>
+            </h4>
             <span class="count" th:text="${#lists.size(pendentes)}">0</span>
           </div>
           <div class="kanban-empty" th:if="${#lists.isEmpty(pendentes)}">Nenhuma tarefa pendente.</div>
@@ -339,7 +226,10 @@
         <!-- EM ANDAMENTO -->
         <div class="kanban-column in-progress">
           <div class="kanban-column-header">
-            <h4>🔄 Em Andamento</h4>
+            <h4>
+              <span class="status-dot info"></span>
+              <span>Em Andamento</span>
+            </h4>
             <span class="count" th:text="${#lists.size(emAndamento)}">0</span>
           </div>
           <div class="kanban-empty" th:if="${#lists.isEmpty(emAndamento)}">Nenhuma tarefa em andamento.</div>
@@ -351,7 +241,10 @@
         <!-- CONCLUÍDO -->
         <div class="kanban-column done">
           <div class="kanban-column-header">
-            <h4>✅ Concluído</h4>
+            <h4>
+              <span class="status-dot ok"></span>
+              <span>Concluído</span>
+            </h4>
             <span class="count" th:text="${#lists.size(concluidas)}">0</span>
           </div>
           <div class="kanban-empty" th:if="${#lists.isEmpty(concluidas)}">Nenhuma tarefa concluída.</div>
@@ -363,13 +256,13 @@
 
       <!-- Canceladas -->
       <div class="cancel-list" th:if="${!#lists.isEmpty(canceladas)}">
-        <div class="section-label mb-16">Tarefas canceladas</div>
+        <div class="section-label mb-12">Tarefas canceladas</div>
         <div class="cancel-item" th:each="t : ${canceladas}">
-          <div>
+          <div class="cancel-item-info">
+            <span class="nist-badge" th:classappend="'nist-' + ${#strings.toLowerCase(t.funcaoNistSigla)}" th:text="${t.funcaoNistSigla}">PR</span>
             <strong th:text="${t.titulo}">Tarefa</strong>
-            <span class="nist-badge" th:classappend="'nist-' + ${#strings.toLowerCase(t.funcaoNistSigla)}" th:text="${t.funcaoNistSigla}" style="margin-left: 6px;">PR</span>
           </div>
-          <div class="card-actions" style="margin-top: 0;">
+          <div class="card-actions">
             <form th:action="@{/governanca/{id}/status(id=${t.id})}" method="post">
               <input type="hidden" name="status" value="BACKLOG">
               <button type="submit" class="btn btn-secondary btn-xs">Reabrir</button>
@@ -383,9 +276,9 @@
       </div>
 
       <div class="alert alert-info mt-24 animate-fade">
-        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top: 1px;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <svg th:replace="~{fragments/icons :: icon('info')}"></svg>
         <div>
-          <strong>Evidências por tarefa:</strong> Clique em "Anexos e evidências" dentro de cada card para visualizar ou anexar arquivos (até 10 MB) diretamente à tarefa correspondente.
+          <strong>Evidências por tarefa:</strong> Expanda "Anexos e evidências" em cada card para consultar ou anexar arquivos comprobatórios (até <span class="mono">10 MB</span>) vinculados diretamente à tarefa.
         </div>
       </div>
     </div>
@@ -398,10 +291,9 @@
     <form th:action="${tarefaEmEdicaoId != null} ? @{/governanca/{id}(id=${tarefaEmEdicaoId})} : @{/governanca}"
           th:object="${tarefaForm}" method="post">
       <div class="modal-header">
-        <h3 style="font-size: 16px;"
-            th:text="${tarefaEmEdicaoId != null} ? 'Editar Tarefa #' + ${tarefaEmEdicaoId} : 'Nova Tarefa de Remediação'">Nova Tarefa de Remediação</h3>
-        <a th:href="@{/governanca}" class="btn btn-ghost btn-icon" title="Fechar">
-          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        <h3 th:text="${tarefaEmEdicaoId != null} ? 'Editar Tarefa #' + ${tarefaEmEdicaoId} : 'Nova Tarefa de Remediação'">Nova Tarefa de Remediação</h3>
+        <a th:href="@{/governanca}" class="modal-close" title="Fechar" aria-label="Fechar">
+          <svg th:replace="~{fragments/icons :: icon('x')}"></svg>
         </a>
       </div>
       <div class="modal-body">
@@ -430,10 +322,10 @@
                  placeholder="Ex: Gabriel Andrew">
           <div class="field-error" th:if="${#fields.hasErrors('responsavelNome')}" th:errors="*{responsavelNome}">Erro no responsável</div>
         </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="gov-form-row">
           <div class="form-group">
             <label class="form-label" for="prazoLimite">Prazo</label>
-            <input id="prazoLimite" type="date" class="form-input" th:field="*{prazoLimite}">
+            <input id="prazoLimite" type="date" class="form-input mono" th:field="*{prazoLimite}">
             <div class="field-error" th:if="${#fields.hasErrors('prazoLimite')}" th:errors="*{prazoLimite}">Erro no prazo</div>
           </div>
           <div class="form-group">

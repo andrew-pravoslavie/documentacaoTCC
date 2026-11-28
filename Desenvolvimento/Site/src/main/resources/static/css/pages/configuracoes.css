@@ -1,0 +1,530 @@
+/* ==========================================================================
+   SecureDesk - Configurações da PME e Controle de Acesso (/configuracoes)
+   Usa exclusivamente tokens de tokens.css para compatibilidade total light/dark.
+   ========================================================================== */
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Menu lateral de âncoras */
+.settings-menu {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 6px;
+  position: sticky;
+  top: calc(var(--topbar-height) + 20px);
+}
+
+.settings-menu-title {
+  padding: 6px 10px 4px;
+  display: block;
+}
+
+.settings-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition);
+  margin-bottom: 1px;
+}
+
+.settings-menu-item .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.settings-menu-item:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.settings-menu-item:hover .icon {
+  color: var(--text);
+}
+
+.settings-menu-item.active {
+  background: var(--accent-subtle);
+  color: var(--accent);
+}
+
+.settings-menu-item.active .icon {
+  color: var(--accent);
+}
+
+.settings-menu-item.danger-link:hover {
+  color: var(--danger);
+  background: var(--danger-light);
+}
+
+.settings-menu-item.danger-link:hover .icon {
+  color: var(--danger);
+}
+
+.settings-menu-divider {
+  height: 1px;
+  background: var(--border-light);
+  margin: 6px 4px;
+}
+
+/* Seções de configuração */
+.settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.settings-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  scroll-margin-top: calc(var(--topbar-height) + 20px);
+}
+
+.settings-section-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.settings-section-header h3 {
+  font-size: 14.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.settings-section-header .section-desc {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.settings-section-body {
+  padding: 20px;
+}
+
+.settings-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+/* Identidade corporativa da PME */
+.company-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.company-monogram {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-sunken);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.company-monogram .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.company-identity-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.company-identity-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.company-identity-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.col-span-2 {
+  grid-column: span 2;
+}
+
+.section-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+/* Gerenciamento de Usuários (RBAC) */
+.user-form-panel {
+  padding: 16px 18px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+}
+
+.user-form-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.user-form-header h4 {
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.user-form-header p {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.checkbox-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+  height: 34px;
+  cursor: pointer;
+}
+
+.user-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.subsection-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.subsection-heading h4 {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+/* Lista estruturada de colaboradores */
+.user-directory {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border-light);
+  transition: background var(--transition);
+}
+
+.user-row:last-child {
+  border-bottom: none;
+}
+
+.user-row:hover {
+  background: var(--surface-hover);
+}
+
+.user-monogram {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-sunken);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-monogram.is-inactive {
+  color: var(--text-faint);
+  border-color: var(--border);
+}
+
+.user-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-details h5 {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.user-details-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.user-email-mono {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.user-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.user-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.inline-form {
+  display: inline;
+}
+
+/* Linhas de preferências e segurança */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.setting-row:first-child {
+  padding-top: 0;
+}
+
+.setting-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.setting-info h5 {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.setting-info p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.setting-subblock {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+}
+
+.setting-subblock h5 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.select-compact {
+  width: 168px;
+  flex-shrink: 0;
+}
+
+.select-medium {
+  max-width: 280px;
+}
+
+/* Chave seletora (Switch técnico sem hex literal) */
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 20px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle .slider {
+  position: absolute;
+  inset: 0;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.toggle .slider::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  top: 2px;
+  left: 2px;
+  border-radius: 2px;
+  background: var(--text-muted);
+  transition: transform var(--transition), background var(--transition);
+}
+
+.toggle input:checked + .slider {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+}
+
+.toggle input:checked + .slider::before {
+  transform: translateX(18px);
+  background: var(--surface);
+}
+
+[data-theme="dark"] .toggle input:checked + .slider::before {
+  background: var(--text);
+}
+
+.toggle input:focus-visible + .slider {
+  box-shadow: var(--focus-ring);
+}
+
+/* Zona de Perigo (borda semântica sutil --danger-border, sem fundo berrante) */
+.settings-section.danger-zone {
+  border-color: var(--danger-border);
+}
+
+.settings-section.danger-zone .settings-section-header {
+  background: var(--danger-light);
+  border-bottom-color: var(--danger-border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.settings-section.danger-zone .settings-section-header h3 {
+  color: var(--danger);
+}
+
+.settings-section.danger-zone .settings-section-header .icon {
+  color: var(--danger);
+}
+
+@media (max-width: 960px) {
+  .settings-layout {
+    grid-template-columns: 1fr;
+  }
+  .settings-menu {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .settings-menu-title,
+  .settings-menu-divider {
+    display: none;
+  }
+  .settings-menu-item {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .form-grid-2,
+  .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .col-span-2 {
+    grid-column: span 1;
+  }
+  .user-row {
+    flex-wrap: wrap;
+  }
+  .user-actions {
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 6px;
+  }
+}
