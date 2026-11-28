@@ -1,14 +1,14 @@
-# SecureDesk — Framework de Cibersegurança para Pequenos Parques Tecnológicos (PMEs)
+# SecureDesk: Framework de Cibersegurança para Pequenos Parques Tecnológicos (PMEs)
 
-Repositório oficial de documentação, monografia e código-fonte do Trabalho de Conclusão de Curso (TCC) em Análise e Desenvolvimento de Sistemas — **FATEC Zona Leste**.
+Repositório oficial de documentação, monografia e código-fonte do Trabalho de Conclusão de Curso (TCC) em Análise e Desenvolvimento de Sistemas. **FATEC Zona Leste**.
 
-## 👥 Equipe
+## Equipe
 - Bruno Cavalcante
 - Gabriel Andrew
 - Lucas Oliveira
 - Rafael Melo
 
-## 📁 Estrutura do Repositório
+## Estrutura do Repositório
 
 ```text
 documentacaoTCC/
@@ -38,7 +38,7 @@ documentacaoTCC/
         └── tcc-projeto.html       # Apresentação executiva da proposta do TCC
 ```
 
-## 🛠️ Stack Tecnológica (Sistema Web)
+## Stack Tecnológica (Sistema Web)
 - **Backend:** Java 21 LTS, Spring Boot 4.1.1, Spring Data JPA, Spring Security
 - **Banco de Dados:** H2 Database em memória (perfil `dev`) e MySQL/MariaDB (perfil `prod`)
 - **Frontend:** Server-Side Rendering com Thymeleaf, Bootstrap 5 e Chart.js
